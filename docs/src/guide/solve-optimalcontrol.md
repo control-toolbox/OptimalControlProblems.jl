@@ -87,7 +87,7 @@ sol = solve(
     init=initial_guess(pb_s), grid_size=N, scheme=:trapeze, display=false,
 )
 objective(sol)
-@assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlBackend()); rtol=1e-6) # hide
+@assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlScalarizedBackend()); rtol=1e-6) # hide
 ```
 
 ## On a GPU

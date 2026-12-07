@@ -5,7 +5,7 @@ layout: home
 hero:
   name: OptimalControlProblems.jl
   text: Optimal control problems, ready to solve
-  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and a reference objective, written in OptimalControl and JuMP modelings.
+  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and reference objectives, written in one or more modelings — OptimalControl, JuMP, ModelingToolkit.
   actions:
     - theme: brand
       text: Get started
@@ -21,14 +21,14 @@ hero:
       link: /#home-citing
 
 features:
-  - title: Two modelings
-    details: The continuous problem with OptimalControl.jl and a discretized problem with JuMP — checked to give the same nonlinear program.
+  - title: Several modelings
+    details: The continuous problem with OptimalControl.jl or ModelingToolkit.jl, a discretized problem with JuMP — checked to describe the same problem.
     link: /guide/compare
   - title: Metadata-driven
     details: Every problem carries its description, its parameters, a shared initial guess and a reference objective.
     link: /problems-overview
   - title: Results published
-    details: The solves of every modeling are compared to one reference objective; the cron results are drawn on the problem pages.
+    details: The weekly crons solve every problem in every modeling; each solve is compared to the reference of its modeling, and drawn on the problem page.
     link: /problems-status
   - title: An ecosystem
     details: Part of control-toolbox — tutorials, benchmarks and applications built on OptimalControl.jl.
@@ -44,13 +44,14 @@ CurrentModule = OptimalControlProblems
 differential equations, for testing and benchmarking. Each problem comes with its description,
 its parameters, a shared initial guess and a reference objective, and is written in one or more
 **modelings**: the continuous problem with [OptimalControl.jl](https://control-toolbox.org/OptimalControl.jl/dev/),
-a discretized problem with [JuMP](https://jump.dev). The package is part of the
+or as a [ModelingToolkit.jl](https://docs.sciml.ai/ModelingToolkit/stable/) `System`, a
+discretized problem with [JuMP](https://jump.dev). The package is part of the
 [control-toolbox ecosystem](https://github.com/control-toolbox).
 
 !!! note "Each modeling is an extension"
     The package alone lists the problems and their metadata. A modeling becomes available when
     its package is loaded: `using OptimalControl` for the OptimalControl modelings, `using JuMP`
-    for JuMP. See [Installation](@ref installation).
+    for JuMP, `using ModelingToolkit` for ModelingToolkit. See [Installation](@ref installation).
 
 ## The modelings
 
@@ -64,8 +65,9 @@ $(join(rows, "\n"))
 """)
 ```
 
-Every problem written in two modelings is checked to give the same nonlinear program in both,
-and the solves of every modeling are compared to one reference objective. Each
+The modelings of a problem are checked to describe the same problem: JuMP and the OptimalControl
+modelings give the same nonlinear program, ModelingToolkit the same continuous problem. Each
+modeling has its own reference objectives, computed from its own solves, and each
 [problem page](@ref problems-overview) shows the modelings side by side.
 
 ## Quick start
@@ -87,9 +89,10 @@ objective(sol)
 - **[Your first problem](@ref first-problem)**: get a problem, solve it, check the result.
 - **[Guided tour](@ref guided-tour)**: the collection, the metadata, the modelings.
 - **User guide**: [get a problem](@ref get-problem), solve it with
-  [OptimalControl](@ref solve-optimalcontrol) or [JuMP](@ref solve-jump),
+  [OptimalControl](@ref solve-optimalcontrol), [JuMP](@ref solve-jump) or
+  [ModelingToolkit](@ref solve-modelingtoolkit),
   [choose the initial guess](@ref initial-guess), [compare modelings](@ref compare-modelings),
-  [plot a solution](@ref plot-solution).
+  [plot a solution](@ref plot-solution), and the [tips](@ref tips) for what goes wrong most often.
 - **[Problems](@ref problems-overview)**: every problem, with its modelings and results.
 
 ## [Citing us](@id home-citing)
@@ -116,16 +119,51 @@ If you think you found a bug or if you have a feature request / suggestion, feel
 
 If you want to ask a question, feel free to start a discussion [here](https://github.com/orgs/control-toolbox/discussions). This forum is for general discussion about this repository and the [control-toolbox organization](https://github.com/control-toolbox).
 
-## Credits (not exhaustive!)
+## Other collections of problems
 
-- [BaptisteCbl](https://github.com/BaptisteCbl)
-- [0Yassine0](https://github.com/0Yassine0)
-- [Nico77310](https://github.com/Nico77310)
-- [frapac](https://github.com/frapac)
-- [AmielMetier](https://github.com/AmielMetier)
-- [HediChennoufi](https://github.com/HediChennoufi)
-- [BOCOP - A collection of examples](https://project.inria.fr/bocop/files/2017/05/Examples-BOCOP.pdf)
-- [COPS: Large-Scale Optimization Problems](https://www.mcs.anl.gov/~more/cops) and [COPSBenchmark.jl](https://github.com/MadNLP/COPSBenchmark.jl)
+Many problems of the collection come from other collections, cited in the references of their
+description. These collections, and others, are good places to find more problems. The last
+column is computed from the descriptions of the problems.
+
+```@eval
+using Markdown
+# (name, link, what it holds, how the descriptions cite it)
+collections = [
+    ("BOCOP examples", "https://project.inria.fr/bocop/files/2017/05/Examples-BOCOP.pdf",
+        "the examples of the BOCOP solver (Inria)", r"BOCOP"),
+    ("COPS", "https://www.mcs.anl.gov/~more/cops/",
+        "Constrained Optimization Problem Set (Argonne); in Julia: [COPSBenchmark.jl](https://github.com/MadNLP/COPSBenchmark.jl)", r"COPS|cops"),
+    ("Dymos", "https://openmdao.github.io/dymos/",
+        "the examples of Dymos (OpenMDAO)", r"[Dd]ymos"),
+    ("Betts", "https://doi.org/10.1137/1.9780898718577",
+        "*Practical Methods for Optimal Control and Estimation Using Nonlinear Programming*, SIAM, 2010", r"Betts"),
+    ("PSOPT", "https://www.psopt.net/list-of-examples",
+        "the examples of the PSOPT solver", r"PSOPT|psopt"),
+    ("MINTOC", "https://mintoc.de",
+        "a benchmark library of mixed-integer optimal control problems", r"MINTOC|mintoc"),
+    ("GPOPS-II", "https://gpops2.com/examples.html",
+        "the examples of the GPOPS-II solver", r"GPOPS"),
+    ("ICLOCS", "http://www.ee.ic.ac.uk/ICLOCS/Examples.html",
+        "the examples of ICLOCS (Imperial College London)", r"ICLOCS"),
+]
+dir = joinpath(pkgdir(Main.OptimalControlProblems), "ext", "MetaData")
+cited(key) = sort!([
+    splitext(f)[1] for f in readdir(dir) if endswith(f, ".md") &&
+    (r = match(r"### References(.*)"s, read(joinpath(dir, f), String)); !isnothing(r) && occursin(key, r[1]))
+])
+rows = map(collections) do (name, url, what, key)
+    ps = cited(key)
+    "| [$(name)]($(url)) | $(what) | $(isempty(ps) ? "—" : join(("`$p`" for p in ps), ", ")) |"
+end
+Markdown.parse("""
+| Collection | What it holds | Problems here that cite it |
+| :--- | :--- | :--- |
+$(join(rows, "\n"))
+""")
+```
+
+The people who wrote the problems, the tests and the tools are the
+[contributors of the repository](https://github.com/control-toolbox/OptimalControlProblems.jl/graphs/contributors).
 
 ## [Reproducibility](@id home-reproducibility)
 

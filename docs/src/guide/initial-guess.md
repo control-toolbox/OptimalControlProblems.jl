@@ -24,9 +24,14 @@ OptimalControlProblems.initial_guess_data(:chain)
   `init` to `solve`.
 - JuMP evaluates it at the nodes of the scheme when the model is built: it is the start value
   of the variables.
+- ModelingToolkit returns it with the problem too. Solved by shooting with Corleone, each control
+  starts from **one value**, its guess at the initial time, on every interval of the grid: a
+  control guess that varies with the time is not followed. The free initial states and the
+  variables (a free final time) start from their guess as well. See
+  [Solve with ModelingToolkit](@ref solve-modelingtoolkit).
 
-The two give the same first iterate: this is checked, with the rest of the NLP, on every pull
-request (see [Compare modelings](@ref compare-modelings)).
+OptimalControl and JuMP give the same first iterate: this is checked, with the rest of the NLP,
+on every pull request (see [Compare modelings](@ref compare-modelings)).
 
 ## Use another one
 

@@ -11,8 +11,9 @@ Markdown.parse("The collection holds **$(n) problems**. Each one has a page, gen
 - **one tab per modeling** where it exists: its status, how to get and solve it, the model as
   written, its results, and its solutions drawn;
 - **Compare**, when it exists in two modelings or more: which modelings are checked to give the
-  same NLP, their results side by side, which solution each one reached, and the solutions of
-  the modelings drawn together.
+  same NLP, their results side by side, each against its own reference, how close their
+  references are, which solution each one reached, and the solutions of the modelings drawn
+  together.
 
 The tab bar stays at the top of the page, and the tab you choose is kept from one problem to the
 next. A link can open a page on a tab: add `?view=JuMP` to its address.
@@ -31,7 +32,7 @@ the latest convergence reports.
 | Description | `ext/MetaData/<problem>.md`, next to the metadata |
 | Parameters, default grid, initial guess | the metadata, `ext/MetaData/<problem>.jl` |
 | Features | computed from the OptimalControl model |
-| Reference objective | computed from the convergence and robustness crons, per scheme, on the default grid |
+| Reference objectives | computed from the convergence and robustness crons, per modeling and scheme, on the default grid of the modeling |
 | Analytic solution | the metadata, when the continuous problem has a known solution |
 
 ## The solutions drawn
@@ -53,12 +54,14 @@ The JuMP costate is the multiplier of the dynamics constraints, with the sign co
 OptimalControl (`-JuMP.dual`, the MOI `ConstraintDual` negated:
 [#326](https://github.com/control-toolbox/OptimalControlProblems.jl/issues/326)).
 
-## The reference objective
+## The reference objectives
 
-For each scheme, the reference objective is the **best objective among the solves that
-converged**, for every modeling and configuration, on the default grid of the problem. The
-crons solve every problem every week in every configuration, and a script gathers the results
-into `ext/MetaData/references/<problem>.toml`; see
+The modelings are independent: each has its own solvers, grid and discretization. For each
+modeling and scheme, the reference objective is the **best objective among the solves of that
+modeling that converged**, on the default grid of the modeling (coarser for ModelingToolkit,
+solved by shooting). The crons solve every problem every week in every configuration, and a
+script gathers the results into `ext/MetaData/references/<problem>.toml`, one table per modeling
+and scheme; see
 [how the references are computed](https://github.com/control-toolbox/OptimalControlProblems.jl/blob/main/tools/references/README.md).
 
 The same file keeps every result and the **distinct solutions** the solves reached: two
@@ -73,8 +76,9 @@ discretization error.
 ## Results are reported, not tested
 
 The tests of the package fail when a problem does not build or does not run, or when two
-modelings do not give the same NLP. Convergence is not tested: every solve is shown with its
-gap to the reference, as it is, without tolerance.
+modelings do not describe the same problem (the same NLP, or for ModelingToolkit the same
+continuous problem). Convergence is not tested: every solve is shown with its gap to the
+reference of its modeling, as it is, without tolerance.
 
 The same configuration does not reach exactly the same objective on every platform: Linux,
 Windows, macOS, Intel and ARM processors, and GPUs round floating-point operations

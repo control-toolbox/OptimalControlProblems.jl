@@ -140,6 +140,7 @@ with_status_page() do status_file
                         "Initial guess" => "guide/initial-guess.md",
                         "Compare modelings" => "guide/compare.md",
                         "Plot a solution" => "guide/plot.md",
+                        "Tips" => "guide/tips.md",
                     ],
                     # the problem pages are reached from the gallery (`All the problems`),
                     # not listed one by one in the sidebar

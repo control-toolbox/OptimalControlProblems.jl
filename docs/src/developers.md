@@ -26,8 +26,8 @@ of each problem. A test checks that no list of problems is written by hand.
 | Kind | When | Fails on |
 | :--- | :--- | :--- |
 | Does not break | every pull request, small grid, a few iterations | an exception or a non-finite objective |
-| Same NLP | every pull request, no solve | two modelings that give different NLPs |
-| Convergence | the weekly crons, or on demand (label `test convergence`) | nothing: the solver status and the gap to the reference are reported |
+| Same problem | every pull request, no solve | two modelings that give different NLPs (for ModelingToolkit: a different continuous problem) |
+| Convergence | the weekly crons, or on demand (label `test convergence`) | nothing: the solver status and the gap to the reference of the modeling are reported |
 
 The convergence results feed the reference objectives and the problem pages, and the
 [Status](@ref problems-status) page shows the latest reports.
@@ -50,4 +50,13 @@ through it; the preview is replaced only when a build succeeds:
 ```bash
 docs/preview.sh serve          # http://localhost:5175, in its own terminal
 docs/preview.sh build          # after each change; prints "preview updated"
+```
+
+To check one page, build it alone: the other pages are put in draft mode, so their code does
+not run, and a failing page is easy to find. The log of each page and a summary are written to
+`docs/build-pages/`:
+
+```bash
+docs/build-pages.sh guide/compare.md    # one or more pages
+docs/build-pages.sh --check            # every page in draft: no code runs, a broken reference fails
 ```
