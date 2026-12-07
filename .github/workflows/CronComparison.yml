@@ -2,11 +2,11 @@ name: Cron comparison
 
 on:
   schedule:
-    - cron: "0 4 * * 5"
+    - cron: "0 6 * * 5"
   workflow_dispatch:
     inputs:
       problems:
-        description: "Only these problems, comma-separated (e.g. beam): publishes their results, leaves the reports, the state and the issues"
+        description: "These problems first, comma-separated (e.g. beam), then the others while the budget lasts"
         required: false
         default: ''
         type: string
@@ -26,5 +26,7 @@ jobs:
     with:
       environment: comparison
       problems: ${{ inputs.problems }}
-      note: "`CronComparison.yml` · weekly (Friday 04:00 UTC) · Julia 1.13, Ubuntu + Windows, CPU"
+      # the problems of both modelings, compared
+      models: ext/JuMPModels ext/OptimalControlModels
+      note: "`CronComparison.yml` · weekly (Friday 06:00 UTC), a rotation with a budget of 4 h (#435) · Julia 1.13, Ubuntu + Windows, CPU"
     secrets: inherit

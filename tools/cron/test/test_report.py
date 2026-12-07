@@ -238,6 +238,22 @@ class ReportTest(unittest.TestCase):
         self.assertIn("blob/results/cron/JuMP.md", section)
         self.assertIn("[Previous run](https://x/actions/runs/0)", section)
         self.assertIn("Pkg.test", section)  # the Investigate hints
+
+    def test_the_summary_takes_the_cadence_from_the_note_of_the_workflow(self):
+        # the note of the workflow is the one source of the cadence (no copy in the report)
+        note = "`CronJuMP.yml` · weekly (Tuesday 03:00 UTC), a rotation (#435) · Julia 1.13, CPU"
+        section = REPORT.issue_section("JuMP", "failure", [], "run", note=note)
+        body = REPORT.replace_section(
+            REPORT.initial_issue_body("failure", "JuMP", section), "JuMP", section
+        )
+        self.assertEqual(
+            "Weekly (Tuesday 03:00 UTC), a rotation (#435)", REPORT.section_cadence(body, "JuMP")
+        )
+        summary = REPORT.summary_markdown(body, "failure")
+        self.assertIn("| Weekly (Tuesday 03:00 UTC), a rotation (#435) | ✅ Clean |", summary)
+        # a scope waiting for its first run, or absent, has no cadence yet
+        self.assertIn("| — | *Awaiting run* |", summary)
+        self.assertEqual("—", REPORT.section_cadence(body, "unknown"))
         clean = REPORT.issue_section("JuMP", "failure", [], "run")
         self.assertIn("**✅ Clean**", clean)
         self.assertNotIn("How to investigate", clean)

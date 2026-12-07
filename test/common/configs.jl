@@ -43,7 +43,7 @@ const CONFIGS = (
     ModelingToolkit=((shooting=:single, solver=:ipopt),),
 )
 
-# Robustness of the initial guess (#378; `robustness/<group>/`, monthly cron): each
+# Robustness of the initial guess (#378; `robustness/<group>/`, weekly cron): each
 # configuration of `CONFIGS` solved again under other options of its solver, on the default
 # grid. The options of the convergence report (above) are not repeated here.
 # MadNLP: `mu_init` (monotone barrier update) and `barrier=:loqo` (adaptive one), turned into

@@ -2,11 +2,11 @@ name: Cron robustness
 
 # Robustness of the initial guess (#378): every problem solved on its default grid under other
 # solver options (`TestConfigs.ROBUSTNESS`), in `test/robustness/<environment>/`. Reported,
-# never tested; monthly, since it multiplies the solves of the weekly convergence crons.
+# never tested; weekly, a rotation with a time budget (#435).
 
 on:
   schedule:
-    - cron: "0 4 1 * *"
+    - cron: "0 7 * * 6"
   workflow_dispatch:
 
 permissions:
@@ -29,5 +29,5 @@ jobs:
       environment: ${{ matrix.environment }}
       mode: robustness
       scope: ${{ matrix.environment }}-robustness
-      note: "`CronRobustness.yml` · monthly (1st, 04:00 UTC) · Julia 1.13, Ubuntu + Windows, CPU"
+      note: "`CronRobustness.yml` · weekly (Saturday 07:00 UTC), a rotation with a budget of 4 h (#435) · Julia 1.13, Ubuntu + Windows, CPU"
     secrets: inherit
