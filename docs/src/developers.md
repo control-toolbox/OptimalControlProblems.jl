@@ -53,8 +53,10 @@ docs/preview.sh build          # after each change; prints "preview updated"
 ```
 
 To check one page, build it alone: the other pages are put in draft mode, so their code does
-not run, and a failing page is easy to find. The log of each page and a summary are written to
-`docs/build-pages/`:
+not run, and a failing page is easy to find. The build runs in a copy of the repository, with
+your uncommitted changes: your pages are not touched, and `docs/preview.sh build` can run at
+the same time. The log of each page, the page as built and a summary (with the errors a
+`@repl` block shows, which do not fail the build) are written to `docs/build-pages/`:
 
 ```bash
 docs/build-pages.sh guide/compare.md    # one or more pages
