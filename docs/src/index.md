@@ -5,7 +5,7 @@ layout: home
 hero:
   name: OptimalControlProblems.jl
   text: Optimal control problems, ready to solve
-  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and a reference objective, written in OptimalControl and JuMP modelings.
+  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and reference objectives, written in one or more modelings — OptimalControl, JuMP, ModelingToolkit.
   actions:
     - theme: brand
       text: Get started
@@ -21,14 +21,14 @@ hero:
       link: /#home-citing
 
 features:
-  - title: Two modelings
-    details: The continuous problem with OptimalControl.jl and a discretized problem with JuMP — checked to give the same nonlinear program.
+  - title: Several modelings
+    details: The continuous problem with OptimalControl.jl or ModelingToolkit.jl, a discretized problem with JuMP — checked to describe the same problem.
     link: /guide/compare
   - title: Metadata-driven
     details: Every problem carries its description, its parameters, a shared initial guess and a reference objective.
     link: /problems-overview
   - title: Results published
-    details: The solves of every modeling are compared to one reference objective; the cron results are drawn on the problem pages.
+    details: The weekly crons solve every problem in every modeling; each solve is compared to the reference of its modeling, and drawn on the problem page.
     link: /problems-status
   - title: An ecosystem
     details: Part of control-toolbox — tutorials, benchmarks and applications built on OptimalControl.jl.
@@ -44,13 +44,14 @@ CurrentModule = OptimalControlProblems
 differential equations, for testing and benchmarking. Each problem comes with its description,
 its parameters, a shared initial guess and a reference objective, and is written in one or more
 **modelings**: the continuous problem with [OptimalControl.jl](https://control-toolbox.org/OptimalControl.jl/dev/),
-a discretized problem with [JuMP](https://jump.dev). The package is part of the
+or as a [ModelingToolkit.jl](https://docs.sciml.ai/ModelingToolkit/stable/) `System`, a
+discretized problem with [JuMP](https://jump.dev). The package is part of the
 [control-toolbox ecosystem](https://github.com/control-toolbox).
 
 !!! note "Each modeling is an extension"
     The package alone lists the problems and their metadata. A modeling becomes available when
     its package is loaded: `using OptimalControl` for the OptimalControl modelings, `using JuMP`
-    for JuMP. See [Installation](@ref installation).
+    for JuMP, `using ModelingToolkit` for ModelingToolkit. See [Installation](@ref installation).
 
 ## The modelings
 
@@ -64,8 +65,9 @@ $(join(rows, "\n"))
 """)
 ```
 
-Every problem written in two modelings is checked to give the same nonlinear program in both,
-and the solves of every modeling are compared to one reference objective. Each
+The modelings of a problem are checked to describe the same problem: JuMP and the OptimalControl
+modelings give the same nonlinear program, ModelingToolkit the same continuous problem. Each
+modeling has its own reference objectives, computed from its own solves, and each
 [problem page](@ref problems-overview) shows the modelings side by side.
 
 ## Quick start
@@ -87,7 +89,8 @@ objective(sol)
 - **[Your first problem](@ref first-problem)**: get a problem, solve it, check the result.
 - **[Guided tour](@ref guided-tour)**: the collection, the metadata, the modelings.
 - **User guide**: [get a problem](@ref get-problem), solve it with
-  [OptimalControl](@ref solve-optimalcontrol) or [JuMP](@ref solve-jump),
+  [OptimalControl](@ref solve-optimalcontrol), [JuMP](@ref solve-jump) or
+  [ModelingToolkit](@ref solve-modelingtoolkit),
   [choose the initial guess](@ref initial-guess), [compare modelings](@ref compare-modelings),
   [plot a solution](@ref plot-solution).
 - **[Problems](@ref problems-overview)**: every problem, with its modelings and results.

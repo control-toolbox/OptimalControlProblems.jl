@@ -24,6 +24,7 @@ it can represent, and takes at retrieval only what it needs to build it:
 | :--- | :--- | :--- |
 | OptimalControl, scalarized OptimalControl | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem and its initial guess | `parameters`, `init` |
 | JuMP | a `JuMP.Model`, already discretized | `grid_size`, `scheme`, `ordering`, `parameters`, `init`, and the arguments of `JuMP.Model` |
+| ModelingToolkit | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem as a `ModelingToolkit.System`, and its initial guess (see [Solve with ModelingToolkit](@ref solve-modelingtoolkit)) | `parameters`, `init` |
 
 ```@example get
 pb = chain(OptimalControlBackend())
