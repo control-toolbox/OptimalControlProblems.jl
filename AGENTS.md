@@ -9,12 +9,18 @@ Quick-reference for any agent working on this repository.
 A collection of optimal control problems, each available in one or more modelings.
 
 ```text
-src/           # Module: problem registry and model backends (AbstractModelBackend)
-ext/           # Weak-dependency extensions, one per modeling:
-               # OptimalControlModels, OptimalControlScalarizedModels, JuMPModels,
-               # MetaData (the metadata and the description of each problem)
-test/          # Test suite: one file per modeling plus shared checks (aqua, init, solution)
-docs/          # Documentation site (Documenter)
+src/           # Module: the registry of problems and the API, one submodule per
+               # responsibility (Modelings, Metadata, References, Catalogue, Problems)
+ext/           # Weak-dependency extensions, one per package of a modeling
+               # (JuMPModels, ModelingToolkitModels, OptimalControlModels, which also
+               # holds the scalarized OptimalControl modeling), and the data of the problems:
+               # MetaData/ (metadata, description and reference objectives of each problem)
+               # and <Modeling>Models/ (the problem in a modeling, one file each)
+test/          # Test suite: one environment per modeling in suite/, shared checks in
+               # suite/core and common/, the slow tests in cron/ and robustness/
+tools/         # Scripts: new problem (new), linter (lint), references, cron and CI reports
+docs/          # Documentation site (Documenter, VitePress)
+.github/       # Workflows: CI, the weekly crons (a rotation each), release
 .ct-conventions/  # ct-conventions, cloned at the pinned tag (git-ignored)
 .ct-agents/    # ct-agents, cloned at the pinned tag (git-ignored)
 ```

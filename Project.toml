@@ -1,6 +1,6 @@
 name = "OptimalControlProblems"
 uuid = "59046045-fb9c-4c23-964f-ff0a25704f96"
-authors = ["Olivier Cots <olivier.cots@toulouse-inp.fr>"]
+authors = ["Jean-Baptiste Caillau", "Olivier Cots <olivier.cots@toulouse-inp.fr>", "Joseph Gergaud", "Pierre Martinon"]
 version = "0.5.0"
 
 [deps]
