@@ -135,6 +135,7 @@ with_status_page() do status_file
                         "Get a problem" => "guide/get.md",
                         "Solve with OptimalControl" => "guide/solve-optimalcontrol.md",
                         "Solve with JuMP" => "guide/solve-jump.md",
+                        "Solve with ModelingToolkit" => "guide/solve-modelingtoolkit.md",
                         "JuMP schemes" => "guide/jump-schemes.md",
                         "Initial guess" => "guide/initial-guess.md",
                         "Compare modelings" => "guide/compare.md",
