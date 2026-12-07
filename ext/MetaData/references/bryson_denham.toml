@@ -95,6 +95,80 @@ value = 4.000143422061432
             OptimalControlProblems = "0.5.0"
             Test = "1.11.0"
 
+[ModelingToolkit.shooting_single]
+agreement = true
+grid_size = 50
+parameters = "(t0 = 0.0, tf = 1.0, x1_t0 = 0.0, x2_t0 = 1.0, x1_tf = 0.0, x2_tf = -1.0, x1_max = 0.1111111111111111)"
+run = "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/47746404672"
+source = "computed"
+spread = 0.0
+value = 4.003649678840912
+
+    [[ModelingToolkit.shooting_single.results]]
+    configuration = "shooting=single solver=ipopt"
+    modeling = "ModelingToolkit"
+    objective = 4.003649678840912
+    platform = "cron-ModelingToolkit-1.13-ubuntu-latest"
+    [[ModelingToolkit.shooting_single.results]]
+    configuration = "shooting=single solver=ipopt"
+    modeling = "ModelingToolkit"
+    objective = 4.003649678840912
+    platform = "cron-ModelingToolkit-1.13-windows-latest"
+
+    [[ModelingToolkit.shooting_single.solutions]]
+    configurations = ["ModelingToolkit shooting=single solver=ipopt"]
+    objective = 4.003649678840912
+    solves = 2
+
+        [ModelingToolkit.shooting_single.solutions.reference]
+        arch = "x86_64"
+        commit = "9308d16632644a8664676bd07344fde4c6bcbfcb"
+        configuration = "shooting=single solver=ipopt"
+        cpu = "AMD EPYC 9V74 80-Core Processor"
+        iterations = 13
+        julia = "1.13.4"
+        modeler = "corleone"
+        modeling = "ModelingToolkit"
+        objective = 4.003649678840912
+        os = "Linux"
+        platform = "cron-ModelingToolkit-1.13-ubuntu-latest"
+        run = "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/47746404672"
+        solver = "ipopt"
+        status = "Success"
+        time = 20.1116
+        violation = 9.999149161443732e-9
+
+            [ModelingToolkit.shooting_single.solutions.reference.options]
+            hessian_approximation = "limited-memory"
+            linear_solver = "mumps"
+            max_iter = 1000
+            max_wall_time = 500.0
+            mu_strategy = "adaptive"
+            print_level = 0
+            sb = "yes"
+            tol = 1.0e-8
+
+            [ModelingToolkit.shooting_single.solutions.reference.versions]
+            ADNLPModels = "0.8.15"
+            CTBase = "0.30.18"
+            CTDirect = "1.1.8-beta"
+            CTModels = "0.19.8"
+            CTSolvers = "0.5.8"
+            ComponentArrays = "0.15.51"
+            Corleone = "2.2.0"
+            ExaModels = "0.12.2"
+            ForwardDiff = "1.5.0"
+            Ipopt = "1.17.1"
+            Ipopt_jll = "300.1400.2000+1"
+            MUMPS_seq_jll = "500.900.100+0"
+            ModelingToolkit = "11.48.0"
+            OptimalControl = "2.2.1-beta"
+            OptimalControlProblems = "0.5.0"
+            Optimization = "5.9.1"
+            OptimizationMOI = "1.6.2"
+            OrdinaryDiffEqTsit5 = "2.1.5"
+            Test = "1.11.0"
+
 [OptimalControl.trapeze]
 agreement = true
 grid_size = 500
