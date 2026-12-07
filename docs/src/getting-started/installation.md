@@ -48,5 +48,18 @@ When a problem is asked for in a modeling whose package is not loaded, the error
 package to load:
 
 ```@eval
-Main.CTBase.DevTools.repl_without_extensions(:OptimalControlProblems, "beam(JuMPBackend())")
+Main.CTBase.DevTools.repl_without_extensions(
+    :OptimalControlProblems, "using OptimalControlProblems", "beam(JuMPBackend())"
+)
+```
+
+When the problem does not exist in that modeling, the error says so, whether or not the
+package is loaded:
+
+```@eval
+Main.CTBase.DevTools.repl_without_extensions(
+    :OptimalControlProblems,
+    "using OptimalControlProblems",
+    "balanced_field(ModelingToolkitBackend())",
+)
 ```
