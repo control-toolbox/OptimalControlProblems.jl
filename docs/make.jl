@@ -125,7 +125,7 @@ with_status_page() do status_file
                     deploy_decision=deploy_decision,
                 ),
                 pages=[
-                    "Introduction" => "index.md",
+                    # index.md is the VitePress root — not listed here
                     "Getting started" => [
                         "Installation" => "getting-started/installation.md",
                         "Your first problem" => "getting-started/first-problem.md",
