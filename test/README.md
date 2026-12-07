@@ -12,7 +12,7 @@ test/
 ├── common/         # shared code, included by the tests (configurations, statuses, solvers)
 ├── suite/<group>/  # fast tests, run on every pull request
 ├── cron/<group>/   # slow tests of the same group, run by the crons
-└── robustness/<group>/ # robustness report of the group, run by the monthly cron (#378)
+└── robustness/<group>/ # robustness report of the group, run by the weekly cron (#378)
 ```
 
 - `suite/core/` has no extension loaded and runs in the dispatcher's process, always.
@@ -121,7 +121,7 @@ specific, for the reason given.
 | `test_contract`, `test_build`, `test_tableaux`, `test_signs` | ✓ ⁶ | — | — | — |
 
 1. The robustness of the initial guess is reported for one modeling of each kind of
-   transcription, monthly: JuMP and OptimalControl. The function is shared, so another
+   transcription, weekly: JuMP and OptimalControl. The function is shared, so another
    modeling needs a wrapper and a cron.
 2. A JuMP problem function returns the discretized model, not a `Problem`.
 3. Against the OptimalControl model, in its own environment, so that `comparison` stays free
@@ -336,7 +336,7 @@ the `System` of every problem is read as the data of a JuMP problem
 (`common/continuous_modelingtoolkit.jl`) and compared with the OptimalControl model by
 `Continuous.compare`, as `suite/comparison/test_modelings` does for JuMP. It runs in this
 environment, which therefore loads OptimalControl too, so that the `comparison` environment
-stays free of ModelingToolkit. Its convergence report (`cron/ModelingToolkit`, daily, a rotation with a budget, #435) gives
+stays free of ModelingToolkit. Its convergence report (`cron/ModelingToolkit`, weekly, a rotation with a budget, #435) gives
 the gap to the reference objective of ModelingToolkit for the single shooting
 (`[ModelingToolkit.shooting_single]`, #474), else to the objective of the analytic solution,
 when the problem has one; `violation` is the largest violation of the constraints of the NLP

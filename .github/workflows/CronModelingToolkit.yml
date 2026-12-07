@@ -2,8 +2,7 @@ name: Cron ModelingToolkit
 
 on:
   schedule:
-    # daily: a rotation (#435), each run tests the problems tested longest ago for an hour
-    - cron: "0 4 * * *"
+    - cron: "0 2 * * 1"
   workflow_dispatch:
     inputs:
       problems:
@@ -27,6 +26,5 @@ jobs:
     with:
       environment: ModelingToolkit
       problems: ${{ inputs.problems }}
-      budget: 3600
-      note: "`CronModelingToolkit.yml` · daily (04:00 UTC), a rotation with a budget of 1 h (#435) · Julia 1.13, Ubuntu + Windows, CPU"
+      note: "`CronModelingToolkit.yml` · weekly (Monday 02:00 UTC), a rotation with a budget of 4 h (#435) · Julia 1.13, Ubuntu + Windows, CPU"
     secrets: inherit

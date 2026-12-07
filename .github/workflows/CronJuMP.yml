@@ -2,11 +2,11 @@ name: Cron JuMP
 
 on:
   schedule:
-    - cron: "0 4 * * 2"
+    - cron: "0 3 * * 2"
   workflow_dispatch:
     inputs:
       problems:
-        description: "Only these problems, comma-separated (e.g. beam): publishes their results, leaves the reports, the state and the issues"
+        description: "These problems first, comma-separated (e.g. beam), then the others while the budget lasts"
         required: false
         default: ''
         type: string
@@ -26,5 +26,5 @@ jobs:
     with:
       environment: JuMP
       problems: ${{ inputs.problems }}
-      note: "`CronJuMP.yml` · weekly (Tuesday 04:00 UTC) · Julia 1.13, Ubuntu + Windows, CPU"
+      note: "`CronJuMP.yml` · weekly (Tuesday 03:00 UTC), a rotation with a budget of 4 h (#435) · Julia 1.13, Ubuntu + Windows, CPU"
     secrets: inherit

@@ -1,16 +1,20 @@
 # Cron workflows
 
 The cron workflows run the slow tests once per scope, independently of the pull request
-scope labels. They are staggered at 04:00 UTC:
+scope labels. Each runs once a week, on its own day and hour, and each is a rotation with a
+time budget (see below):
 
-| Workflow | Scope | Trigger | GPU |
+| Workflow | Scope | Trigger (UTC) | GPU |
 | --- | --- | --- | --- |
-| `CronJuMP.yml` | `JuMP` | Tuesday | No |
-| `CronOptimalControl.yml` | `OptimalControl` | Wednesday | Yes |
-| `CronOptimalControlScalarized.yml` | `OptimalControlScalarized` | Thursday | Yes |
-| `CronComparison.yml` | `comparison` | Friday | No |
-| `CronModelingToolkit.yml` | `ModelingToolkit` | Daily, a rotation (see below) | No |
-| `CronRobustness.yml` | `JuMP-robustness`, `OptimalControl-robustness` | 1st of the month | No |
+| `CronModelingToolkit.yml` | `ModelingToolkit` | Monday 02:00 | No |
+| `CronJuMP.yml` | `JuMP` | Tuesday 03:00 | No |
+| `CronOptimalControl.yml` | `OptimalControl` | Wednesday 04:00 | Yes |
+| `CronOptimalControlScalarized.yml` | `OptimalControlScalarized` | Thursday 05:00 | Yes |
+| `CronComparison.yml` | `comparison` | Friday 06:00 | No |
+| `CronRobustness.yml` | `JuMP-robustness`, `OptimalControl-robustness` | Saturday 07:00 | No |
+
+The `note` of each workflow (its cadence, platforms, CPU/GPU) is the one place that says
+when it runs: the reports and the summary table of the issues read it from there.
 
 Each thin workflow calls `cron-reusable.yml` (inputs `mode`: `cron`, or `robustness` for
 `test/robustness/`, #378; `scope`: the environment by default; `note`: one line describing
@@ -71,10 +75,19 @@ environment is removed once no entry refers to it. Everything is written by
 
 ## Rotation with a time budget
 
-A cron with a `budget` input (seconds; 0, the default, runs every problem) is a rotation
-(#435): `ModelingToolkit` for now, with 1 h, daily. Its `select` job orders the problems of
-the modeling, those with a file in `ext/<M>Models/`, from the one tested longest ago to the
-last tested. The date is that of its last result on `results`, and a problem never tested
+Every cron is a rotation (#435), with the `budget` input of `cron-reusable.yml` (seconds).
+The default, 4 h, keeps a job under the 6 h limit of GitHub, with the last problem started
+(at most 45 min) and the setup: a cron never has to be sized to its problems, and the
+problems that do not fit are tested by the next run. Today every cron tests all its problems
+well within it. `budget: 0` runs every problem in one process per environment instead.
+
+The rotation costs a process per problem: about 20 s more per problem than a single
+process (OptimalControl, measured locally, 2026-12-07: 139 s instead of 79 s for 3
+problems), for the isolation of each problem and a run that fits whatever the size of the
+collection. Its `select` job orders the problems of the modeling, those with a file in
+`ext/<M>Models/` (with several modelings, the `models` input, the problems they have in
+common: `comparison` runs those of JuMP and OptimalControl), from the one tested longest ago
+to the last tested. The date is that of its last result on `results`, and a problem never tested
 comes first (`tools/cron/select.py`). The tests then run each problem in its own Julia
 process, in that order, and start no new one once the budget is spent
 (`test_args`: `problem=<order> budget=<s>`, see `test/README.md`). A process that crashes
@@ -95,8 +108,9 @@ of `cron/state.json`):
 A run that crashed wrote no result, so its problems come first again in the next run. The
 `problems` input of a rotation puts those problems first; the run then goes on as usual.
 
-A convergence cron dispatched by hand takes an optional `problems` input (`beam` or
-`beam,chain`). Without a budget, it solves those problems only, and publishes their results and environments.
+A cron dispatched by hand takes an optional `problems` input (`beam` or `beam,chain`):
+those problems first, then the others while the budget lasts. With `budget: 0`, it solves
+those problems only, and publishes their results and environments.
 Its report and its state are written aside, unpublished, and the issues are left as they
 are: a restricted run cannot tell about the problems it did not solve, so `cron/<scope>.md`,
 `cron/state.json` and the issues stay those of the last complete run. Use it to check a
@@ -141,9 +155,11 @@ request that edits `ext/MetaData/<problem>.jl`.
 1. Add a `test/suite/<scope>/Project.toml` environment and, when appropriate, a
    `test/cron/<scope>/` directory.
 2. Add the scope to `test/runtests.jl` if it is opt-in.
-3. Add a thin `Cron<Scope>.yml` workflow with a free UTC slot, and call
+3. Add a thin `Cron<Scope>.yml` workflow on a free day and hour, and call
    `cron-reusable.yml` — set `note:` to one line saying what the scope is (cadence,
    platforms, CPU/GPU); it is shown under the scope name in the reports and the issues.
+   When the problems of the scope are not those of `ext/<environment>Models/`, set
+   `models:` (see the rotation above).
 4. Set `gpu: true` only when the scope has GPU-capable tests.
 5. Run the workflow manually twice: once with a deliberately failing fixture and once
    after fixing it. Verify issue updates and the `results` branch report.
