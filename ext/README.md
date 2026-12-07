@@ -32,7 +32,8 @@ ext/
    to an existing problem (a model file, a `:draft` status). Their `TODO`s mark what to write
    in place of the example; the linter (step 4) fails until none is left. A new modeling of
    the package needs its template there (a test checks it).
-1. **Metadata**, `MetaData/<problem>.jl`: an `OrderedDict` named `<problem>_meta` with
+1. **Metadata**, `MetaData/<problem>.jl`: an `OrderedDict`, the value of the file (it defines
+   no name), with
    - `:grid_size`, the default number of steps;
    - `:parameters`, a `NamedTuple` of the default parameters, or `nothing`; every bound of
      the problem is one of them, never a number written in a model;

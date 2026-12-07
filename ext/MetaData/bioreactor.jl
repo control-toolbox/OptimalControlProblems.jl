@@ -1,4 +1,4 @@
-bioreactor_meta = OrderedDict(
+OrderedDict(
     :grid_size => 600,
     :parameters => (
         t0=0,

@@ -28,7 +28,7 @@ A formulation.
 """
 
 const METADATA_TEXT = """
-foo_meta = OrderedDict(
+OrderedDict(
     :grid_size => 100,
     :parameters => (t0=0, tf=1, x_t0=0, x_u=1, guess=0.5),
     :parameter_info => (),

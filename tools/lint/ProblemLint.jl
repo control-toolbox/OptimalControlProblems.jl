@@ -46,8 +46,7 @@ package (just created, or under another root) can be linted.
 function metadata(problem::Symbol; root::AbstractString=pkgdir(OCP))
     sandbox = Module()
     Core.eval(sandbox, :(const OrderedDict = $(OCP.Metadata.OrderedDict)))
-    Base.include(sandbox, joinpath(root, "ext", "MetaData", "$(problem).jl"))
-    return Base.invokelatest(getglobal, sandbox, Symbol(problem, :_meta))
+    return Base.include(sandbox, joinpath(root, "ext", "MetaData", "$(problem).jl"))
 end
 
 """The `ProblemSource` of `problem`, read from the files of the package under `root`."""

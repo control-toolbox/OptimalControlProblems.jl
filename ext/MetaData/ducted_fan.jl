@@ -1,4 +1,4 @@
-ducted_fan_meta = OrderedDict(
+OrderedDict(
     :grid_size => 250,
     :parameters => (
         t0=0,

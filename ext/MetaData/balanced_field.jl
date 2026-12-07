@@ -1,4 +1,4 @@
-balanced_field_meta = OrderedDict(
+OrderedDict(
     :grid_size => 200,
     :parameters => (
         t0=0.0,

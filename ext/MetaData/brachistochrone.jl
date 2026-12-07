@@ -1,4 +1,4 @@
-brachistochrone_meta = OrderedDict(
+OrderedDict(
     :grid_size => 500,
     :parameters => (
         g=9.80665,
