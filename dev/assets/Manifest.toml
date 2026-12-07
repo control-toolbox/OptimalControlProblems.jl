@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "3edf56e528cf1922efdf718854ae0881c21d78d4"
+project_hash = "18a1709202aad47c148694c5d150a69aa41711e3"
 
 [[deps.ADNLPModels]]
 deps = ["ADTypes", "DifferentiationInterface", "ForwardDiff", "LinearAlgebra", "NLPModels", "ReverseDiff", "SparseArrays", "SparseConnectivityTracer", "SparseMatrixColorings"]
@@ -281,15 +281,15 @@ version = "0.30.18"
 
 [[deps.CTDirect]]
 deps = ["ADNLPModels", "CTBase", "CTModels", "CTParser", "CTSolvers", "DocStringExtensions", "ExaModels", "SolverCore", "SparseArrays", "SparseConnectivityTracer"]
-git-tree-sha1 = "38f6fbb168b844b7ceac71678b42c96daa20bba5"
+git-tree-sha1 = "14c67a8c2658f5c8036a63ad989e8212ac947cfe"
 uuid = "790bbbee-bee9-49ee-8912-a9de031322d5"
-version = "1.1.8-beta"
+version = "2.1.0"
 
 [[deps.CTFlows]]
 deps = ["ADTypes", "CTBase", "CTModels", "CTSolvers", "CommonSolve", "DocStringExtensions", "GPUArraysCore", "RecipesBase"]
-git-tree-sha1 = "d82116ac4932b8494e7f6f3deb312dce44753969"
+git-tree-sha1 = "7b99bd5e9ce4000141f2adeaeb22c0959b81bb61"
 uuid = "1c39547c-7794-42f7-af83-d98194f657c2"
-version = "0.18.1"
+version = "0.20.2"
 
     [deps.CTFlows.extensions]
     CTFlowsMakie = ["Makie"]
@@ -305,26 +305,26 @@ version = "0.18.1"
     StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 
 [[deps.CTLie]]
-deps = ["CTBase", "DocStringExtensions", "MacroTools"]
-git-tree-sha1 = "049bbb24dfa8b5d54cff2736352d76ce9e7782ae"
+deps = ["ADTypes", "CTBase", "DocStringExtensions", "MacroTools"]
+git-tree-sha1 = "6a212f07e76879948135c48819ddb1564d37a318"
 uuid = "6880e05b-3a7d-4cac-887c-30cb52c5fdde"
-version = "0.2.3"
+version = "0.3.2"
 
 [[deps.CTModels]]
 deps = ["CTBase", "DocStringExtensions", "LinearAlgebra", "MLStyle", "MacroTools", "OrderedCollections", "Parameters", "RecipesBase"]
-git-tree-sha1 = "25682b75dd2149f0abea4d4264a83e92c6171114"
+git-tree-sha1 = "f30687526152f39f7b8f4bb7fd4dc06ad4f9c1a9"
 uuid = "34c4fa32-2049-4079-8329-de33c2a22e2d"
-version = "0.19.8"
+version = "0.21.4"
 
     [deps.CTModels.extensions]
     CTModelsJLD = "JLD2"
-    CTModelsJSON = "JSON3"
+    CTModelsJSON = "JSON"
     CTModelsMakie = "Makie"
     CTModelsPlots = "Plots"
 
     [deps.CTModels.weakdeps]
     JLD2 = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
-    JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+    JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
     Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
     Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 
@@ -342,9 +342,9 @@ weakdeps = ["LinearAlgebra", "SparseArrays", "StaticArrays"]
 
 [[deps.CTSolvers]]
 deps = ["CTBase", "CTModels", "CommonSolve", "DocStringExtensions", "KernelAbstractions", "SolverCore"]
-git-tree-sha1 = "50e6edf7726eb7d620323fb4cc3c2e87392022c3"
+git-tree-sha1 = "611260bd4645b06b70a71b745bf96c87778f9f9b"
 uuid = "d3e8d392-8e4b-4d9b-8e92-d7d4e3650ef6"
-version = "0.5.8"
+version = "0.7.1"
 
     [deps.CTSolvers.extensions]
     CTSolversADNLPModels = "ADNLPModels"
@@ -357,6 +357,7 @@ version = "0.5.8"
     CTSolversMadNCL = ["MadNCL", "MadNLP", "NLPModels"]
     CTSolversMadNLP = ["MadNLP", "NLPModels"]
     CTSolversMadNLPGPU = ["MadNLPGPU", "CUDA", "CUDSS"]
+    CTSolversNLPModels = "NLPModels"
     CTSolversOrdinaryDiffEqTsit5 = "OrdinaryDiffEqTsit5"
     CTSolversSciMLIntegrator = ["DiffEqBase", "SciMLBase"]
     CTSolversUno = ["NLPModels", "UnoSolver"]
@@ -1944,9 +1945,9 @@ version = "0.5.6+0"
 
 [[deps.OptimalControl]]
 deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-git-tree-sha1 = "07c2d96cde77525ad4c354547a34a068132f314d"
+git-tree-sha1 = "9305d84b5584f2022ed1e3e0686c3c43fa4abaef"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
-version = "2.2.1-beta"
+version = "3.0.0-beta"
 
 [[deps.OptimalControlProblems]]
 deps = ["CTBase", "CTModels", "DocStringExtensions", "OrderedCollections", "SHA", "TOML"]
