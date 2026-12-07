@@ -32,7 +32,7 @@ const SCHEME = :trapeze
 const PROBLEMS = Ref{Union{Nothing,Vector{Symbol}}}(nothing)
 
 # Configurations per modeling. JuMP: `solver` selects the optimizer of `SolveJuMP`.
-# OptimalControl modelings, explicit mode of OptimalControl v2 (`SolveOptimalControl`):
+# OptimalControl modelings, explicit mode of OptimalControl v3 (`SolveOptimalControl`):
 # `modeler` (`:adnlp`, `:exa`) and `solver` (`:ipopt`, `:madnlp`). Every model is
 # discretized with the trapezoidal rule; the schemes become a dimension of this matrix with
 # #284.

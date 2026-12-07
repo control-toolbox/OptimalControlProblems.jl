@@ -1,4 +1,4 @@
-# Solve a problem of an OptimalControl modeling with OptimalControl v2, in explicit mode:
+# Solve a problem of an OptimalControl modeling with OptimalControl v3, in explicit mode:
 # the configuration of `Main.TestConfigs` names the modeler and the solver, the
 # discretization is the trapezoidal rule (the schemes are #284).
 module SolveOptimalControl
