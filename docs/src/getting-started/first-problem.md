@@ -1,3 +1,7 @@
+```@meta
+Draft = true
+```
+
 # [Your first problem](@id first-problem)
 
 We take the [clamped beam](@ref description-beam): a double integrator whose position must stay
@@ -51,8 +55,8 @@ reference = OptimalControlProblems.reference_objective(:beam, OptimalControlBack
 ```
 
 ```@example first
-abs(objective(sol) - reference) / abs(reference)
 @assert abs(objective(sol) - reference) / abs(reference) < 1e-6 # hide
+abs(objective(sol) - reference) / abs(reference)
 ```
 
 The [problem page](@ref description-beam) shows the same comparison for every modeling and

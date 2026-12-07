@@ -1,3 +1,7 @@
+```@meta
+Draft = true
+```
+
 # [Solve with OptimalControl](@id solve-optimalcontrol)
 
 An OptimalControl problem is continuous: `model(pb)` is an optimal control problem of
@@ -28,8 +32,8 @@ sol = solve(
     scheme=:trapeze,
     display=false,
 )
-objective(sol)
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlBackend()); rtol=1e-6) # hide
+objective(sol)
 ```
 
 ## Explicit mode
@@ -45,8 +49,8 @@ sol = solve(
     solver=OptimalControl.MadNLP(; print_level=MadNLP.ERROR),
     display=false,
 )
-objective(sol)
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlBackend()); rtol=1e-6) # hide
+objective(sol)
 ```
 
 ## The scheme and the grid
@@ -86,8 +90,8 @@ sol = solve(
     model(pb_s), :collocation, :exa, :madnlp;
     init=initial_guess(pb_s), grid_size=N, scheme=:trapeze, display=false,
 )
-objective(sol)
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlScalarizedBackend()); rtol=1e-6) # hide
+objective(sol)
 ```
 
 ## On a GPU

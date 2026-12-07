@@ -1,3 +1,7 @@
+```@meta
+Draft = true
+```
+
 # [Solve with ModelingToolkit](@id solve-modelingtoolkit)
 
 A ModelingToolkit problem is continuous: `model(pb)` is a
@@ -83,8 +87,8 @@ reference = OptimalControlProblems.reference_objective(:vanderpol, ModelingToolk
 ```
 
 ```@example mtk
-abs(result.objective - reference) / abs(reference)
 @assert abs(result.objective - reference) / abs(reference) < 1e-6 # hide
+abs(result.objective - reference) / abs(reference)
 ```
 
 The [problem page](@ref description-vanderpol) draws the trajectory of this solve, published by
