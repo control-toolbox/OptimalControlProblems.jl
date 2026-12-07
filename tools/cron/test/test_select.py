@@ -42,7 +42,17 @@ class TestSelect(unittest.TestCase):
     def test_problems_of_a_modeling(self):
         self.assertEqual(
             ["alpha", "beta", "delta", "gamma"],
-            SELECT.problems_of(self.models, self.metadata),
+            SELECT.problems_of([self.models], self.metadata),
+        )
+
+    def test_problems_of_several_modelings(self):
+        # a scope over two modelings (comparison) runs the problems they have in common
+        other = self.models.parent / "OtherModels"
+        other.mkdir()
+        for problem in ("beta", "gamma", "omega"):  # omega: not in the collection
+            (other / f"{problem}.jl").write_text("")
+        self.assertEqual(
+            ["beta", "gamma"], SELECT.problems_of([self.models, other], self.metadata)
         )
 
     def test_last_date_of_the_scope(self):
