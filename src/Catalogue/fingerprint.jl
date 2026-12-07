@@ -1,6 +1,16 @@
-# The files that define `problem`: its metadata, its description and its model in each
-# modeling where it exists. Its reference objectives are not part of it: they are computed
-# from its results.
+"""
+$(TYPEDSIGNATURES)
+
+The files that define `problem`: its metadata, its description and its model in each
+modeling where it exists. Its reference objectives are not part of it: they are computed
+from its results.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+
+# Returns
+- `Vector{String}`: the paths, the metadata and the description first.
+"""
 function _problem_files(problem::Symbol)
     files = [
         joinpath(Modelings.EXT_PATH, "MetaData", "$(problem).jl"),

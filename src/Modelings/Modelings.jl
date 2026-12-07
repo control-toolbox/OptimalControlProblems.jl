@@ -9,7 +9,7 @@ Depends on no other submodule.
 module Modelings
 
 using CTBase: CTBase
-using DocStringExtensions: TYPEDEF
+using DocStringExtensions: TYPEDEF, TYPEDSIGNATURES
 
 include(joinpath(@__DIR__, "backends.jl"))
 
