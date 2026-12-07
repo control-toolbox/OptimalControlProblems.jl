@@ -1,4 +1,40 @@
-# OptimalControlProblems.jl
+```@raw html
+---
+layout: home
+
+hero:
+  name: OptimalControlProblems.jl
+  text: Optimal control problems, ready to solve
+  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and a reference objective, written in OptimalControl and JuMP modelings.
+  actions:
+    - theme: brand
+      text: Get started
+      link: /getting-started/installation
+    - theme: alt
+      text: Browse the problems
+      link: /problems_browser
+    - theme: alt
+      text: GitHub
+      link: https://github.com/control-toolbox/OptimalControlProblems.jl
+    - theme: alt
+      text: Citing us
+      link: /#home-citing
+
+features:
+  - title: Two modelings
+    details: The continuous problem with OptimalControl.jl and a discretized problem with JuMP — checked to give the same nonlinear program.
+    link: /guide/compare
+  - title: Metadata-driven
+    details: Every problem carries its description, its parameters, a shared initial guess and a reference objective.
+    link: /problems-overview
+  - title: Results published
+    details: The solves of every modeling are compared to one reference objective; the cron results are drawn on the problem pages.
+    link: /problems-status
+  - title: An ecosystem
+    details: Part of control-toolbox — tutorials, benchmarks and applications built on OptimalControl.jl.
+    link: https://control-toolbox.org/OptimalControl.jl/dev/
+---
+```
 
 ```@meta
 CurrentModule = OptimalControlProblems
@@ -56,7 +92,7 @@ objective(sol)
   [plot a solution](@ref plot-solution).
 - **[Problems](@ref problems-overview)**: every problem, with its modelings and results.
 
-## Citing us
+## [Citing us](@id home-citing)
 
 If you use OptimalControlProblems.jl in your work, please cite us:
 
@@ -91,40 +127,37 @@ If you want to ask a question, feel free to start a discussion [here](https://gi
 - [BOCOP - A collection of examples](https://project.inria.fr/bocop/files/2017/05/Examples-BOCOP.pdf)
 - [COPS: Large-Scale Optimization Problems](https://www.mcs.anl.gov/~more/cops) and [COPSBenchmark.jl](https://github.com/MadNLP/COPSBenchmark.jl)
 
-## Reproducibility
+## [Reproducibility](@id home-reproducibility)
 
 ```@setup main
 using Pkg
 using InteractiveUtils
-using Markdown
 ```
 
-You can download the exact environment used to build this documentation:
+The pages of this site execute their code when the documentation is built, against a
+single pinned environment. You can inspect that environment below, or download it and
+rebuild it locally.
 
-```@raw html
-<ul>
-  <li>📦 <a href="./assets/Project.toml" download>Project.toml</a>: package dependencies</li>
-  <li>📋 <a href="./assets/Manifest.toml" download>Manifest.toml</a>: complete dependency tree with versions</li>
-</ul>
-```
+| Download | Contents |
+| :--- | :--- |
+| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |
+| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |
 
-::: details ℹ️ Version info
+::: details Environment used to build this documentation
+
+**Julia version and operating system**
 
 ```@example main
 versioninfo() # hide
 ```
 
-:::
-
-::: details 📦 Package status
+**Direct dependencies**
 
 ```@example main
 Pkg.status() # hide
 ```
 
-:::
-
-::: details 📚 Complete manifest
+**Full dependency tree**
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide

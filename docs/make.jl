@@ -71,7 +71,12 @@ PROBLEM_PAGES = generate_problem_pages()
 Draft = false
 ```
 =#
-draft = false
+# `DOCS_DRAFT=true` builds every page in draft mode; a single page is put in draft with a
+# `Draft = true` `@meta` block (docs/build-pages.sh does it to test pages one by one).
+draft = get(ENV, "DOCS_DRAFT", "false") == "true"
+
+# The check of `docs/build-pages.sh --check`: no deployment, the exit code is the build's.
+docs_check = get(ENV, "DOCS_CHECK", "false") == "true"
 
 src_dir = abspath(joinpath(@__DIR__, "..", "src"))
 ext_dir = abspath(joinpath(@__DIR__, "..", "ext"))
@@ -88,6 +93,21 @@ deploy_decision = Documenter.deploy_folder(
     devbranch="main",
     devurl="dev",
     push_preview=push_preview,
+)
+
+# ==============================
+# --- Build progress ---
+# ==============================
+# While Documenter expands the pages, print which page is running, its `k/N` counter, its
+# time and whether it is a draft, then a report of where the time went (concentration,
+# critical pages with their compile share, light pages). The generated site is unchanged.
+# The page times are also written to a TSV file, kept out of `build/` (DocumenterVitepress
+# moves its content) and git-ignored.
+CTBase.DevTools.track_documentation_build(;
+    critical_share=0.5,
+    max_critical=12,
+    show_sections=true,
+    tsv_path=joinpath(@__DIR__, ".page-times.tsv"),
 )
 
 with_status_page() do status_file
@@ -140,7 +160,9 @@ end
 # --- Deploy Documentation ---
 # ==============================
 bases_file = joinpath(@__DIR__, "build", "bases.txt")
-if !deploy_decision.all_ok
+if docs_check
+    @info "Skipping deployment: DOCS_CHECK=true (the draft check of docs/build-pages.sh --check)."
+elseif !deploy_decision.all_ok
     reason = if get(ENV, "GITHUB_EVENT_NAME", "") == "pull_request" && !push_preview
         "no preview requested (label `documentation push preview` absent)"
     else
