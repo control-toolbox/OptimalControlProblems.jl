@@ -35,7 +35,23 @@ struct Problem{M,I<:NamedTuple}
     metadata::OrderedDict{Symbol,Any}
 end
 
-# Called at the end of every problem file of the OptimalControl modelings.
+"""
+$(TYPEDSIGNATURES)
+
+The `Problem` a problem function returns, called at the end of every problem file of the
+OptimalControl and ModelingToolkit modelings.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `modeling::Symbol`: the name of the modeling.
+- `ocp`: the continuous model (an OptimalControl `Model`, a ModelingToolkit `System`).
+- `init::NamedTuple`: the initial guess it is built with.
+- `parameters::Union{Nothing,NamedTuple}`: the parameters it is built with.
+
+# Returns
+- `Problem`: the model, its initial guess, and a copy of the metadata of the problem with
+  these parameters.
+"""
 function _problem(
     problem::Symbol,
     modeling::Symbol,

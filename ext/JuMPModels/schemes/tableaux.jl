@@ -17,7 +17,12 @@ struct ButcherTableau
     c::Vector{Float64}
 end
 
-# The schemes of `OptimalControl.Collocation` that the JuMP models reproduce.
+"""
+The schemes of `OptimalControl.Collocation` that the JuMP models reproduce, as Butcher
+tableaux, by name: `trapeze`, `euler`, `euler_implicit`, `midpoint`.
+
+See also: [`JuMPModels.tableau`](@ref).
+"""
 const TABLEAUX = (
     trapeze=ButcherTableau(:trapeze, [0 0; 0.5 0.5], [0.5, 0.5], [0, 1]),
     euler=ButcherTableau(:euler, fill(0.0, 1, 1), [1], [0]),
@@ -47,7 +52,19 @@ function tableau(scheme::Symbol)
     return TABLEAUX[scheme]
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+The number of stages `s` of a tableau.
+
+# Arguments
+- `tab::ButcherTableau`: the tableau.
+
+# Returns
+- `Int`: the length of `b`.
+"""
 stage_count(tab::ButcherTableau) = length(tab.b)
+
 """`A` strictly lower triangular: each stage depends on the previous ones only."""
 function is_explicit(tab::ButcherTableau)
     s = stage_count(tab)
@@ -63,16 +80,81 @@ has_explicit_first_stage(tab::ButcherTableau) = iszero(tab.A[1, :]) && tab.c[1] 
 """First Same As Last: the last stage of a step is the first stage of the next one."""
 is_fsal(tab::ButcherTableau) = is_stiffly_accurate(tab) && has_explicit_first_stage(tab)
 
-# Reuse of the stages across steps: with FSAL, the dynamics are evaluated once per node.
+"""
+$(TYPEDEF)
+
+Trait: whether the stages of a scheme are reused across steps. With FSAL, the dynamics are
+evaluated once per node.
+
+# Interface Requirements
+
+Computed from the tableau by [`JuMPModels.stage_reuse`](@ref), never declared.
+
+See also: [`JuMPModels.FirstSameAsLast`](@ref), [`JuMPModels.NoStageReuse`](@ref).
+"""
 abstract type StageReuse <: CTBase.Traits.AbstractTrait end
+
+"""
+$(TYPEDEF)
+
+The last stage of a step is the first stage of the next one (FSAL, see
+[`JuMPModels.is_fsal`](@ref)): the dynamics are evaluated once per node.
+"""
 struct FirstSameAsLast <: StageReuse end
+
+"""
+$(TYPEDEF)
+
+No stage is shared between two steps.
+"""
 struct NoStageReuse <: StageReuse end
+
+"""
+$(TYPEDSIGNATURES)
+
+The [`JuMPModels.StageReuse`](@ref) trait of a tableau, computed from it.
+
+# Arguments
+- `tab::ButcherTableau`: the tableau.
+
+# Returns
+- `StageReuse`: `FirstSameAsLast()` when it is FSAL, `NoStageReuse()` otherwise.
+"""
 stage_reuse(tab::ButcherTableau) = is_fsal(tab) ? FirstSameAsLast() : NoStageReuse()
 
-# Control parametrization (CTDirect roadmap §2.2): one control per step; the stagewise
-# controls of the implicit Runge–Kutta schemes need stage unknowns.
+"""
+$(TYPEDEF)
+
+Trait: how the control is parametrized on a step (CTDirect roadmap, §2.2). The JuMP models
+have one control per step; the stagewise controls of the implicit Runge–Kutta schemes would
+need stage unknowns.
+
+# Interface Requirements
+
+Given by [`JuMPModels.control_parametrization`](@ref).
+
+See also: [`JuMPModels.StepwiseControl`](@ref).
+"""
 abstract type ControlParametrization <: CTBase.Traits.AbstractTrait end
+
+"""
+$(TYPEDEF)
+
+One control per step, the parametrization of every scheme of the JuMP models.
+"""
 struct StepwiseControl <: ControlParametrization end
+
+"""
+$(TYPEDSIGNATURES)
+
+The [`JuMPModels.ControlParametrization`](@ref) of a tableau: one control per step.
+
+# Arguments
+- `tab::ButcherTableau`: the tableau.
+
+# Returns
+- `StepwiseControl`: for every tableau of [`JuMPModels.TABLEAUX`](@ref).
+"""
 control_parametrization(::ButcherTableau) = StepwiseControl()
 
 """

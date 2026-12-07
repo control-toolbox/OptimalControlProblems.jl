@@ -118,13 +118,38 @@ end
 
 CTModels.Components.objective(ref::NumericalReference) = ref.objective
 
-# A TOML table as a `NamedTuple` with sorted keys, so that two equal tables give equal values.
+"""
+$(TYPEDSIGNATURES)
+
+A TOML table as a `NamedTuple` with sorted keys, so that two equal tables give equal values.
+
+# Arguments
+- `table`: a dictionary with string keys.
+
+# Returns
+- `NamedTuple`: its entries, keys as symbols, in sorted order.
+"""
 _namedtuple(table) = (; (Symbol(k) => table[k] for k in sort!(collect(keys(table))))...)
 
-# The `NumericalReference` of a known solution, from its table in a reference file, or
-# `nothing` for a file written before #409. Such a file still loads, so that
-# `tools/references/update.jl`, which loads the package, can write it again; the consistency
-# tests fail on it.
+"""
+$(TYPEDSIGNATURES)
+
+The `NumericalReference` of a known solution, from its table in a reference file.
+
+A file written before #409 has no `reference` table: it still loads, so that
+`tools/references/update.jl`, which loads the package, can write it again; the consistency
+tests fail on it.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `scheme::Symbol`: the discretization of the table.
+- `grid_size::Int`: the number of steps of the grid.
+- `solution`: the TOML table of the solution, with its `reference`.
+
+# Returns
+- `Union{Nothing,NumericalReference}`: the solution and how it was obtained, or `nothing`
+  for a file written before #409.
+"""
 function _numerical_reference(problem::Symbol, scheme::Symbol, grid_size::Int, solution)
     haskey(solution, "reference") || return nothing
     r = solution["reference"]

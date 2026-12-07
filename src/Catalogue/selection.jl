@@ -1,3 +1,13 @@
+"""
+$(TYPEDSIGNATURES)
+
+Warn when `problem` is a `:draft` in a modeling, with the notes of its metadata. Called by
+the problem functions of the extensions when a problem is built.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `modeling::Symbol`: the name of the modeling (`:OptimalControl`, `:JuMP`, …).
+"""
 function _warn_if_draft(problem::Symbol, modeling::Symbol)
     data = Metadata.METADATA_STORAGE[problem]
     statuses = data[:status]
@@ -8,6 +18,20 @@ function _warn_if_draft(problem::Symbol, modeling::Symbol)
     end
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+Check the `status` keyword of [`OptimalControlProblems.Catalogue.problems`](@ref).
+
+# Arguments
+- `status::Symbol`: the status asked for.
+
+# Returns
+- `Symbol`: `status`, when it is `:valid`, `:draft` or `:all`.
+
+# Throws
+- `CTBase.Exceptions.IncorrectArgument`: for any other status.
+"""
 function _validate_status(status::Symbol)
     status in (:valid, :draft, :all) || throw(
         CTBase.Exceptions.IncorrectArgument(
@@ -17,6 +41,24 @@ function _validate_status(status::Symbol)
     return status
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+The problems that exist in the given modelings with the given status, the list of
+[`OptimalControlProblems.Catalogue.problems`](@ref).
+
+# Arguments
+- `modelings`: the entries of the modelings in
+  [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref).
+- `status::Symbol`: `:valid`, `:draft` or `:all`.
+- `require_all::Bool`: in all the modelings (`true`), or in at least one (`false`).
+
+# Returns
+- `Vector{Symbol}`: the names of the problems, sorted.
+
+# Throws
+- `CTBase.Exceptions.IncorrectArgument`: for an unknown status.
+"""
 function _select_problems(modelings, status::Symbol; require_all::Bool=true)
     _validate_status(status)
     selected = Symbol[]
