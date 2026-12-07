@@ -79,7 +79,7 @@ const ADAPTERS = Dict{Symbol,NamedTuple}(
             costs and constraints. It is solved by direct single shooting with Corleone.jl: \
             the controls are piecewise constant and the state path constraints are imposed at the \
             nodes of the grid; these choices are not part of the model, so the snippet stops at \
-            the model (see [Solve with ModelingToolkit](@ref solve-modelingtoolkit)).",
+            the model; the guide page \"Solve with ModelingToolkit\" shows a solve.",
         packages=["ModelingToolkit", "Corleone", "ComponentArrays", "Optimization", "OptimizationMOI", "OrdinaryDiffEqTsit5", "Ipopt"],
         snippet=(problem, grid_size) -> """
             using ModelingToolkit, OptimalControlProblems
