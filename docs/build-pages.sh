@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Build the documentation once per page, each page alone: the page under test runs its
+# code, every other page is built in draft mode (a `Draft = true` `@meta` block put at its
+# top — below the frontmatter when the page carries one, so its VitePress layout holds).
+# A failing page is then easy to find, and its time is its own.
+#
+# Usage, from anywhere:
+#
+#   docs/build-pages.sh [PAGE ...]      build each given page alone — a path relative to
+#                                       docs/src/ (guide/get.md), a file name (get.md) or
+#                                       the same without extension; default: every tracked
+#                                       page of docs/src/ that has @example/@eval/@setup
+#                                       blocks
+#   docs/build-pages.sh --check         build once with every page in draft,
+#                                       DOCS_DRAFT=true DOCS_CHECK=true: no code runs, a
+#                                       broken reference fails the build, the exit code is
+#                                       the build's.
+#
+# The output of each build goes to docs/build-pages/<page>.log, and a summary line per
+# page to docs/build-pages/summary.txt: exit code, time, and the number of lines of the log
+# that report a problem (an error, a warning, a block that failed to run). The site of the
+# last build is in docs/build/1, as after `julia --project=docs docs/make.jl`.
+#
+# The generated pages (docs/src/problems/, the gallery, the status page) are not sources:
+# the script only touches pages tracked by git. It puts pages in draft by adding a
+# `Draft = true` `@meta` block, and removes that block on exit, whatever happens (a failure,
+# Ctrl-C). It only removes what it added, so a page edited while a build runs keeps its
+# edits. `docs/build-pages/` is git-ignored.
+
+set -euo pipefail
+
+DOCS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$DOCS_DIR")"
+SRC="$DOCS_DIR/src"
+OUT="$DOCS_DIR/build-pages"
+
+DRAFT_HEADER='```@meta
+Draft = true
+```'
+
+pages() { # every hand-written page, as a path relative to docs/src/ (generated pages are not tracked)
+    git -C "$REPO_DIR" ls-files 'docs/src/*.md' | sed 's|^docs/src/||'
+}
+
+has_frontmatter() { # a page that opens with a VitePress frontmatter @raw block
+    [ "$(head -n 1 "$1")" = '```@raw html' ] && [ "$(sed -n '2p' "$1")" = "---" ]
+}
+
+raw_block_end() { # the line number of the opening @raw block's closing fence
+    awk 'NR>1 && $0=="```" {print NR; exit}' "$1"
+}
+
+to_draft() {
+    if has_frontmatter "$1"; then
+        local end
+        end=$(raw_block_end "$1")
+        { head -n "$end" "$1"; printf '%s\n\n' "$DRAFT_HEADER"; tail -n "+$((end+1))" "$1"; } \
+            > "$1.tmp" && mv "$1.tmp" "$1"
+    else
+        { printf '%s\n\n' "$DRAFT_HEADER"; cat "$1"; } > "$1.tmp" && mv "$1.tmp" "$1"
+    fi
+}
+
+from_draft() { # remove the block added by to_draft, and nothing else
+    local f end
+    while IFS= read -r f; do
+        f="$SRC/$f"
+        if [ "$(head -n 3 "$f")" = "$DRAFT_HEADER" ]; then
+            tail -n +5 "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+        elif has_frontmatter "$f"; then
+            end=$(raw_block_end "$f")
+            if [ "$(sed -n "$((end+1)),$((end+3))p" "$f")" = "$DRAFT_HEADER" ]; then
+                sed "$((end+1)),$((end+4))d" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+            fi
+        fi
+    done < <(pages)
+}
+trap from_draft EXIT
+
+if [ "${1:-}" = "--check" ]; then
+    cd "$REPO_DIR"
+    DOCS_DRAFT=true DOCS_CHECK=true julia --project=docs docs/make.jl
+    exit $?
+fi
+
+resolve_page() { # guide/get.md, guide/get, get.md or get -> guide/get.md
+    local rel="${1#$SRC/}"
+    rel="${rel#docs/src/}"
+    rel="${rel%.md}.md"
+    if [ -f "$SRC/$rel" ]; then
+        printf '%s' "$rel"
+    else
+        git -C "$REPO_DIR" ls-files 'docs/src/*.md' | sed 's|^docs/src/||' \
+            | { grep -E "(^|/)${rel}\$" || true; } | head -1
+    fi
+}
+
+if [ $# -gt 0 ]; then
+    PAGES=()
+    for arg in "$@"; do
+        page="$(resolve_page "$arg")"
+        if [ -z "$page" ]; then
+            echo "no page matching '$arg' under docs/src/" >&2
+            exit 1
+        fi
+        PAGES+=("$page")
+    done
+else
+    PAGES=()
+    while IFS= read -r f; do
+        PAGES+=("${f#docs/src/}")
+    done < <(git -C "$REPO_DIR" grep -l -E '^```@(example|eval|setup)' -- 'docs/src/*.md')
+fi
+
+if [ ${#PAGES[@]} -eq 0 ]; then
+    echo "no pages to build" >&2
+    exit 1
+fi
+
+mkdir -p "$OUT"
+: > "$OUT/summary.txt"
+cd "$REPO_DIR"
+for page in "${PAGES[@]}"; do
+    from_draft
+    while IFS= read -r f; do
+        [ "$f" = "$page" ] && continue
+        to_draft "$SRC/$f"
+    done < <(pages)
+    log="$OUT/$(echo "${page%.md}" | tr '/' '-').log"
+    start=$(date +%s)
+    rc=0
+    julia --project=docs docs/make.jl > "$log" 2>&1 || rc=$?
+    problems=$(grep -cE 'failed to run|Error|ERROR|Warning' "$log" || true)
+    line="$page  exit=$rc  time=$(( $(date +%s) - start ))s  problem-lines=$problems"
+    echo "$line" | tee -a "$OUT/summary.txt"
+done

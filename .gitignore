@@ -20,6 +20,7 @@ deps/src/
 docs/build/
 # local preview of the documentation (docs/preview.sh)
 docs/build-preview*/
+docs/build-pages/
 docs/site/
 
 # --------------------
