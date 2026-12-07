@@ -51,49 +51,43 @@ SCOPE_INFO = {
     "JuMP": {
         "title": "JuMP — Nominal Convergence",
         "focus": "Default solver configuration (IPOPT/MadNLP on default discretization grids)",
-        "cadence": "Weekly (Tuesday 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU)",
     },
     "JuMP-robustness": {
         "title": "JuMP — Solver Robustness",
         "focus": "Perturbs IPOPT solver parameters (`mu_strategy`, `mu_init`) to test numerical stability (#378)",
-        "cadence": "Monthly (1st, 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU)",
     },
     "OptimalControl": {
         "title": "OptimalControl — Nominal Convergence",
         "focus": "High-level `OptimalControl.jl` modeling on standard grids and default solvers",
-        "cadence": "Weekly (Wednesday 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU + GPU)",
     },
     "OptimalControl-robustness": {
         "title": "OptimalControl — Solver Robustness",
         "focus": "Perturbs solver parameters for `OptimalControl.jl` formulations (#378)",
-        "cadence": "Monthly (1st, 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU)",
     },
     "OptimalControlScalarized": {
         "title": "OptimalControlScalarized — Nominal Convergence",
         "focus": "Scalarized modeling where vector states/controls are unrolled into scalar components",
-        "cadence": "Weekly (Thursday 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU + GPU)",
     },
     "comparison": {
         "title": "comparison — NLP Equivalence",
         "focus": "The JuMP NLP of every problem against CTDirect's (trapezoidal rule, interleaved ordering), no solver (#441)",
-        "cadence": "Weekly (Friday 04:00 UTC) · Julia 1.13, Ubuntu + Windows (CPU)",
     },
     "ModelingToolkit": {
         "title": "ModelingToolkit — Nominal Convergence",
         "focus": "Symbolic modeling backend with ModelingToolkit.jl",
-        "cadence": "Daily (04:00 UTC), a rotation with a budget of 1 h (#435) · Julia 1.13, Ubuntu + Windows (CPU)",
     },
 }
 
 
 def scope_meta(scope: str) -> dict[str, str]:
-    """Human-friendly title, focus and cadence for a scope, with fallback for unknown scopes."""
+    """Human-friendly title and focus of a scope, with fallback for unknown scopes. The
+    cadence is not here: it is the `note` of the workflow of the scope (its one source),
+    written in the section of the scope (`section_cadence`)."""
     return SCOPE_INFO.get(
         scope,
         {
             "title": scope,
             "focus": f"Automated cron tests for {scope}",
-            "cadence": "Scheduled workflow",
         },
     )
 
@@ -639,7 +633,7 @@ def issue_section(
         f"## {meta['title']}",
         "",
         f"**Focus:** {meta['focus']}",
-        f"**Cadence & runners:** {note or meta['cadence']}",
+        f"**Cadence & runners:** {note or 'Scheduled workflow'}",
         "",
         " · ".join(bits),
         "",
@@ -690,6 +684,20 @@ def github_slug(title: str) -> str:
     return cleaned.replace(" ", "-")
 
 
+def section_cadence(body: str, scope: str) -> str:
+    """The cadence of `scope` for the summary table, from the `note` of its workflow written
+    in its section (`` `CronJuMP.yml` · weekly (Tuesday 03:00 UTC), … · Julia 1.13, … ``):
+    its first part that is not the name of the workflow. "—" before the first run."""
+    start, end = section_bounds(body, scope)
+    match = re.search(r"\*\*Cadence & runners:\*\* (.+)", body[start:end]) if start >= 0 else None
+    if not match:
+        return "—"
+    parts = [part for part in match.group(1).split(" · ") if not part.startswith("`")]
+    if not parts:
+        return "—"
+    return parts[0][:1].upper() + parts[0][1:]
+
+
 def summary_markdown(body: str, kind: str) -> str:
     """Dashboard table of all scopes regenerated at the top of the issue."""
     statuses = section_statuses(body)
@@ -710,7 +718,7 @@ def summary_markdown(body: str, kind: str) -> str:
         else:
             status_badge = "✅ Clean"
         lines.append(
-            f"| [{meta['title']}](#{slug}) | {meta['focus']} | {meta['cadence'].split(' · ')[0]} | {status_badge} |"
+            f"| [{meta['title']}](#{slug}) | {meta['focus']} | {section_cadence(body, scope)} | {status_badge} |"
         )
     return "\n".join(lines)
 
@@ -968,7 +976,6 @@ def placeholder_section(scope: str, kind: str) -> str:
             f"## {meta['title']}",
             "",
             f"**Focus:** {meta['focus']}",
-            f"**Cadence & runners:** {meta['cadence']}",
             "",
             "*Awaiting next scheduled run.*",
         ]
