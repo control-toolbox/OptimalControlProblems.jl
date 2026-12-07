@@ -45,10 +45,37 @@ OptimalControlProblems.reference_objective(:beam, JuMPBackend())   # [!code ++]
 
 `solution_kind`, `references` and `best_reference` take the backend the same way.
 
+## The scalarized problems are a modeling
+
+The scalarized formulation (vector states and controls unrolled into scalar components) is
+the modeling `OptimalControlScalarizedBackend`: there is no `<problem>_s` function any more.
+Like the other OptimalControl modelings, it returns the continuous problem.
+
+```julia
+docp = beam_s(OptimalControlBackend(); grid_size=500)              # [!code --]
+pb = beam(OptimalControlScalarizedBackend())                       # [!code ++]
+```
+
+## `problems` lists the valid problems, by modeling
+
+`problems()` returns the problems that are `:valid` in at least one modeling, not every
+problem of the collection. Give a modeling to list its problems, several for those they have
+in common, and `status` (`:valid`, `:draft` or `:all`) to choose.
+
+```julia
+problems()                                                         # [!code --]
+problems(; status=:all)                                            # [!code ++]
+problems(JuMPBackend())                                            # [!code ++]
+problems(JuMPBackend(), OptimalControlBackend())                   # [!code ++]
+```
+
 ## Errors
 
 Passing `parameters` to a problem that has none throws
-`CTBase.Exceptions.PreconditionError`, instead of `CTBase.UnauthorizedCall`.
+`CTBase.Exceptions.PreconditionError`, instead of `CTBase.UnauthorizedCall`. A problem
+requested in a modeling whose package is not loaded throws `CTBase.Exceptions.ExtensionError`,
+and a problem the modeling does not have throws `CTBase.Exceptions.IncorrectArgument`:
+`problems(backend)` lists what it has.
 
 ## Accessors
 
