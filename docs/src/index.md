@@ -127,40 +127,37 @@ If you want to ask a question, feel free to start a discussion [here](https://gi
 - [BOCOP - A collection of examples](https://project.inria.fr/bocop/files/2017/05/Examples-BOCOP.pdf)
 - [COPS: Large-Scale Optimization Problems](https://www.mcs.anl.gov/~more/cops) and [COPSBenchmark.jl](https://github.com/MadNLP/COPSBenchmark.jl)
 
-## Reproducibility
+## [Reproducibility](@id home-reproducibility)
 
 ```@setup main
 using Pkg
 using InteractiveUtils
-using Markdown
 ```
 
-You can download the exact environment used to build this documentation:
+The pages of this site execute their code when the documentation is built, against a
+single pinned environment. You can inspect that environment below, or download it and
+rebuild it locally.
 
-```@raw html
-<ul>
-  <li>📦 <a href="./assets/Project.toml" download>Project.toml</a>: package dependencies</li>
-  <li>📋 <a href="./assets/Manifest.toml" download>Manifest.toml</a>: complete dependency tree with versions</li>
-</ul>
-```
+| Download | Contents |
+| :--- | :--- |
+| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |
+| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |
 
-::: details ℹ️ Version info
+::: details Environment used to build this documentation
+
+**Julia version and operating system**
 
 ```@example main
 versioninfo() # hide
 ```
 
-:::
-
-::: details 📦 Package status
+**Direct dependencies**
 
 ```@example main
 Pkg.status() # hide
 ```
 
-:::
-
-::: details 📚 Complete manifest
+**Full dependency tree**
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide
