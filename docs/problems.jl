@@ -301,7 +301,7 @@ function modeling_panel(problem::Symbol, spec, adapter, refs)
     ### [$(adapter.title)](@id $(anchor(problem, spec.name)))
 
     $(raw(status_badge(status)))
-    $(adapter.summary) Load $(join(("`$p`" for p in adapter.packages), " and ")).
+    $(adapter.summary) Load $(join(("`$p`" for p in adapter.packages), ", ", " and ")).
 
     $(draft)#### [Get and solve](@id $(anchor(problem, spec.name, :solve)))
 
