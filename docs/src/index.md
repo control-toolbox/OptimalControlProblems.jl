@@ -1,4 +1,40 @@
-# OptimalControlProblems.jl
+```@raw html
+---
+layout: home
+
+hero:
+  name: OptimalControlProblems.jl
+  text: Optimal control problems, ready to solve
+  tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and a reference objective, written in OptimalControl and JuMP modelings.
+  actions:
+    - theme: brand
+      text: Get started
+      link: /getting-started/installation
+    - theme: alt
+      text: Browse the problems
+      link: /problems_browser
+    - theme: alt
+      text: GitHub
+      link: https://github.com/control-toolbox/OptimalControlProblems.jl
+    - theme: alt
+      text: Citing us
+      link: /#home-citing
+
+features:
+  - title: Two modelings
+    details: The continuous problem with OptimalControl.jl and a discretized problem with JuMP — checked to give the same nonlinear program.
+    link: /guide/compare
+  - title: Metadata-driven
+    details: Every problem carries its description, its parameters, a shared initial guess and a reference objective.
+    link: /problems-overview
+  - title: Results published
+    details: The solves of every modeling are compared to one reference objective; the cron results are drawn on the problem pages.
+    link: /problems-status
+  - title: An ecosystem
+    details: Part of control-toolbox — tutorials, benchmarks and applications built on OptimalControl.jl.
+    link: https://control-toolbox.org/OptimalControl.jl/dev/
+---
+```
 
 ```@meta
 CurrentModule = OptimalControlProblems
@@ -56,7 +92,7 @@ objective(sol)
   [plot a solution](@ref plot-solution).
 - **[Problems](@ref problems-overview)**: every problem, with its modelings and results.
 
-## Citing us
+## [Citing us](@id home-citing)
 
 If you use OptimalControlProblems.jl in your work, please cite us:
 
