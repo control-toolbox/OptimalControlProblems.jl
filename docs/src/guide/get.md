@@ -1,5 +1,8 @@
 # [Get a problem](@id get-problem)
 
+How to choose problems, build one in a modeling, change its parameters, and read its metadata
+without building it.
+
 ```@example get
 using OptimalControl, JuMP, OptimalControlProblems
 ```
