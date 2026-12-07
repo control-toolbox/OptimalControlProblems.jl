@@ -55,7 +55,6 @@ end
 function add_fixture(package, problem)
     metadata_path = joinpath(package, "ext", "MetaData", "$(problem).jl")
     metadata = read(metadata_path, String)
-    metadata = replace(metadata, "$(problem)_meta" => "foo_meta"; count=1)
     metadata = replace(
         metadata, r"    :status => .*\n" => "    :status => (JuMP=:draft,),\n"; count=1
     )

@@ -1,5 +1,5 @@
 # TODO: the metadata of the problem, in place of those of the example (see ext/README.md).
-{{problem}}_meta = OrderedDict(
+OrderedDict(
     :grid_size => 100,
     # every bound of the problem is a parameter, never a number written in a model
     :parameters => (t0=0, tf=1, x_t0=1, x_u=2),

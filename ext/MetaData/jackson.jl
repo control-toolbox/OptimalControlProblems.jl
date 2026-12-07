@@ -1,4 +1,4 @@
-jackson_meta = OrderedDict(
+OrderedDict(
     :grid_size => 500,
     :parameters => (
         t0=0,
