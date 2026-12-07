@@ -7,8 +7,26 @@
 # - `:blocks`: the same pieces grouped by kind, all states, all controls, the variable; all
 #   dynamics, all path constraints, the boundary conditions.
 
+"""
+The orders of the unknowns and constraints of a JuMP model: `:interleaved` (CTDirect's) and
+`:blocks` (grouped by kind).
+"""
 const ORDERINGS = (:interleaved, :blocks)
 
+"""
+$(TYPEDSIGNATURES)
+
+Check the `ordering` keyword of a JuMP problem.
+
+# Arguments
+- `ordering::Symbol`: the order asked for.
+
+# Returns
+- `Symbol`: `ordering`, when it is one of [`JuMPModels.ORDERINGS`](@ref).
+
+# Throws
+- `CTBase.Exceptions.IncorrectArgument`: for any other ordering.
+"""
 function _check_ordering(ordering::Symbol)
     ordering in ORDERINGS || throw(
         CTBase.Exceptions.IncorrectArgument(
@@ -22,9 +40,20 @@ function _check_ordering(ordering::Symbol)
     return ordering
 end
 
-# Call the pieces `(kind, f)`, listed in CTDirect's order, in the order of `ordering`: as
-# listed, or grouped by kind (a stable sort keeps CTDirect's order within a kind). The
-# results come back in CTDirect's order.
+"""
+$(TYPEDSIGNATURES)
+
+Call the pieces of a model in the order of `ordering`: as listed, or grouped by kind (a
+stable sort keeps CTDirect's order within a kind).
+
+# Arguments
+- `pieces`: the pieces `(kind, f)`, listed in CTDirect's order; `f()` adds the piece to the
+  model and returns what it built.
+- `ordering`: `:interleaved` or `:blocks`.
+
+# Returns
+- `Vector{Any}`: the results of the calls, in CTDirect's order whatever the ordering.
+"""
 function _in_order(pieces, ordering)
     order = ordering === :interleaved ? eachindex(pieces) : sortperm(first.(pieces))
     results = Vector{Any}(undef, length(pieces))
@@ -34,10 +63,51 @@ function _in_order(pieces, ordering)
     return results
 end
 
-_at(a, i) = a isa AbstractVector ? a[i + 1] : a            # value at node i (0-based)
+"""
+$(TYPEDSIGNATURES)
+
+The value of `a` at the node `i` (0-based): its entry when it is given per node, itself when
+it is a constant.
+
+# Arguments
+- `a`: a constant, or a vector of one value per node.
+- `i`: the index of the node, from 0.
+
+# Returns
+- the value at the node.
+"""
+_at(a, i) = a isa AbstractVector ? a[i + 1] : a
+
+"""
+$(TYPEDSIGNATURES)
+
+The value of a time, fixed or a JuMP variable (a free time).
+
+# Arguments
+- `a`: a number, or a JuMP variable.
+- `value`: the function that gives the value of a variable (`JuMP.value`, or
+  `JuMP.start_value` before a solve).
+
+# Returns
+- `Number`: `a` when it is a number, `value(a)` otherwise.
+"""
 _value(a, value) = a isa Number ? a : JuMP.value(value, a)
 
-# One JuMP variable, named as a container element (`x₁[3]`) or a scalar (`tf`).
+"""
+$(TYPEDSIGNATURES)
+
+One JuMP variable of a component, with its bounds, named as a container element (`x₁[3]`) or
+a scalar (`tf`).
+
+# Arguments
+- `model`: the JuMP model.
+- `c::Component`: the component, with its bounds (constants, or one value per node).
+- `name`: the name of the variable.
+- `i`: the index of the node (0-based), or `nothing` for a component without nodes.
+
+# Returns
+- `JuMP.VariableRef`: the variable, bounded when the component is.
+"""
 function _variable(model, c::Component, name, i)
     x = JuMP.@variable(model, base_name=name)
     lower = isnothing(i) ? c.lower : _at(c.lower, i)
@@ -47,6 +117,19 @@ function _variable(model, c::Component, name, i)
     return x
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+A constraint `lower ≤ f ≤ upper`, an equality when both bounds are equal.
+
+# Arguments
+- `model`: the JuMP model.
+- `lower`, `upper`: the bounds.
+- `f`: the constrained expression.
+
+# Returns
+- `JuMP.ConstraintRef`: the constraint added to the model.
+"""
 function _constraint(model, lower, f, upper)
     return if lower == upper
         JuMP.@constraint(model, f == lower)
@@ -55,12 +138,36 @@ function _constraint(model, lower, f, upper)
     end
 end
 
-# Stage `Z = X_i + θ (X_{i+1} - X_i)` of a step, and its time; a stage at a node is the node.
+"""
+$(TYPEDSIGNATURES)
+
+The stage `Z = X_i + θ (X_{i+1} - X_i)` of a step; a stage at a node is the node itself.
+
+# Arguments
+- `xi`, `xj`: the unknowns at the first and last nodes of the step.
+- `θ`: the position of the stage, from `0` (the first node) to `1` (the last).
+
+# Returns
+- the stage: `xi` or `xj`, or their affine combination.
+"""
 function _stage(xi, xj, θ)
     θ == 0 && return xi
     θ == 1 && return xj
     return [(1 - θ) * a + θ * b for (a, b) in zip(xi, xj)]
 end
+"""
+$(TYPEDSIGNATURES)
+
+The time of a stage of a step: a node when `c` is `0` or `1`, `ti + c Δt` otherwise.
+
+# Arguments
+- `ti`, `tj`: the times of the first and last nodes of the step.
+- `Δt`: the length of the step.
+- `c`: the abscissa of the stage in the tableau.
+
+# Returns
+- the time of the stage.
+"""
 _stage_time(ti, tj, Δt, c) =
     if c == 0
         ti
@@ -70,7 +177,18 @@ _stage_time(ti, tj, Δt, c) =
         ti + c * Δt
     end
 
-# Quadrature of the stage values `G` with the weights `b`.
+"""
+$(TYPEDSIGNATURES)
+
+The quadrature of the stage values with the weights of the tableau.
+
+# Arguments
+- `b`: the weights.
+- `G`: the values at the stages.
+
+# Returns
+- `sum(b[j] * G[j])`, or `G[1]` itself for a one-stage scheme of weight one.
+"""
 function _weighted(b, G)
     return length(b) == 1 && b[1] == 1 ? G[1] : sum(b[j] * G[j] for j in eachindex(b))
 end
@@ -221,9 +339,33 @@ function build(
     return model
 end
 
-# The value of a component of the initial guess (#377) at time `t`: a constant, a vector, or
-# a function of `t`; `k` is the index of the component (a one-dimensional one is a scalar).
+"""
+$(TYPEDSIGNATURES)
+
+The value of a component of the initial guess (#377) at time `t`.
+
+# Arguments
+- `g`: a constant, a vector, or a function of the time.
+- `t`: the time.
+
+# Returns
+- `g(t)` for a function, `g` otherwise.
+"""
 _guess(g, t) = g isa Function ? g(t) : g
+
+"""
+$(TYPEDSIGNATURES)
+
+The component `k` of a value of the initial guess: a one-dimensional value is a scalar
+(`DIM1`).
+
+# Arguments
+- `y`: a number or a vector.
+- `k`: the index of the component.
+
+# Returns
+- `y` for a number, `y[k]` otherwise.
+"""
 _component(y, k) = y isa Number ? y : y[k]
 
 """

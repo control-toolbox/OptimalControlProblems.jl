@@ -7,12 +7,22 @@ using DocStringExtensions: TYPEDSIGNATURES
 
 # Include only files belonging to this modeling. The file presence is the
 # source of truth for availability.
-rel_path_problems = "ModelingToolkitModels"
 for problem in OptimalControlProblems.problems(ModelingToolkitBackend(); status=:all)
-    include(joinpath(rel_path_problems, "$(problem).jl"))
+    include(joinpath("ModelingToolkitModels", "$(problem).jl"))
 end
 
-# Strip '(t)' or '(..)' parameter/call syntax from symbolic names to match standard component names
+"""
+$(TYPEDSIGNATURES)
+
+The name of a symbolic variable without its call syntax, `"x₁(t)"` → `"x₁"`, `"u(..)"` → `"u"`:
+the component names of the other modelings.
+
+# Arguments
+- `s::AbstractString`: the printed symbolic variable.
+
+# Returns
+- `String`: the name, without the trailing parenthesized part.
+"""
 _strip_symbolic_call(s::AbstractString) = replace(s, r"\(.*\)$" => "")
 
 """

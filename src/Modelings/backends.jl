@@ -17,7 +17,15 @@ struct OptimalControlScalarizedBackend <: AbstractModelBackend end
 """Select the ModelingToolkit modeling."""
 struct ModelingToolkitBackend <: AbstractModelBackend end
 
-# Keep the modeling table as the single place to add a backend.
+"""
+The table of the modelings, the single place where a modeling is declared: one named tuple
+per modeling, with its `name` (a `Symbol`, the key of the statuses in the metadata), its
+`backend` type, the `directory` of its models in `ext/`, and the `weakdep` package whose
+extension loads them.
+
+See also: [`OptimalControlProblems.Modelings.MODELING_BY_TYPE`](@ref),
+[`OptimalControlProblems.Modelings.WEAKDEPS`](@ref).
+"""
 const MODELING_SPECS = (
     (
         name=:OptimalControl,
@@ -40,10 +48,18 @@ const MODELING_SPECS = (
     ),
 )
 
+"""
+The entry of [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref) of each backend type.
+"""
 const MODELING_BY_TYPE = Dict(spec.backend => spec for spec in MODELING_SPECS)
+
+"""
+The weak dependency of each backend type: the package to load for its modeling, named by the
+`ExtensionError` of a problem asked for without it.
+"""
 const WEAKDEPS = Dict(spec.backend => spec.weakdep for spec in MODELING_SPECS)
 
-# The `ext/` directory of the package, where the models of each modeling live.
+"""The `ext/` directory of the package, where the models of each modeling live."""
 const EXT_PATH = normpath(joinpath(@__DIR__, "..", "..", "ext"))
 
 # The modeling directories are precompilation dependencies: adding a problem file must
@@ -52,16 +68,55 @@ for spec in MODELING_SPECS
     Base.include_dependency(joinpath(EXT_PATH, spec.directory))
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+The entry of [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref) of a backend.
+
+# Arguments
+- `backend::AbstractModelBackend`: the backend of a modeling.
+
+# Returns
+- `NamedTuple`: its `name`, `backend`, `directory` and `weakdep`.
+
+# Throws
+- `CTBase.Exceptions.IncorrectArgument`: when the backend has no entry in the table.
+"""
 function _modeling_spec(::T) where {T<:AbstractModelBackend}
     return get(MODELING_BY_TYPE, T) do
         return throw(CTBase.Exceptions.IncorrectArgument("Unknown modeling backend $(T)"))
     end
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+The path of the model file of `problem` in a modeling, whether it exists or not.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `spec`: the entry of the modeling in [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref).
+
+# Returns
+- `String`: `ext/<directory>/<problem>.jl`.
+"""
 function _problem_file(problem::Symbol, spec)
     return joinpath(EXT_PATH, spec.directory, "$(problem).jl")
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+Whether `problem` exists in a modeling: its model file is there (the single source of truth
+of the availability of a problem, `ext/README.md`).
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `spec`: the entry of the modeling in [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref).
+
+# Returns
+- `Bool`: `true` when `ext/<directory>/<problem>.jl` exists.
+"""
 function _problem_exists(problem::Symbol, spec)
     return isfile(_problem_file(problem, spec))
 end

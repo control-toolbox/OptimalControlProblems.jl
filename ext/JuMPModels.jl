@@ -16,9 +16,8 @@ include(joinpath("JuMPModels", "schemes", "build.jl"))
 
 # Include only files belonging to this modeling. The file presence is the
 # source of truth for availability.
-rel_path_problems = "JuMPModels"
 for problem in OptimalControlProblems.problems(JuMPBackend(); status=:all)
-    include(joinpath(rel_path_problems, "$(problem).jl"))
+    include(joinpath("JuMPModels", "$(problem).jl"))
 end
 
 """
@@ -596,20 +595,53 @@ function OptimalControlProblems.solution(
     )
 end
 
-# The control at the `N+1` nodes, one column per component. A scheme without final control
-# has one control per step: the last one is repeated at the last node, as CTDirect does.
+"""
+$(TYPEDSIGNATURES)
+
+The control of a solved model at the `N+1` nodes. A scheme without final control has one
+control per step: the last one is repeated at the last node, as CTDirect does.
+
+# Arguments
+- `model::JuMP.GenericModel`: the solved model.
+- `N::Int`: the number of steps.
+
+# Returns
+- `Matrix{Float64}`: one row per node, one column per component.
+"""
 function _control_at_nodes(model::JuMP.GenericModel, N::Int)
     U = _values(model, CTModels.Models.control_components(model), JuMP.value)
     return size(U, 1) == N ? vcat(U, U[end:end, :]) : U
 end
 
-# Interpolation of the control between the nodes: linear for a scheme with final control,
-# steppost for one control per step.
+"""
+$(TYPEDSIGNATURES)
+
+The interpolation of the control between the nodes, for the solution built from the model.
+
+# Arguments
+- `model::JuMP.GenericModel`: the model, with its `:scheme`.
+
+# Returns
+- `Symbol`: `:linear` for a scheme with a final control, `:constant` (steppost) for one
+  control per step.
+"""
 function _control_interpolation(model::JuMP.GenericModel)
     return has_final_control(tableau(model[:scheme])) ? :linear : :constant
 end
 
-# Values of the variables or constraints `names` of the model, one column each.
+"""
+$(TYPEDSIGNATURES)
+
+The values of variables or constraints of the model, read by `f`.
+
+# Arguments
+- `model::JuMP.GenericModel`: the model.
+- `names`: the names of the containers (`"x₁"`, …).
+- `f`: what to read of each element (`JuMP.value`, `JuMP.dual`, …).
+
+# Returns
+- `Matrix{Float64}`: one column per name, one row per element.
+"""
 function _values(model::JuMP.GenericModel, names, f)
     return reduce(
         hcat, [Float64[f(x) for x in collect(model[Symbol(name)])] for name in names]

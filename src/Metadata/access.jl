@@ -84,7 +84,21 @@ collocation (#435). At most the grid of the problem.
 """
 const MODELING_TOOLKIT_GRID_SIZE = 50
 
-# the default of a modeling: the grid of the problem (`:grid_size`), coarser for shooting
+"""
+$(TYPEDSIGNATURES)
+
+The default grid of a modeling, used when the metadata has no `:grid_sizes` entry for it: the
+grid of the problem (the field `:grid_size`), at most
+[`OptimalControlProblems.Metadata.MODELING_TOOLKIT_GRID_SIZE`](@ref) steps for
+ModelingToolkit, solved by shooting.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `backend`: the backend of the modeling.
+
+# Returns
+- `Int`: the number of steps.
+"""
 function _grid_size(problem::Symbol, ::Modelings.AbstractModelBackend)
     return problem_metadata(problem)[:grid_size]
 end
@@ -199,8 +213,19 @@ function initial_guess_data(problem::Symbol, parameters::Union{Nothing,NamedTupl
     return problem_metadata(problem)[:init](parameters_data(problem, parameters))
 end
 
-# The initial guess a problem is built with: `init` if given, otherwise the one of the
-# metadata for the parameters `params` of the problem.
+"""
+$(TYPEDSIGNATURES)
+
+The initial guess a problem is built with, by the problem functions of the extensions.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `params`: the parameters the problem is built with.
+- `init`: the initial guess given by the user, or `nothing`.
+
+# Returns
+- `NamedTuple`: `init` when given, otherwise the one of the metadata for `params`.
+"""
 function _initial_guess(problem::Symbol, params, init)
     isnothing(init) || return init
     return problem_metadata(problem)[:init](params)
