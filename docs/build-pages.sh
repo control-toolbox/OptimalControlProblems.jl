@@ -9,7 +9,7 @@
 #   docs/build-pages.sh [PAGE ...]      build each given page alone — a path relative to
 #                                       docs/src/ (guide/get.md), a file name (get.md) or
 #                                       the same without extension; default: every tracked
-#                                       page of docs/src/ that has @example/@eval/@setup
+#                                       page of docs/src/ that has @example/@repl/@eval/@setup
 #                                       blocks
 #   docs/build-pages.sh --check         build once with every page in draft,
 #                                       DOCS_DRAFT=true DOCS_CHECK=true: no code runs, a
@@ -109,7 +109,7 @@ else
     PAGES=()
     while IFS= read -r f; do
         PAGES+=("${f#docs/src/}")
-    done < <(git -C "$REPO_DIR" grep -l -E '^```@(example|eval|setup)' -- 'docs/src/*.md')
+    done < <(git -C "$REPO_DIR" grep -l -E '^```@(example|repl|eval|setup)' -- 'docs/src/*.md')
 fi
 
 if [ ${#PAGES[@]} -eq 0 ]; then

@@ -20,23 +20,27 @@ nothing # hide
 
 The method is described by symbols: discretization, modeler, solver.
 
-```@example oc
+```@repl oc
 sol = solve(
     model(pb), :collocation, :adnlp, :ipopt;
     init=initial_guess(pb),
     grid_size=N,
     scheme=:trapeze,
     display=false,
-)
+);
 objective(sol)
+```
+
+```@example oc
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlBackend()); rtol=1e-6) # hide
+nothing # hide
 ```
 
 ## Explicit mode
 
 The same method, built from its components, each with its options:
 
-```@example oc
+```@repl oc
 sol = solve(
     model(pb);
     init=initial_guess(pb),
@@ -44,9 +48,13 @@ sol = solve(
     modeler=OptimalControl.Exa(),
     solver=OptimalControl.MadNLP(; print_level=MadNLP.ERROR),
     display=false,
-)
+);
 objective(sol)
+```
+
+```@example oc
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlBackend()); rtol=1e-6) # hide
+nothing # hide
 ```
 
 ## The scheme and the grid
@@ -54,15 +62,12 @@ objective(sol)
 The reference objective of a problem is computed for a scheme on a grid: compare a solve to the
 reference of the same discretization.
 
-```@example oc
+```@repl oc
 sol = solve(
     model(pb), :collocation, :adnlp, :ipopt;
     init=initial_guess(pb), grid_size=100, scheme=:midpoint, display=false,
-)
+);
 objective(sol)
-```
-
-```@example oc
 OptimalControlProblems.reference_objective(
     :beam, OptimalControlBackend(); grid_size=100, scheme=:midpoint
 )
@@ -76,18 +81,19 @@ OptimalControlProblems.reference_objective(
 Some problems are also written with scalar components only, which the ExaModels modeler
 needs on GPU. They are the same problems: the same NLP is checked on every pull request.
 
-```@example oc
+```@repl oc
 problems(OptimalControlScalarizedBackend())
-```
-
-```@example oc
-pb_s = beam(OptimalControlScalarizedBackend())
+pb_s = beam(OptimalControlScalarizedBackend());
 sol = solve(
     model(pb_s), :collocation, :exa, :madnlp;
     init=initial_guess(pb_s), grid_size=N, scheme=:trapeze, display=false,
-)
+);
 objective(sol)
+```
+
+```@example oc
 @assert isapprox(objective(sol), OptimalControlProblems.reference_objective(:beam, OptimalControlScalarizedBackend()); rtol=1e-6) # hide
+nothing # hide
 ```
 
 ## On a GPU

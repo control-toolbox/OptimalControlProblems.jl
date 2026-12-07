@@ -9,7 +9,7 @@ using OptimalControl, JuMP, OptimalControlProblems
 
 ## Choose the problems
 
-```@example get
+```@repl get
 problems(OptimalControlBackend())
 ```
 
@@ -29,12 +29,9 @@ it can represent, and takes at retrieval only what it needs to build it:
 | JuMP | a `JuMP.Model`, already discretized | `grid_size`, `scheme`, `ordering`, `parameters`, `init`, and the arguments of `JuMP.Model` |
 | ModelingToolkit | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem as a `ModelingToolkit.System`, and its initial guess (see [Solve with ModelingToolkit](@ref solve-modelingtoolkit)) | `parameters`, `init` |
 
-```@example get
+```@repl get
 pb = chain(OptimalControlBackend())
-```
-
-```@example get
-nlp = chain(JuMPBackend(); grid_size=50)
+nlp = chain(JuMPBackend(); grid_size=50);
 num_variables(nlp)
 ```
 
@@ -43,12 +40,9 @@ num_variables(nlp)
 The default parameters are in the metadata; `parameters` replaces some of them, the others keep
 their default value.
 
-```@example get
+```@repl get
 parameters_data(:beam)
-```
-
-```@example get
-pb = beam(OptimalControlBackend(); parameters=(x₁_u=0.2,))
+pb = beam(OptimalControlBackend(); parameters=(x₁_u=0.2,));
 metadata(pb)[:parameters]
 ```
 
@@ -68,6 +62,6 @@ The [problem page](@ref description-beam) of each problem lists its parameters.
 | `OptimalControlProblems.features(:p)` | dimensions, kind of cost, free times, constraints |
 | `OptimalControlProblems.status(:p)` | the status in each modeling |
 
-```@example get
+```@repl get
 OptimalControlProblems.features(:chain)
 ```

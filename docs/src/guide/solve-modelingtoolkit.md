@@ -23,12 +23,9 @@ vector the solver optimizes.
 We take the [Van der Pol oscillator](@ref description-vanderpol): a Lagrange cost, a fixed
 final time, no path constraint.
 
-```@example mtk
-pb = vanderpol(ModelingToolkitBackend())
+```@repl mtk
+pb = vanderpol(ModelingToolkitBackend());
 sys = model(pb)
-```
-
-```@example mtk
 initial_guess(pb)
 ```
 
@@ -63,14 +60,15 @@ The Hessian is approximated by L-BFGS (`hessian_approximation="limited-memory"`)
 examples of Corleone: the exact one, by automatic differentiation through the integration of
 every interval, is dense and costly.
 
-```@example mtk
+```@repl mtk
 result = solve(
     problem, Ipopt.Optimizer();
     tol=1e-8, mu_strategy="adaptive",
     hessian_approximation="limited-memory",
     print_level=0, sb="yes",
-)
-result.retcode, result.objective
+);
+result.retcode
+result.objective
 ```
 
 ## Check the result
@@ -78,13 +76,14 @@ result.retcode, result.objective
 Each modeling has its own reference objective, computed from its own solves on its own grid.
 The one of ModelingToolkit is for single shooting on its default grid:
 
-```@example mtk
+```@repl mtk
 reference = OptimalControlProblems.reference_objective(:vanderpol, ModelingToolkitBackend())
+abs(result.objective - reference) / abs(reference)
 ```
 
 ```@example mtk
-abs(result.objective - reference) / abs(reference)
 @assert abs(result.objective - reference) / abs(reference) < 1e-6 # hide
+nothing # hide
 ```
 
 The [problem page](@ref description-vanderpol) draws the trajectory of this solve, published by
