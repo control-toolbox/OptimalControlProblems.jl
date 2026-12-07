@@ -23,11 +23,11 @@ OptimalControlModels = "OptimalControl"
 
 [compat]
 CTBase = "0.30"
-CTModels = "0.19"
+CTModels = "0.21"
 DocStringExtensions = "0.9"
 JuMP = "1"
 ModelingToolkit = "11"
-OptimalControl = "2.2"
+OptimalControl = "3"
 OrderedCollections = "1, 2"
 SHA = "0.7, 1"
 TOML = "1"
