@@ -1,14 +1,15 @@
 """The problems a rotating cron runs, in order (#435).
 
 A cron with a time budget runs the problems of its modeling one per process, while the budget
-lasts. This script gives their order: the problems tested longest ago first, by the date of
+lasts. A scope over several modelings (`comparison`: JuMP against OptimalControl) runs the
+problems they have in common: give one `--models-dir` per modeling. This script gives their order: the problems tested longest ago first, by the date of
 their last result for the scope on the `results` branch (`problems/<problem>/result.json`,
 written by `report.py`). A problem with no result comes first; ties are broken by name. A run
 that crashed wrote no result, so its problems stay first for the next run.
 
 Usage:
     python3 tools/cron/select.py --scope ModelingToolkit \
-        --models-dir ext/ModelingToolkitModels --metadata-dir ext/MetaData \
+        --models-dir ext/ModelingToolkitModels [--models-dir ...] --metadata-dir ext/MetaData \
         [--results-dir <checkout of the results branch>]
 
 Prints the problems, comma-separated, ready for `problem=`.
@@ -20,11 +21,14 @@ import json
 import pathlib
 
 
-def problems_of(models_dir: pathlib.Path, metadata_dir: pathlib.Path) -> list[str]:
-    """The problems of a modeling: a file `<problem>.jl` in its directory (the single source
-    of truth, `ext/README.md`) for a problem of the collection (a metadata file)."""
-    collection = {path.stem for path in metadata_dir.glob("*.jl")}
-    return sorted(path.stem for path in models_dir.glob("*.jl") if path.stem in collection)
+def problems_of(models_dirs: list[pathlib.Path], metadata_dir: pathlib.Path) -> list[str]:
+    """The problems of the modelings: a file `<problem>.jl` in the directory of each one (the
+    single source of truth, `ext/README.md`) for a problem of the collection (a metadata
+    file). With several modelings, the problems they have in common."""
+    problems = {path.stem for path in metadata_dir.glob("*.jl")}
+    for models_dir in models_dirs:
+        problems &= {path.stem for path in models_dir.glob("*.jl")}
+    return sorted(problems)
 
 
 def last_date(results_dir: pathlib.Path | None, problem: str, scope: str) -> str:
@@ -47,7 +51,7 @@ def rotation(problems: list[str], dates: dict[str, str]) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--scope", required=True)
-    parser.add_argument("--models-dir", type=pathlib.Path, required=True)
+    parser.add_argument("--models-dir", type=pathlib.Path, action="append", required=True)
     parser.add_argument("--metadata-dir", type=pathlib.Path, required=True)
     parser.add_argument("--results-dir", type=pathlib.Path)
     args = parser.parse_args()

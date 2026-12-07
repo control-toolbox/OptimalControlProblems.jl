@@ -27,7 +27,7 @@
 # opt-in ones below; `+<name>` adds one to them), the word `cron` (run `cron/<group>/test_*.jl` instead of
 # `suite/<group>/test_*.jl`), the word `convergence` (run both: the convergence report,
 # off by default, #360) or the word `robustness` (run `robustness/<group>/test_*.jl` only:
-# the robustness report of the monthly cron, #378), and file patterns (`*` and `?` allowed, with or without
+# the robustness report of the weekly cron, #378), and file patterns (`*` and `?` allowed, with or without
 # `test_` and `.jl`);
 # - `problem=a,b`: test only these problems (a name not in the catalogue is an error), for
 #   instance the one you add; `core` and the environments are unchanged otherwise.

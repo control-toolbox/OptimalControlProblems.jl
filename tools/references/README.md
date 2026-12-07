@@ -69,9 +69,11 @@ older results are refused. A reference file written before #409 still loads, wit
 `references`, so that this script can write it again; the consistency tests fail on it.
 
 From the cron runs: the weekly convergence runs (one per environment: JuMP, OptimalControl,
-OptimalControlScalarized) **and** the latest monthly robustness run (`CronRobustness.yml`),
-on `main` or on a branch with `workflow_dispatch`. Give all of them together: each file is
-recomputed from the results given, and a run left out loses the solutions only it found.
+OptimalControlScalarized, ModelingToolkit) **and** the latest robustness run
+(`CronRobustness.yml`), on `main` or on a branch with `workflow_dispatch`. Give all of them
+together: each file is recomputed from the results given, and a run left out loses the
+solutions only it found. The crons are rotations (#435): if a run left problems for the next
+one, give the runs that together tested every problem.
 
 ```bash
 gh run download <id> --dir results/<id>      # for each run
