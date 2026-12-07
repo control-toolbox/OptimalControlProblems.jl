@@ -1,7 +1,3 @@
-```@meta
-Draft = true
-```
-
 # [Your first problem](@id first-problem)
 
 We take the [clamped beam](@ref description-beam): a double integrator whose position must stay
@@ -18,11 +14,8 @@ using NLPModelsIpopt
 A problem is a function, called with the modeling as argument. With OptimalControl it returns a
 [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem and its initial guess.
 
-```@example first
+```@repl first
 pb = beam(OptimalControlBackend())
-```
-
-```@example first
 model(pb)
 ```
 
@@ -32,7 +25,7 @@ The discretization is chosen in `solve`: here the trapezoidal rule on the defaul
 problem, an ADNLPModels model and Ipopt. The reference objectives of the collection are
 computed with the trapezoidal rule, which is not the default scheme of `solve`: give it.
 
-```@example first
+```@repl first
 N = grid_size_data(:beam, OptimalControlBackend())
 sol = solve(
     model(pb), :collocation, :adnlp, :ipopt;
@@ -40,7 +33,7 @@ sol = solve(
     grid_size=N,
     scheme=:trapeze,
     display=false,
-)
+);
 objective(sol)
 ```
 
@@ -50,13 +43,14 @@ The collection stores reference objectives for each problem and modeling: the be
 reached by the configurations of the modeling tested, on its default grid. For OptimalControl,
 the reference is for the trapezoidal rule.
 
-```@example first
+```@repl first
 reference = OptimalControlProblems.reference_objective(:beam, OptimalControlBackend())
+abs(objective(sol) - reference) / abs(reference)
 ```
 
 ```@example first
 @assert abs(objective(sol) - reference) / abs(reference) < 1e-6 # hide
-abs(objective(sol) - reference) / abs(reference)
+nothing # hide
 ```
 
 The [problem page](@ref description-beam) shows the same comparison for every modeling and

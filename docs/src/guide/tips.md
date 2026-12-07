@@ -18,27 +18,38 @@ nothing # hide
     (`scheme=:trapeze`, `grid_size=grid_size_data(:p, backend)`), and compare to the reference
     of the modeling you solved, `reference_objective(:p, backend)`.
 
-The default discretization of `solve` is not the one of the references:
+The default discretization of `solve` is not the one of the references. On the
+[double oscillator](@ref description-double_oscillator):
+
+```@repl tips
+pb = double_oscillator(OptimalControlBackend());
+reference = OptimalControlProblems.reference_objective(:double_oscillator, OptimalControlBackend());
+gap(sol) = abs(objective(sol) - reference) / abs(reference);
+sol = solve(model(pb), :collocation, :adnlp, :ipopt; init=initial_guess(pb), display=false);
+length(time_grid(sol)) - 1   # the number of steps
+gap(sol)
+```
 
 ```@example tips
-pb = beam(OptimalControlBackend())
-reference = OptimalControlProblems.reference_objective(:beam, OptimalControlBackend())
-gap(sol) = abs(objective(sol) - reference) / abs(reference)
-
-sol = solve(model(pb), :collocation, :adnlp, :ipopt; init=initial_guess(pb), display=false)
-length(time_grid(sol)) - 1, gap(sol)
+@assert gap(sol) > 1e-5 # hide
+nothing # hide
 ```
 
 On the grid and with the scheme of the reference, the gap is at the level of the tolerance of
 the solver:
 
-```@example tips
-N = grid_size_data(:beam, OptimalControlBackend())
+```@repl tips
+N = grid_size_data(:double_oscillator, OptimalControlBackend())
 sol = solve(
     model(pb), :collocation, :adnlp, :ipopt;
     init=initial_guess(pb), grid_size=N, scheme=:trapeze, display=false,
-)
+);
 gap(sol)
+```
+
+```@example tips
+@assert gap(sol) < 1e-6 # hide
+nothing # hide
 ```
 
 Each modeling has its own references, computed from its own solves on its own grid
@@ -55,11 +66,8 @@ reference of OptimalControl. See [Compare modelings](@ref compare-modelings).
 A problem requested in a modeling that does not have it throws
 `CTBase.Exceptions.IncorrectArgument`. `moonlander` is not written in ModelingToolkit yet:
 
-```@example tips
+```@repl tips
 OptimalControlProblems.status(:moonlander)
-```
-
-```@example tips
 :moonlander in problems(ModelingToolkitBackend())
 ```
 

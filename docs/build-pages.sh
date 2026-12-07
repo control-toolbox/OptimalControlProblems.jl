@@ -9,16 +9,18 @@
 #   docs/build-pages.sh [PAGE ...]      build each given page alone — a path relative to
 #                                       docs/src/ (guide/get.md), a file name (get.md) or
 #                                       the same without extension; default: every tracked
-#                                       page of docs/src/ that has @example/@eval/@setup
+#                                       page of docs/src/ that has @example/@repl/@eval/@setup
 #                                       blocks
 #   docs/build-pages.sh --check         build once with every page in draft,
 #                                       DOCS_DRAFT=true DOCS_CHECK=true: no code runs, a
 #                                       broken reference fails the build, the exit code is
 #                                       the build's.
 #
-# The output of each build goes to docs/build-pages/<page>.log, and a summary line per
-# page to docs/build-pages/summary.txt: exit code, time, and the number of lines of the log
-# that report a problem (an error, a warning, a block that failed to run). The site of the
+# The output of each build goes to docs/build-pages/<page>.log, the page as built to
+# docs/build-pages/<page>.md, and a summary line per page to docs/build-pages/summary.txt:
+# exit code, time, the number of lines of the log that report a problem (an error, a
+# warning, a block that failed to run), and the number of errors the page shows (an error in
+# a @repl block is printed in the page and does not fail the build). The site of the
 # last build is in docs/build/1, as after `julia --project=docs docs/make.jl`.
 #
 # The generated pages (docs/src/problems/, the gallery, the status page) are not sources:
@@ -109,7 +111,7 @@ else
     PAGES=()
     while IFS= read -r f; do
         PAGES+=("${f#docs/src/}")
-    done < <(git -C "$REPO_DIR" grep -l -E '^```@(example|eval|setup)' -- 'docs/src/*.md')
+    done < <(git -C "$REPO_DIR" grep -l -E '^```@(example|repl|eval|setup)' -- 'docs/src/*.md')
 fi
 
 if [ ${#PAGES[@]} -eq 0 ]; then
@@ -131,6 +133,11 @@ for page in "${PAGES[@]}"; do
     rc=0
     julia --project=docs docs/make.jl > "$log" 2>&1 || rc=$?
     problems=$(grep -cE 'failed to run|Error|ERROR|Warning' "$log" || true)
-    line="$page  exit=$rc  time=$(( $(date +%s) - start ))s  problem-lines=$problems"
+    # An error in a @repl block is printed in the page, it does not fail the build: keep
+    # the page as built and count the errors it shows.
+    built="$OUT/$(echo "${page%.md}" | tr '/' '-').md"
+    cp "$DOCS_DIR/build/.documenter/$page" "$built" 2>/dev/null || : > "$built"
+    shown=$(grep -cE '^(julia> )?ERROR:' "$built" || true)
+    line="$page  exit=$rc  time=$(( $(date +%s) - start ))s  problem-lines=$problems  shown-errors=$shown"
     echo "$line" | tee -a "$OUT/summary.txt"
 done

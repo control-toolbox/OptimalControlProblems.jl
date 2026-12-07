@@ -8,13 +8,13 @@ initial guess accordingly.
 using OptimalControl, JuMP, OptimalControlProblems
 ```
 
-```@example init
+```@repl init
 OptimalControlProblems.initial_guess_data(:beam)
 ```
 
 Each component is a constant, a vector, or a function of the time:
 
-```@example init
+```@repl init
 OptimalControlProblems.initial_guess_data(:chain)
 ```
 
@@ -37,14 +37,11 @@ on every pull request (see [Compare modelings](@ref compare-modelings)).
 
 Every modeling takes another initial guess with the keyword `init`, with the same format:
 
-```@example init
-init = (state=[0.0, 0.0], control=0.0)
-pb = beam(OptimalControlBackend(); init=init)
+```@repl init
+init = (state=[0.0, 0.0], control=0.0);
+pb = beam(OptimalControlBackend(); init=init);
 initial_guess(pb)
-```
-
-```@example init
-nlp = beam(JuMPBackend(); grid_size=50, init=init)
+nlp = beam(JuMPBackend(); grid_size=50, init=init);
 start_value.(all_variables(nlp)[1:3])   # x₁, x₂ and u at the first node
 ```
 

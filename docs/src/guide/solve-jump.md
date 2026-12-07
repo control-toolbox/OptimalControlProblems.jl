@@ -10,13 +10,18 @@ using JuMP, Ipopt, OptimalControlProblems
 
 ## Build and solve
 
-```@example jump
-nlp = beam(JuMPBackend(); grid_size=grid_size_data(:beam, JuMPBackend()), scheme=:trapeze)
+```@repl jump
+nlp = beam(JuMPBackend(); grid_size=grid_size_data(:beam, JuMPBackend()), scheme=:trapeze);
 set_optimizer(nlp, Ipopt.Optimizer)
 set_silent(nlp)
 optimize!(nlp)
+termination_status(nlp)
+objective_value(nlp)
+```
+
+```@example jump
 @assert isapprox(objective_value(nlp), OptimalControlProblems.reference_objective(:beam, JuMPBackend()); rtol=1e-6) # hide
-termination_status(nlp), objective_value(nlp)
+nothing # hide
 ```
 
 ## The keywords
@@ -36,19 +41,21 @@ Other arguments are passed to `JuMP.Model`.
 The JuMP models store the names of the components and the time grid, so the solution reads as
 an OptimalControl one:
 
-```@example jump
-x = state(nlp)      # a function of the time
-u = control(nlp)
-t = time_grid(nlp)
-x(t[end]), u(t[1])
+```@repl jump
+x = state(nlp);     # a function of the time
+u = control(nlp);
+t = time_grid(nlp);
+x(t[end])
+u(t[1])
 ```
 
 With OptimalControl loaded, `solution` builds a full OptimalControl solution from the solved
 model and the `Problem` of the same problem, to display or [plot](@ref plot-solution) it:
 
-```@example jump
+```@repl jump
 using OptimalControl
-pb = beam(OptimalControlBackend())
-sol = solution(nlp, pb)
-objective(sol), iterations(sol)
+pb = beam(OptimalControlBackend());
+sol = solution(nlp, pb);
+objective(sol)
+iterations(sol)
 ```
