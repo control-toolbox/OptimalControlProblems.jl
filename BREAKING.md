@@ -93,6 +93,48 @@ metadata(beam(OptimalControlBackend()))[:grid_size]
 
 - Passing `parameters` to a problem that has none throws
   `CTBase.Exceptions.PreconditionError`: `UnauthorizedCall` does not exist in CTBase 0.30.
+- A problem requested in a modeling whose package is not loaded throws
+  `CTBase.Exceptions.ExtensionError`, and a problem the modeling does not have throws
+  `CTBase.Exceptions.IncorrectArgument` (`problems(backend)` lists what it has).
+
+#### The scalarized problems are a modeling: `<problem>_s` is removed
+
+- **`beam_s(OptimalControlBackend())` no longer exists**: the scalarized formulation (vector
+  states and controls unrolled into scalar components) is the modeling
+  `OptimalControlScalarizedBackend`, with its own list of problems.
+- **Why**: the modelings are independent (#435): each has its own problems, grid and
+  references, and the name `<problem>_s` doubled every function of the catalogue.
+
+**Migration**:
+
+```julia
+# Before
+docp = beam_s(OptimalControlBackend(); grid_size=500)
+
+# After (the problem is then the continuous one, see the item above)
+pb = beam(OptimalControlScalarizedBackend())
+```
+
+#### `problems()` lists the valid problems, by modeling
+
+- **`problems()` no longer returns every problem of the collection**: it returns the
+  problems that are `:valid` in at least one modeling. `problems(backend)` returns those of
+  a modeling, `problems(backend1, backend2)` those they have in common, and the keyword
+  `status` (`:valid`, `:draft` or `:all`) selects the status.
+  Today the list is the same 22 problems, since each is valid in at least one modeling.
+- **Why**: each modeling has its own list of problems, and a `:draft` problem is not
+  expected to converge (#310).
+
+**Migration**:
+
+```julia
+# Before
+problems()
+
+# After
+problems(; status=:all)            # every problem, as before
+problems(JuMPBackend())            # the valid problems of a modeling
+```
 
 #### Shared accessors are the CTModels functions
 

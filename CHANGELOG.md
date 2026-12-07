@@ -98,6 +98,48 @@ metadata(beam(OptimalControlBackend()))[:grid_size]
 
 - Passing `parameters` to a problem that has none throws
   `CTBase.Exceptions.PreconditionError`: `UnauthorizedCall` does not exist in CTBase 0.30.
+- A problem requested in a modeling whose package is not loaded throws
+  `CTBase.Exceptions.ExtensionError`, and a problem the modeling does not have throws
+  `CTBase.Exceptions.IncorrectArgument` (`problems(backend)` lists what it has).
+
+#### The scalarized problems are a modeling: `<problem>_s` is removed
+
+- **`beam_s(OptimalControlBackend())` no longer exists**: the scalarized formulation (vector
+  states and controls unrolled into scalar components) is the modeling
+  `OptimalControlScalarizedBackend`, with its own list of problems.
+- **Why**: the modelings are independent (#435): each has its own problems, grid and
+  references, and the name `<problem>_s` doubled every function of the catalogue.
+
+**Migration**:
+
+```julia
+# Before
+docp = beam_s(OptimalControlBackend(); grid_size=500)
+
+# After (the problem is then the continuous one, see the item above)
+pb = beam(OptimalControlScalarizedBackend())
+```
+
+#### `problems()` lists the valid problems, by modeling
+
+- **`problems()` no longer returns every problem of the collection**: it returns the
+  problems that are `:valid` in at least one modeling. `problems(backend)` returns those of
+  a modeling, `problems(backend1, backend2)` those they have in common, and the keyword
+  `status` (`:valid`, `:draft` or `:all`) selects the status.
+  Today the list is the same 22 problems, since each is valid in at least one modeling.
+- **Why**: each modeling has its own list of problems, and a `:draft` problem is not
+  expected to converge (#310).
+
+**Migration**:
+
+```julia
+# Before
+problems()
+
+# After
+problems(; status=:all)            # every problem, as before
+problems(JuMPBackend())            # the valid problems of a modeling
+```
 
 #### Shared accessors are the CTModels functions
 
@@ -109,6 +151,19 @@ See [BREAKING.md](BREAKING.md).
 
 ### ✨ New Features
 
+- **Two more modelings**: `ModelingToolkitBackend` (the `ModelingToolkit` extension; a problem
+  is solved by shooting with Corleone, #308) and `OptimalControlScalarizedBackend`. Each
+  modeling has its own list of problems, `problems(backend)`.
+- `OptimalControlProblems.status(problem)` says in which modelings a problem exists and whether
+  it is `:valid` or a `:draft`; `OptimalControlProblems.features(problem)` gives its
+  dimensions, the kind of cost, fixed or free times and the number of constraints of each kind.
+- **JuMP discretization**: the keyword `scheme` (`:trapeze`, `:euler`, `:euler_implicit` or
+  `:midpoint`, given by Butcher tableaux) and `ordering` (`:interleaved`, as CTDirect, or
+  `:blocks`) of the JuMP problems (#368, #383, #390).
+- **Reference objectives and solutions**: `OptimalControlProblems.reference_objective`,
+  `solution_kind`, `references` and `best_reference` (by modeling, see above), typed as
+  `NumericalReference`, and `analytic_reference` for the problems with an analytic solution
+  (`AnalyticReference`) (#375, #379, #409).
 - `Problem` type, read with `model`, `initial_guess` and `metadata`, and shown with
   its modeling, status and dimensions.
 - `using OptimalControl, OptimalControlProblems` loads without name conflict.
@@ -145,6 +200,8 @@ See [BREAKING.md](BREAKING.md).
 
 ### 📚 Documentation
 
+- The documentation is rewritten (VitePress): a page per problem with its modelings and the
+  results of the weekly crons, a gallery, a status page and guides per modeling (#307, #311, #314).
 - ct-conventions pinned at `v0.13.0` and ct-agents at `v0.5.0` in `AGENTS.md`; the `Release` workflow of CTActions is called from `.github/workflows/Release.yml`.
 - ct-conventions pinned at `v0.14.0` in `AGENTS.md`.
 - ct-conventions pinned at `v0.15.0` in `AGENTS.md`.
