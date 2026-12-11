@@ -149,7 +149,8 @@ function _documented_for(m::Module, name::Symbol)
             T = sig.parameters[1]  # a parametric type (`Problem`) is a `UnionAll`
             T isa Type || continue
             D = Base.unwrap_unionall(T)
-            D isa DataType && Base.moduleroot(D.name.module) === OptimalControlProblems &&
+            D isa DataType &&
+                Base.moduleroot(D.name.module) === OptimalControlProblems &&
                 return D.name.wrapper
         end
     end
@@ -190,10 +191,13 @@ function generate_levels_page(docs_src::String)
     exported = setdiff(names(O), [nameof(O)])
     problems = Set(O.Metadata.PROBLEM_NAMES)
     backends = sort!([
-        n for n in exported if (v = getfield(O, n)) isa Type && v <: O.Modelings.AbstractModelBackend
+        n for n in exported if
+        (v = getfield(O, n)) isa Type && v <: O.Modelings.AbstractModelBackend
     ])
     rest = sort!(setdiff(exported, problems, backends))
-    aliases = filter(n -> _external(O, n) && isnothing(_documented_for(which(O, n), n)), rest)
+    aliases = filter(
+        n -> _external(O, n) && isnothing(_documented_for(which(O, n), n)), rest
+    )
     others = setdiff(rest, aliases)
     subs = _submodules()
     qualified = [
@@ -250,7 +254,10 @@ function generate_levels_page(docs_src::String)
             """,
         )
         for (m, n) in qualified
-            println(io, "| $(_level_link(m, n, "OptimalControlProblems.$(n)")) | `$(nameof(m))` |")
+            println(
+                io,
+                "| $(_level_link(m, n, "OptimalControlProblems.$(n)")) | `$(nameof(m))` |",
+            )
         end
         print(
             io,
