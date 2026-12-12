@@ -1,0 +1,190 @@
+{
+  "scopes": {
+    "JuMP": {
+      "commit": "b797e7966e516b4fd16281f96ffbb0c3b3a5976d",
+      "date": "2026-12-08T03:38:23+00:00",
+      "platforms": [
+        "cron-JuMP-1.13-ubuntu-latest",
+        "cron-JuMP-1.13-windows-latest"
+      ],
+      "problems": [
+        "balanced_field",
+        "beam",
+        "bioreactor",
+        "brachistochrone",
+        "bryson_denham",
+        "cart_pendulum",
+        "chain",
+        "dielectrophoretic_particle",
+        "double_oscillator",
+        "ducted_fan",
+        "electric_vehicle",
+        "glider",
+        "insurance",
+        "jackson",
+        "moonlander",
+        "mountain_car",
+        "robbins",
+        "robot",
+        "rocket",
+        "space_shuttle",
+        "steering",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/47977054157"
+    },
+    "JuMP-robustness": {
+      "commit": "04a232f3d02afa538a25c492b9bd19e63133948d",
+      "date": "2026-12-12T07:26:30+00:00",
+      "platforms": [
+        "cron-JuMP-robustness-1.13-ubuntu-latest",
+        "cron-JuMP-robustness-1.13-windows-latest"
+      ],
+      "problems": [
+        "balanced_field",
+        "beam",
+        "bioreactor",
+        "brachistochrone",
+        "bryson_denham",
+        "cart_pendulum",
+        "chain",
+        "dielectrophoretic_particle",
+        "double_oscillator",
+        "ducted_fan",
+        "electric_vehicle",
+        "glider",
+        "insurance",
+        "jackson",
+        "moonlander",
+        "mountain_car",
+        "robbins",
+        "robot",
+        "rocket",
+        "space_shuttle",
+        "steering",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/48945137933"
+    },
+    "ModelingToolkit": {
+      "commit": "9308d16632644a8664676bd07344fde4c6bcbfcb",
+      "date": "2026-12-07T04:42:04+00:00",
+      "platforms": [
+        "cron-ModelingToolkit-1.13-ubuntu-latest",
+        "cron-ModelingToolkit-1.13-windows-latest"
+      ],
+      "problems": [
+        "beam",
+        "bioreactor",
+        "bryson_denham",
+        "chain",
+        "double_oscillator",
+        "electric_vehicle",
+        "jackson",
+        "mountain_car",
+        "robbins",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/47746404672"
+    },
+    "OptimalControl": {
+      "commit": "b797e7966e516b4fd16281f96ffbb0c3b3a5976d",
+      "date": "2026-12-09T05:25:16+00:00",
+      "platforms": [
+        "cron-OptimalControl-1.13-ubuntu-latest",
+        "cron-OptimalControl-1.13-windows-latest",
+        "cron-OptimalControl-gpu-1.13-kkt"
+      ],
+      "problems": [
+        "balanced_field",
+        "beam",
+        "bioreactor",
+        "brachistochrone",
+        "bryson_denham",
+        "cart_pendulum",
+        "chain",
+        "dielectrophoretic_particle",
+        "double_oscillator",
+        "ducted_fan",
+        "electric_vehicle",
+        "glider",
+        "insurance",
+        "jackson",
+        "moonlander",
+        "mountain_car",
+        "robbins",
+        "robot",
+        "rocket",
+        "space_shuttle",
+        "steering",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/48226347288"
+    },
+    "OptimalControl-robustness": {
+      "commit": "04a232f3d02afa538a25c492b9bd19e63133948d",
+      "date": "2026-12-12T08:07:07+00:00",
+      "platforms": [
+        "cron-OptimalControl-robustness-1.13-ubuntu-latest",
+        "cron-OptimalControl-robustness-1.13-windows-latest"
+      ],
+      "problems": [
+        "balanced_field",
+        "beam",
+        "bioreactor",
+        "brachistochrone",
+        "bryson_denham",
+        "cart_pendulum",
+        "chain",
+        "dielectrophoretic_particle",
+        "double_oscillator",
+        "ducted_fan",
+        "electric_vehicle",
+        "glider",
+        "insurance",
+        "jackson",
+        "moonlander",
+        "mountain_car",
+        "robbins",
+        "robot",
+        "rocket",
+        "space_shuttle",
+        "steering",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/48945137933"
+    },
+    "OptimalControlScalarized": {
+      "commit": "b797e7966e516b4fd16281f96ffbb0c3b3a5976d",
+      "date": "2026-12-10T06:01:15+00:00",
+      "platforms": [
+        "cron-OptimalControlScalarized-1.13-ubuntu-latest",
+        "cron-OptimalControlScalarized-1.13-windows-latest",
+        "cron-OptimalControlScalarized-gpu-1.13-kkt"
+      ],
+      "problems": [
+        "balanced_field",
+        "beam",
+        "brachistochrone",
+        "bryson_denham",
+        "chain",
+        "dielectrophoretic_particle",
+        "double_oscillator",
+        "ducted_fan",
+        "electric_vehicle",
+        "glider",
+        "insurance",
+        "jackson",
+        "mountain_car",
+        "robbins",
+        "robot",
+        "rocket",
+        "space_shuttle",
+        "steering",
+        "vanderpol"
+      ],
+      "run": "https://github.com/control-toolbox/OptimalControlProblems.jl/actions/runs/48478063504"
+    }
+  },
+  "updated": "2026-12-12T08:07:07+00:00"
+}
