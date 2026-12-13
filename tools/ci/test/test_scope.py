@@ -29,7 +29,7 @@ def deps(*names):
 
 
 REPO = tempfile.mkdtemp(prefix="scope-repo-")
-write("Project.toml", '[extensions]\nJuMPModels = "JuMP"\nOptimalControlModels = "OptimalControl"\n')
+write("Project.toml", '[extensions]\nJuMPModels = "JuMP"\nOptimalControlExt = "OptimalControl"\n')
 write("test/runtests.jl", 'const OPT_IN = ("ModelingToolkit", "GPU")\n'
       'include(joinpath(@__DIR__, "common", "options.jl"))\n'
       'script = joinpath(@__DIR__, "common", "run_environment.jl")\n')
@@ -111,7 +111,7 @@ class TestRules(unittest.TestCase):
     def test_extension_entry_point(self):
         # the environments that load every trigger of the extension, opt-in ones excepted
         self.assertEqual("OptimalControl OptimalControlScalarized comparison",
-                         self.scope("ext/OptimalControlModels.jl"))
+                         self.scope("ext/OptimalControlExt.jl"))
         self.assertEqual("JuMP comparison", self.scope("ext/JuMPModels.jl"))
 
     def test_metadata_and_description(self):

@@ -21,9 +21,7 @@ using Plots
 
 # The extensions, by name, for the `@docs` blocks of the API Reference.
 const JuMPModels = Base.get_extension(OptimalControlProblems, :JuMPModels)
-const OptimalControlModels = Base.get_extension(
-    OptimalControlProblems, :OptimalControlModels
-)
+const OptimalControlExt = Base.get_extension(OptimalControlProblems, :OptimalControlExt)
 const ModelingToolkitModels = Base.get_extension(
     OptimalControlProblems, :ModelingToolkitModels
 )

@@ -197,6 +197,8 @@ See [BREAKING.md](BREAKING.md).
   started from the initial guess of the problem, with their trajectories for the documentation.
 - `vanderpol`, `robbins` and `jackson` are written in the ModelingToolkit modeling too, with a
   Lagrange cost, a Mayer cost, state and control bounds (#439).
+- The extension loaded with OptimalControl is named `OptimalControlExt` (it was
+  `OptimalControlModels`, the name of a package): `Base.get_extension` takes the new name.
 
 ### 📚 Documentation
 

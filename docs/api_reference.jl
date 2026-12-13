@@ -57,7 +57,7 @@ function generate_api_reference(src_dir::String, ext_dir::String)
                 joinpath("JuMPModels", "schemes", "build.jl"),
             ),
         ),
-        (sym=:OptimalControlModels, files=ext("OptimalControlModels.jl")),
+        (sym=:OptimalControlExt, files=ext("OptimalControlExt.jl")),
         (sym=:ModelingToolkitModels, files=ext("ModelingToolkitModels.jl")),
     ]
     loaded_extensions = [

@@ -13,7 +13,7 @@ ext/
 ├── <Modeling>Models/<problem>.jl  # the problem in a modeling, one directory per modeling
 ├── JuMPModels.jl                  # extension of the JuMP modeling
 ├── ModelingToolkitModels.jl       # extension of the ModelingToolkit modeling
-└── OptimalControlModels.jl        # extension of the OptimalControl modelings
+└── OptimalControlExt.jl           # extension of the OptimalControl modelings
 ```
 
 - A problem **exists** in a modeling when its file `<Modeling>Models/<problem>.jl` does. This is

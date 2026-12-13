@@ -12,7 +12,7 @@ A collection of optimal control problems, each available in one or more modeling
 src/           # Module: the registry of problems and the API, one submodule per
                # responsibility (Modelings, Metadata, References, Catalogue, Problems)
 ext/           # Weak-dependency extensions, one per package of a modeling
-               # (JuMPModels, ModelingToolkitModels, OptimalControlModels, which also
+               # (JuMPModels, ModelingToolkitModels, OptimalControlExt, which also
                # holds the scalarized OptimalControl modeling), and the data of the problems:
                # MetaData/ (metadata, description and reference objectives of each problem)
                # and <Modeling>Models/ (the problem in a modeling, one file each)

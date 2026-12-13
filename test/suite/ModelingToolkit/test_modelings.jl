@@ -9,7 +9,7 @@ module TestModelingsModelingToolkit
 
 using Test: Test
 using ModelingToolkit: ModelingToolkit # loads the ModelingToolkitModels extension
-using OptimalControl: OptimalControl # loads the OptimalControlModels extension
+using OptimalControl: OptimalControl # loads the OptimalControlExt extension
 using OptimalControlProblems: OptimalControlProblems
 
 const OCP = OptimalControlProblems
