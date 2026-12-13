@@ -250,7 +250,9 @@ function test_status()
                 for key in ("os", "arch", "cpu", "commit", "run")
                     Test.@test !isempty(env[key])
                 end
-                Test.@test haskey(env["packages"], "Test")
+                # a registered package: on Julia 1.10, `Pkg` gives no version to `Test` and
+                # the other standard libraries tied to the one of Julia
+                Test.@test haskey(env["packages"], "CTBase")
             finally
                 rm(file; force=true)
             end
