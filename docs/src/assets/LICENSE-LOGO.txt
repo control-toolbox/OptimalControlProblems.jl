@@ -1,0 +1,22 @@
+Logo of OptimalControlProblems.jl
+
+This notice covers the files logo.svg and favicon.svg of this folder, and any copy of them. The
+rest of the repository is under the MIT licence (file LICENSE at its root).
+
+Copyright (c) 2026 Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud, Pierre Martinon.
+
+Credit. The logo is derived from the Julia logo:
+  Copyright (c) 2012-2022: Stefan Karpinski <stefan@karpinski.org>
+  https://github.com/JuliaLang/julia-logo-graphics
+Changes made: the colours of the Julia logo are kept; its green and purple dots become two planets,
+of different sizes and at other places, and its red dot becomes the flame of a rocket; the rocket
+and a circle are added. The circle is the one of the logo of OptimalControl.jl, by the same authors
+and under the same licence:
+  https://github.com/control-toolbox/OptimalControl.jl
+
+Licence. As the licence of the Julia logo asks for what is derived from it, this logo is under the
+Creative Commons licence Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0):
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+It may be shared and adapted with credit, for non-commercial purposes only, under the same licence.
+
+This project is not endorsed by the authors of the Julia logo.

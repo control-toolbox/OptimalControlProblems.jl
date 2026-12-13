@@ -1,5 +1,7 @@
 # OptimalControlProblems.jl
 
+<img src="docs/src/assets/logo.svg" alt="Logo of OptimalControlProblems.jl" width="120" align="right">
+
 <!-- 
 For instructions on how to customize this README.template.md and use the centralized workflow,
 please see the user guide: https://github.com/orgs/control-toolbox/discussions/67
@@ -30,5 +32,9 @@ title = {{OptimalControlProblems.jl: a collection of optimal control problems wi
 url = {https://control-toolbox.org/OptimalControlProblems.jl}
 }
 ```
+
+## License
+
+The package is under the [MIT license](LICENSE). The logo is derived from the [Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © Stefan Karpinski, with changes, and is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as the Julia logo: see the [notice](docs/src/assets/LICENSE-LOGO.txt).
 
 <!-- INCLUDE_CONTRIBUTING -->

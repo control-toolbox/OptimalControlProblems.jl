@@ -205,6 +205,8 @@ See [BREAKING.md](BREAKING.md).
 - ct-conventions pinned at `v0.13.0` and ct-agents at `v0.5.0` in `AGENTS.md`; the `Release` workflow of CTActions is called from `.github/workflows/Release.yml`.
 - ct-conventions pinned at `v0.14.0` in `AGENTS.md`.
 - ct-conventions pinned at `v0.15.0` in `AGENTS.md`.
+- **A logo**, on the site and in the README. It is derived from the Julia logo (© Stefan
+  Karpinski) and is under the same licence, CC BY-NC-SA 4.0; the package stays under MIT.
 
 ### 📦 Dependencies
 

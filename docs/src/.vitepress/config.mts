@@ -34,6 +34,7 @@ export default defineConfig({
   ignoreDeadLinks: [/\.toml$/],
   outDir: 'REPLACE_ME_DOCUMENTER_VITEPRESS', // This is required for MarkdownVitepress to work correctly...
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${baseTemp.base}favicon.svg` }],
     ['link', { rel: 'stylesheet', href: 'https://control-toolbox.org/assets/css/vitepress-documentation.css' }],
     ['script', {src: `${getBaseRepository(baseTemp.base)}versions.js`}],
     ['script', {src: 'https://control-toolbox.org/assets/js/vitepress-documentation.js'}],
@@ -82,6 +83,8 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    // the small version of the logo, also the favicon: the navbar shows it at 24 px
+    logo: '/favicon.svg',
     outline: 'deep',
     search: {
       provider: 'local',

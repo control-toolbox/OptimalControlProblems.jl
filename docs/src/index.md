@@ -6,6 +6,9 @@ hero:
   name: OptimalControlProblems.jl
   text: Optimal control problems, ready to solve
   tagline: A collection of ODE-governed optimal control problems for testing and benchmarking — each with its parameters, a shared initial guess and reference objectives, written in one or more modelings — OptimalControl, JuMP, ModelingToolkit.
+  image:
+    src: /logo.svg
+    alt: Logo of OptimalControlProblems.jl
   actions:
     - theme: brand
       text: Get started
@@ -164,6 +167,14 @@ $(join(rows, "\n"))
 
 The people who wrote the problems, the tests and the tools are the
 [contributors of the repository](https://github.com/control-toolbox/OptimalControlProblems.jl/graphs/contributors).
+
+## Logo
+
+The logo of OptimalControlProblems.jl is derived from the
+[Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © Stefan Karpinski, with
+changes, and is under the same licence,
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The package itself is
+under the MIT license.
 
 ## [Reproducibility](@id home-reproducibility)
 
