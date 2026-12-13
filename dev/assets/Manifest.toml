@@ -177,9 +177,9 @@ version = "1.7.0"
 
 [[deps.BandedMatrices]]
 deps = ["ArrayLayouts", "FillArrays", "LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "54e3d0ce61d4c4863911fe2823d18b27d8d32988"
+git-tree-sha1 = "c26e996ee981cebfd512e25dbe9a87402b0ca9cf"
 uuid = "aae01518-5342-5314-be14-df237901396f"
-version = "1.14.0"
+version = "1.15.0"
 
     [deps.BandedMatrices.extensions]
     BandedMatricesSparseArraysExt = "SparseArrays"
@@ -272,9 +272,9 @@ version = "1.0.0"
 
 [[deps.CTBase]]
 deps = ["ADTypes", "DocStringExtensions"]
-git-tree-sha1 = "fe29fe974f48d38d5a8ef17af57a38088cd05e29"
+git-tree-sha1 = "811f2ef49491cabc85611be581bf68cd48ab8ebf"
 uuid = "54762871-cc72-4466-b8e8-f6c8b58076cd"
-version = "0.30.18"
+version = "0.30.19-beta"
 
     [deps.CTBase.extensions]
     CTBaseAqua = ["Aqua", "Test"]
@@ -581,34 +581,46 @@ uuid = "d38c429a-6771-53c6-b99e-75d170b6e991"
 version = "0.6.3"
 
 [[deps.Corleone]]
-deps = ["ChainRulesCore", "ConcreteStructs", "Distributed", "DocStringExtensions", "LinearAlgebra", "LuxCore", "OhMyThreads", "PrecompileTools", "Random", "RecursiveArrayTools", "Reexport", "SciMLBase", "SciMLPublic", "SciMLStructures", "SparseArrays", "SymbolicIndexingInterface"]
-git-tree-sha1 = "17887f2690ea82174808bb556aee8b9d74a16cdc"
+deps = ["ChainRulesCore", "ConcreteStructs", "DensityInterface", "Distributed", "DocStringExtensions", "LinearAlgebra", "LuxCore", "OhMyThreads", "PrecompileTools", "Random", "RecursiveArrayTools", "RuntimeGeneratedFunctions", "SciMLBase", "SciMLPublic", "SciMLStructures", "SparseArrays", "SymbolicIndexingInterface"]
+git-tree-sha1 = "b64193b558ce440e7a40203ccd7990764e9e3950"
 uuid = "2751e0db-33e9-4374-b36d-b7219e1e6b40"
-version = "2.3.0"
+version = "2.4.0"
 
     [deps.Corleone.extensions]
     CorleoneComponentArraysExtension = "ComponentArrays"
-    CorleoneDataFramesExtension = "DataFrames"
+    CorleoneDataFramesExtension = ["DataFrames", "Tables"]
     CorleoneDistributionsExtension = "Distributions"
+    CorleoneHDF5Extension = "HDF5"
+    CorleoneLuxExtension = ["Lux", "NNlib"]
+    CorleoneLuxYAMLExtension = ["Lux", "NNlib", "YAML"]
     CorleoneMakieExtension = "Makie"
     CorleoneModelingToolkitExtension = "ModelingToolkit"
     CorleoneOptimizationBaseExtension = "OptimizationBase"
-    CorleoneRuntimeGeneratedFunctionsExtension = "RuntimeGeneratedFunctions"
+    CorleonePEtabFilesExtension = ["CSV", "Tables", "YAML"]
+    CorleoneSBMLImporterExtension = ["Catalyst", "ModelingToolkit", "SBMLImporter"]
     CorleoneSparseDifferentiationExtension = ["DifferentiationInterface", "SparseMatrixColorings"]
+    CorleoneTablesExtension = "Tables"
     CorleoneTransformVariablesExtension = "TransformVariables"
     CorleoneZygoteExtension = "Zygote"
 
     [deps.Corleone.weakdeps]
+    CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+    Catalyst = "479239e8-5488-4da2-87a7-35f2df7eef83"
     ComponentArrays = "b0b7db55-cfe3-40fc-9ded-d10e2dbeff66"
     DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
     DifferentiationInterface = "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63"
     Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+    HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+    Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
     Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
     ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
+    NNlib = "872c559c-99b0-510c-b3b7-b6c96a88d5cd"
     OptimizationBase = "bca83a33-5cc9-4baa-983d-23429ab6bcbb"
-    RuntimeGeneratedFunctions = "7e49a35a-f44a-4d26-94aa-eba1b4ca6b47"
+    SBMLImporter = "210efffb-c3c8-456d-a807-6f55560b12fe"
     SparseMatrixColorings = "0a514795-09f3-496d-8182-132a7b665d35"
+    Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
     TransformVariables = "84d833dd-6860-57f9-a1a7-6da5db126cff"
+    YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
     Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
 [[deps.Crayons]]
@@ -655,11 +667,17 @@ git-tree-sha1 = "9e2f36d3c96a820c678f2f1f1782582fcf685bae"
 uuid = "8bb1440f-4735-579b-a4ab-409b98df4dab"
 version = "1.9.1"
 
+[[deps.DensityInterface]]
+deps = ["InverseFunctions", "Test"]
+git-tree-sha1 = "80c3e8639e3353e5d2912fb3a1916b8455e2494b"
+uuid = "b429d917-457f-4dbc-8f4c-0cc954292b1d"
+version = "0.4.0"
+
 [[deps.DiffEqBase]]
 deps = ["ArrayInterface", "BracketingNonlinearSolve", "DocStringExtensions", "FastBroadcast", "FastClosures", "FastPower", "FunctionWrappers", "FunctionWrappersWrappers", "LinearAlgebra", "Logging", "Markdown", "MuladdMacro", "PrecompileTools", "Printf", "RecursiveArrayTools", "Reexport", "RespecializeParams", "SciMLBase", "SciMLLogging", "SciMLOperators", "SciMLStructures", "Setfield", "StaticArraysCore", "SymbolicIndexingInterface", "TruncatedStacktraces"]
-git-tree-sha1 = "f0887c258939a176f2e15bc3f73089f2833332ac"
+git-tree-sha1 = "822f12e7090b9a9df2c4da6346e5200f360a887e"
 uuid = "2b5f629d-d688-5b77-993f-72d75c75574e"
-version = "7.23.0"
+version = "7.23.1"
 
     [deps.DiffEqBase.extensions]
     DiffEqBaseCUDAExt = "CUDA"
@@ -926,9 +944,9 @@ version = "9.1.0+0"
 
 [[deps.FastBroadcast]]
 deps = ["ArrayInterface", "LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "093bf5e9ea63b36032240033ec2f149088fc0926"
+git-tree-sha1 = "3718c5f08f0e328bb23a5d69fc9d7a07e1fbf7d3"
 uuid = "7034ab61-46d4-4ed7-9d0f-46aef9175898"
-version = "1.5.1"
+version = "1.5.2"
 
     [deps.FastBroadcast.extensions]
     FastBroadcastPolyesterExt = "Polyester"
@@ -1117,9 +1135,9 @@ version = "0.2.2"
 
 [[deps.GR]]
 deps = ["Artifacts", "Base64", "DelimitedFiles", "Downloads", "GR_jll", "JSON", "Libdl", "LinearAlgebra", "Preferences", "Printf", "Qt6Wayland_jll", "Random", "Serialization", "Sockets", "TOML", "Tar", "Test", "p7zip_jll"]
-git-tree-sha1 = "715ac89863bf4da5875fd28464cfac06e9c707cc"
+git-tree-sha1 = "f184d31b6aa803986fee9e984022624a35892c62"
 uuid = "28b8d3ca-fb5f-59d9-8090-bfdbd6d07a71"
-version = "0.73.29"
+version = "0.73.30"
 
     [deps.GR.extensions]
     IJuliaExt = "IJulia"
@@ -1129,9 +1147,9 @@ version = "0.73.29"
 
 [[deps.GR_jll]]
 deps = ["Artifacts", "Bzip2_jll", "Cairo_jll", "FFMPEG_jll", "Fontconfig_jll", "FreeType2_jll", "GLFW_jll", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Libtiff_jll", "Pixman_jll", "Qt6Base_jll", "Zlib_jll", "libpng_jll"]
-git-tree-sha1 = "3203ca8b08c892e5fd81da81df0bd3cc498b96bd"
+git-tree-sha1 = "15dffa4d54661c42dfd709cdf3cc738ad6631b9e"
 uuid = "d2c73de3-f751-5644-a686-071e5b155ba9"
-version = "0.73.29+0"
+version = "0.73.30+0"
 
 [[deps.GettextRuntime_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "Libdl", "Libiconv_jll"]
@@ -1224,9 +1242,9 @@ version = "0.1.1"
 
 [[deps.ImplicitDiscreteSolve]]
 deps = ["CommonSolve", "ConcreteStructs", "DiffEqBase", "NonlinearSolveBase", "NonlinearSolveFirstOrder", "OrdinaryDiffEqCore", "Reexport", "SciMLBase", "SymbolicIndexingInterface"]
-git-tree-sha1 = "a796d5bbd868177f97a840742e69061d89993a99"
+git-tree-sha1 = "5aab4a5651db48dcc2507726c390727640bed266"
 uuid = "3263718b-31ed-49cf-8a0f-35a466e8af96"
-version = "2.3.0"
+version = "2.3.1"
 
 [[deps.Inflate]]
 git-tree-sha1 = "d1b1b796e47d94588b3757fe84fbf65a5ec4a80d"
@@ -1367,9 +1385,9 @@ version = "3.2.1+0"
 
 [[deps.JuMP]]
 deps = ["LinearAlgebra", "MacroTools", "MathOptInterface", "MutableArithmetics", "OrderedCollections", "PrecompileTools", "Printf", "SparseArrays"]
-git-tree-sha1 = "c21108220410d7b77d0385c487259abb7e5c97db"
+git-tree-sha1 = "86cb86f2aa1ee94bc71d60b93c4ee7a21810f7de"
 uuid = "4076af6c-e467-56ae-b986-b466b2749572"
-version = "1.32.1"
+version = "1.33.0"
 
     [deps.JuMP.extensions]
     JuMPDimensionalDataExt = "DimensionalData"
@@ -1447,9 +1465,9 @@ version = "2.2.3"
 
 [[deps.LLVM]]
 deps = ["CEnum", "LLVMExtra_jll", "Libdl", "PrecompileTools", "Preferences", "Printf", "ScopedValues", "Unicode"]
-git-tree-sha1 = "f24ddf2a17dbc03897733b912895b9f7ab8ded1b"
+git-tree-sha1 = "eddee1ef1a8d678175f76ff4366cc2d3d2b6f241"
 uuid = "929cbde3-209d-540e-8aea-75f648917ca0"
-version = "10.8.3"
+version = "10.11.0"
 
     [deps.LLVM.extensions]
     BFloat16sExt = "BFloat16s"
@@ -1460,9 +1478,9 @@ version = "10.8.3"
 
 [[deps.LLVMExtra_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "TOML"]
-git-tree-sha1 = "3fb7b7a73ff49f9c3820b536949c5bdaf7b807da"
+git-tree-sha1 = "3947838924cb6298caf1998fadf052583e1cb622"
 uuid = "dad2f222-ce93-54a1-a47d-0025e8a3acab"
-version = "0.0.61+0"
+version = "0.0.62+0"
 
 [[deps.LLVMOpenMP_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1552,9 +1570,9 @@ version = "3.4.7+0"
 
 [[deps.Libglvnd_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll", "Xorg_libXext_jll"]
-git-tree-sha1 = "d36c21b9e7c172a44a10484125024495e2625ac0"
+git-tree-sha1 = "7d92ef565f56395eaacab00a76578d234521abc4"
 uuid = "7e76a0d4-f3c7-5321-8279-8d96eeed0f29"
-version = "1.7.1+1"
+version = "1.7.2+0"
 
 [[deps.Libiconv_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
@@ -1788,9 +1806,9 @@ version = "1.5.5"
 
 [[deps.METIS_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "5ecd92439c60a50c49bd6e96192e9d486b24b050"
+git-tree-sha1 = "33d5cfea0904ea8b1aa65cf3b16a29a46808c8c1"
 uuid = "d00139f3-1899-568f-a2f0-47f597d42d70"
-version = "5.1.4+0"
+version = "5.1.4+1"
 
 [[deps.MIMEs]]
 git-tree-sha1 = "c64d943587f7187e751162b3b84445bbbd79f691"
@@ -1810,9 +1828,9 @@ version = "0.4.17"
 
 [[deps.MUMPS_seq_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "Libdl", "METIS_jll", "libblastrampoline_jll"]
-git-tree-sha1 = "fc1daa0ab5a0d7a0a34d5168a711cbf02b2cb0cc"
+git-tree-sha1 = "b96a2f9a9b9425d8e3a4968e21d40c5639340752"
 uuid = "d7ed1dd3-d0ae-5e8e-bfb4-87a502085b8d"
-version = "500.900.100+0"
+version = "500.900.200+0"
 
 [[deps.MacroTools]]
 git-tree-sha1 = "8411b920f59d8c0e5bab56748e0619275dc13bbb"
@@ -2136,9 +2154,9 @@ version = "5.9.1"
 
 [[deps.OptimizationBase]]
 deps = ["ADTypes", "ArrayInterface", "DifferentiationInterface", "DocStringExtensions", "FastClosures", "LinearAlgebra", "PrecompileTools", "SciMLBase", "SciMLLogging", "SparseArrays", "SparseConnectivityTracer", "SparseMatrixColorings", "SymbolicIndexingInterface"]
-git-tree-sha1 = "95682117e045aabc01d32343d9c773fe7bf9deba"
+git-tree-sha1 = "5d7cdbf2d1708f9a2b4ffe415f51796d3056d5b0"
 uuid = "bca83a33-5cc9-4baa-983d-23429ab6bcbb"
-version = "5.10.2"
+version = "5.10.3"
 
     [deps.OptimizationBase.extensions]
     OptimizationChainRulesCoreExt = "ChainRulesCore"
@@ -2166,9 +2184,9 @@ version = "5.10.2"
 
 [[deps.OptimizationMOI]]
 deps = ["ADTypes", "LinearAlgebra", "MathOptInterface", "ModelingToolkitBase", "OptimizationBase", "SciMLBase", "SciMLLogging", "SparseArrays", "SymbolicIndexingInterface", "SymbolicUtils", "Symbolics"]
-git-tree-sha1 = "ad75f2310b5df4530687964019895199aa87fabb"
+git-tree-sha1 = "a7248594bae5d362fcdf693e91bd401bf9d1f9d9"
 uuid = "fd9f6733-72f4-499f-8506-86b2bdd0dea1"
-version = "1.6.2"
+version = "1.6.3"
 weakdeps = ["ModelingToolkit"]
 
 [[deps.Opus_jll]]
