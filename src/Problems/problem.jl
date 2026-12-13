@@ -126,7 +126,7 @@ Features of `problem`, computed from its OptimalControl model, never written by 
   `variable_box` (box constraints), `path` (nonlinear path constraints) and `boundary`
   (nonlinear boundary constraints).
 
-The problem is built with its default parameters, which needs the `OptimalControlModels`
+The problem is built with its default parameters, which needs the `OptimalControlExt`
 extension: load OptimalControl. A problem without an OptimalControl model has no features
 yet.
 

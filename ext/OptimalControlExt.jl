@@ -1,4 +1,4 @@
-module OptimalControlModels
+module OptimalControlExt
 
 # the names the model files use everywhere (MOD4): the backends, the parameters, `@def`
 using OptimalControlProblems:

@@ -11,7 +11,7 @@ isdefined(Main, :ModelingTests) || include(joinpath(@__DIR__, "modeling_tests.jl
 
 module OptimalControlTests
 
-using OptimalControl: OptimalControl # loads the OptimalControlModels extension
+using OptimalControl: OptimalControl # loads the OptimalControlExt extension
 
 """What the shared tests need of the OptimalControl solves (see `common/modeling_tests.jl`)."""
 function adapter()

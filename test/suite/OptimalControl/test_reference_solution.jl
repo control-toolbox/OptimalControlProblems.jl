@@ -2,7 +2,7 @@ module TestReferenceSolutionOptimalControl
 
 using Test: Test
 using NLPModels: NLPModels
-using OptimalControl: OptimalControl # loads the OptimalControlModels extension
+using OptimalControl: OptimalControl # loads the OptimalControlExt extension
 using OptimalControlProblems: OptimalControlProblems
 
 const OCP = OptimalControlProblems

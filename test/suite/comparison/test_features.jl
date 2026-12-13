@@ -2,7 +2,7 @@ module TestFeaturesComparison
 
 using Test: Test
 using JuMP: JuMP # loads the JuMPModels extension
-using OptimalControl: OptimalControl # loads the OptimalControlModels extension
+using OptimalControl: OptimalControl # loads the OptimalControlExt extension
 using OptimalControlProblems: OptimalControlProblems
 
 const OCP = OptimalControlProblems

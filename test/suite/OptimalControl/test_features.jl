@@ -1,7 +1,7 @@
 module TestFeaturesOptimalControl
 
 using Test: Test
-using OptimalControl: OptimalControl # loads the OptimalControlModels extension
+using OptimalControl: OptimalControl # loads the OptimalControlExt extension
 using OptimalControlProblems: OptimalControlProblems
 
 const OCP = OptimalControlProblems
