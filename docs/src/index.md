@@ -34,8 +34,8 @@ features:
     details: The weekly crons solve every problem in every modeling; each solve is compared to the reference of its modeling, and drawn on the problem page.
     link: /problems-status
   - title: An ecosystem
-    details: Part of control-toolbox — tutorials, benchmarks and applications built on OptimalControl.jl.
-    link: https://control-toolbox.org/OptimalControl.jl/dev/
+    details: Part of control-toolbox, with a modeller, OptimalControlModels.jl, and a solver, OptimalControl.jl. The collection can be used without them.
+    link: https://control-toolbox.org
 ---
 ```
 
