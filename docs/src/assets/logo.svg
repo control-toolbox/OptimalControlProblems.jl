@@ -5,7 +5,7 @@ Karpinski (https://github.com/JuliaLang/julia-logo-graphics): its colours, its g
 purple dots, made into two planets, and its red one, made into the flame of a rocket, with a circle
 added. Licence: CC BY-NC-SA 4.0, see LICENSE-LOGO.txt in this folder. -->
 <circle cx="221.646" cy="221.646" r="215.15" fill="#fff"/>
-<g transform="translate(250 200) rotate(45) scale(0.86)">
+<g transform="translate(233.5 216.5) rotate(45) scale(0.86)">
 <path d="M 0 190 C -5.76 157.5 -32 145.9 -32 108.8 C -32 83.28 -19.2 74 0 74 C 19.2 74 32 83.28 32 108.8 C 32 145.9 5.76 157.5 0 190 Z" fill="#cb3c33" stroke="#cb3c33" stroke-width="6" stroke-linejoin="round"/>
 <path d="M -60 18 C -92 40 -104 74 -100 116 L -50 88 Z" fill="#4063d8" stroke="#4063d8" stroke-width="10" stroke-linejoin="round"/>
 <path d="M 60 18 C 92 40 104 74 100 116 L 50 88 Z" fill="#4063d8" stroke="#4063d8" stroke-width="10" stroke-linejoin="round"/>
