@@ -4,6 +4,8 @@ This document describes breaking changes in OptimalControlProblems releases.
 
 ## [Unreleased]
 
+## [0.6.0-beta] - 2026-12-13
+
 #### `grid_size_data(problem)` replaced by `grid_size_data(problem, backend)`
 
 - **The grid depends on the modeling**: `grid_size_data(problem, backend)` is the default
@@ -121,7 +123,8 @@ pb = beam(OptimalControlScalarizedBackend())
   problems that are `:valid` in at least one modeling. `problems(backend)` returns those of
   a modeling, `problems(backend1, backend2)` those they have in common, and the keyword
   `status` (`:valid`, `:draft` or `:all`) selects the status.
-  Today the list is the same 22 problems, since each is valid in at least one modeling.
+  The list has 22 problems: `bioreactor`, `cart_pendulum` and `moonlander`, left out of the
+  list of 0.5, are now in it, since each is valid in at least one modeling.
 - **Why**: each modeling has its own list of problems, and a `:draft` problem is not
   expected to converge (#310).
 
@@ -132,14 +135,30 @@ pb = beam(OptimalControlScalarizedBackend())
 problems()
 
 # After
-problems(; status=:all)            # every problem, as before
+problems(; status=:all)            # every problem
 problems(JuMPBackend())            # the valid problems of a modeling
+```
+
+#### The components of the JuMP model of `bryson_denham` are renamed
+
+- **The state is `x₁`, `x₂` and the costate `∂x₁`, `∂x₂`** (they were `x1`, `x2` and `p1`,
+  `p2`), in the variables of the model and in `state_components` and `costate_components`.
+- **Why**: the components have the same names in every modeling (#469).
+
+**Migration**:
+
+```julia
+# Before
+model[:x1]
+
+# After
+model[:x₁]
 ```
 
 #### Shared accessors are the CTModels functions
 
 - `time_grid`, `state`, `control`, `costate`, `variable`, `objective`, `iterations` and
-  the `*_components` / `*_dimension` accessors are the functions of CTModels 0.19 that
+  the `*_components` / `*_dimension` accessors are the functions of CTModels that
   OptimalControl reexports (`objective` and `variable` were ExaModels functions).
 
 ## [0.5.0] - 2026-03-10 — baseline

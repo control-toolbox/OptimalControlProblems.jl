@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0-beta] - 2026-12-13
+
 ### 💥 Breaking Changes
 
 #### `grid_size_data(problem)` replaced by `grid_size_data(problem, backend)`
@@ -126,7 +128,8 @@ pb = beam(OptimalControlScalarizedBackend())
   problems that are `:valid` in at least one modeling. `problems(backend)` returns those of
   a modeling, `problems(backend1, backend2)` those they have in common, and the keyword
   `status` (`:valid`, `:draft` or `:all`) selects the status.
-  Today the list is the same 22 problems, since each is valid in at least one modeling.
+  The list has 22 problems: `bioreactor`, `cart_pendulum` and `moonlander`, left out of the
+  list of 0.5, are now in it, since each is valid in at least one modeling.
 - **Why**: each modeling has its own list of problems, and a `:draft` problem is not
   expected to converge (#310).
 
@@ -137,14 +140,30 @@ pb = beam(OptimalControlScalarizedBackend())
 problems()
 
 # After
-problems(; status=:all)            # every problem, as before
+problems(; status=:all)            # every problem
 problems(JuMPBackend())            # the valid problems of a modeling
+```
+
+#### The components of the JuMP model of `bryson_denham` are renamed
+
+- **The state is `x₁`, `x₂` and the costate `∂x₁`, `∂x₂`** (they were `x1`, `x2` and `p1`,
+  `p2`), in the variables of the model and in `state_components` and `costate_components`.
+- **Why**: the components have the same names in every modeling (#469).
+
+**Migration**:
+
+```julia
+# Before
+model[:x1]
+
+# After
+model[:x₁]
 ```
 
 #### Shared accessors are the CTModels functions
 
 - `time_grid`, `state`, `control`, `costate`, `variable`, `objective`, `iterations` and
-  the `*_components` / `*_dimension` accessors are the functions of CTModels 0.19 that
+  the `*_components` / `*_dimension` accessors are the functions of CTModels that
   OptimalControl reexports (`objective` and `variable` were ExaModels functions).
 
 See [BREAKING.md](BREAKING.md).
@@ -179,6 +198,14 @@ See [BREAKING.md](BREAKING.md).
 
 ### 🛠 Enhancements
 
+- The initial guess of a problem is written once, in its metadata (`:init`), and shared by
+  every modeling (#395).
+- The metadata give the unit and the meaning of every parameter (`:parameter_info`), shown on
+  the page of the problem (#461).
+- The JuMP model of `space_shuttle` writes its dynamics on the scaled state, as the
+  OptimalControl one does (#396).
+- Two tools for those who add a problem: the linter `tools/lint/problems.jl` (#467) and the
+  skeleton `tools/new/problem.jl` (#468).
 - The initial guess of `rocket` is a function of time, independent of the grid.
 - `model[:time_grid]` of a JuMP model takes an optional function that gives the value of a
   variable: `model[:time_grid](JuMP.start_value)` is the time grid at the initial guess, before
@@ -198,12 +225,15 @@ See [BREAKING.md](BREAKING.md).
 - `vanderpol`, `robbins` and `jackson` are written in the ModelingToolkit modeling too, with a
   Lagrange cost, a Mayer cost, state and control bounds (#439).
 - The extension loaded with OptimalControl is named `OptimalControlExt` (it was
-  `OptimalControlModels`, the name of a package): `Base.get_extension` takes the new name.
+  `OptimalControlModels`, the name of a package): `Base.get_extension` takes the new name
+  (#505).
 
 ### 📚 Documentation
 
 - The documentation is rewritten (VitePress): a page per problem with its modelings and the
   results of the weekly crons, a gallery, a status page and guides per modeling (#307, #311, #314).
+- A page on solving with ModelingToolkit and Corleone (#490), a Tips page (#491) and a page
+  on the levels of the API (#492).
 - ct-conventions pinned at `v0.13.0` and ct-agents at `v0.5.0` in `AGENTS.md`; the `Release` workflow of CTActions is called from `.github/workflows/Release.yml`.
 - ct-conventions pinned at `v0.14.0` in `AGENTS.md`.
 - ct-conventions pinned at `v0.15.0` in `AGENTS.md`.
@@ -212,7 +242,9 @@ See [BREAKING.md](BREAKING.md).
 
 ### 📦 Dependencies
 
-- OptimalControl 2.2, CTModels 0.19, CTBase 0.30.
+- OptimalControl 3 (its beta is in ct-registry), CTModels 0.21, CTBase 0.30 (#484).
+- ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2
+  is accepted.
 - CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies.
 
 ### ✅ Compatibility
