@@ -1,17 +1,17 @@
 /* Override default DocumenterVitepress styles here.
    This file is loaded after style.css, so rules here take precedence. */
 
-/* Home hero without a logo: the title/subtitle/tagline block spans the full
-   container width instead of the two-thirds column VitePress leaves for the
-   (absent) image. */
+/* Home page hero: VitePress gives the text column at most 592px (about half), so the name
+   of the package wraps; widen it to 60 % of the container, the logo keeps the rest.
+   Selectors one class longer than VPHero's scoped ones, so they win. */
 @media (min-width: 960px) {
-  .VPHero:not(.has-image) .main {
-    width: 100%;
+  .VPHome .VPHero.has-image .container .main {
+    width: 60%;
+    max-width: 60%;
   }
-}
-
-.VPHero:not(.has-image) .name,
-.VPHero:not(.has-image) .text,
-.VPHero:not(.has-image) .tagline {
-  max-width: none;
+  .VPHome .VPHero.has-image .heading .name,
+  .VPHome .VPHero.has-image .heading .text,
+  .VPHome .VPHero.has-image .main .tagline {
+    max-width: none;
+  }
 }

@@ -53,6 +53,16 @@ for file in ("Manifest.toml", "Project.toml")
     )
 end
 
+# The logo and the favicon: DocumenterVitepress copies them only when `src/public/` does not
+# exist, and it is created above.
+for file in ("logo.svg", "favicon.svg")
+    cp(
+        joinpath(@__DIR__, "src", "assets", file),
+        joinpath(@__DIR__, "src", "public", file);
+        force=true,
+    )
+end
+
 # Repository URL (used for links in docs)
 repo_url = "github.com/control-toolbox/OptimalControlProblems.jl"
 
