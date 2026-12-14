@@ -18,9 +18,9 @@ import{_ as e,o as a,c as i,aq as n}from"./chunks/framework.wyYCV4v9.js";const c
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  Official https://julialang.org release</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Platform Info:</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  OS: Linux (x86_64-linux-gnu)</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × AMD EPYC 9V74 80-Core Processor</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × AMD EPYC 9V45 96-Core Processor</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  WORD_SIZE: 64</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, znver4)</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, znver5)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  GC: Built with stock GC</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Environment:</span></span>
@@ -39,8 +39,8 @@ import{_ as e,o as a,c as i,aq as n}from"./chunks/framework.wyYCV4v9.js";const c
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [961ee093] ModelingToolkit v11.48.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f4238b75] NLPModelsIpopt v0.11.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [52a8b12f] OptimalControlModels v0.3.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [59046045] OptimalControlProblems v0.6.0-beta \`~/work/OptimalControlProblems.jl/OptimalControlProblems.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [52a8b12f] OptimalControlModels v0.3.2</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [59046045] OptimalControlProblems v0.6.1-beta \`~/work/OptimalControlProblems.jl/OptimalControlProblems.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7f7a1694] Optimization v5.9.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [fd9f6733] OptimizationMOI v1.6.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.6</span></span>
@@ -164,7 +164,7 @@ import{_ as e,o as a,c as i,aq as n}from"./chunks/framework.wyYCV4v9.js";const c
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [682c06a0] JSON v1.13.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ae98c720] Jieko v0.2.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4076af6c] JuMP v1.33.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ccbc3e58] JumpProcesses v10.2.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ccbc3e58] JumpProcesses v10.2.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [63c18a36] KernelAbstractions v0.9.48</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ba0b0d4f] Krylov v0.10.13</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [40e66cde] LDLFactorizations v0.10.2</span></span>
@@ -207,8 +207,8 @@ import{_ as e,o as a,c as i,aq as n}from"./chunks/framework.wyYCV4v9.js";const c
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6fe1bfb0] OffsetArrays v1.18.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [67456a42] OhMyThreads v0.8.9</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [52a8b12f] OptimalControlModels v0.3.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [59046045] OptimalControlProblems v0.6.0-beta \`~/work/OptimalControlProblems.jl/OptimalControlProblems.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [52a8b12f] OptimalControlModels v0.3.2</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [59046045] OptimalControlProblems v0.6.1-beta \`~/work/OptimalControlProblems.jl/OptimalControlProblems.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7f7a1694] Optimization v5.9.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bca83a33] OptimizationBase v5.10.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [fd9f6733] OptimizationMOI v1.6.3</span></span>

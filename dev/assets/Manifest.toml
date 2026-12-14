@@ -1402,9 +1402,9 @@ version = "1.12.0"
 
 [[deps.JumpProcesses]]
 deps = ["ADTypes", "ArrayInterface", "DataStructures", "DiffEqBase", "DocStringExtensions", "FunctionWrappers", "Graphs", "LinearAlgebra", "PoissonRandom", "PrecompileTools", "Random", "RecursiveArrayTools", "SciMLBase", "SimpleNonlinearSolve", "StaticArrays", "SymbolicIndexingInterface"]
-git-tree-sha1 = "0ec8394b3882e5bdbd547c46ddcb8d890f081522"
+git-tree-sha1 = "3dd3b40054dcc45ba48fe4ddff3b0494e6844a2e"
 uuid = "ccbc3e58-028d-4f4c-8cd5-9ae44345cda5"
-version = "10.2.0"
+version = "10.2.1"
 weakdeps = ["Adapt", "ForwardDiff", "KernelAbstractions", "OrdinaryDiffEqCore"]
 
     [deps.JumpProcesses.extensions]
@@ -2140,15 +2140,15 @@ version = "3.0.0-beta"
 
 [[deps.OptimalControlModels]]
 deps = ["CTBase", "Compat", "DocStringExtensions", "LinearAlgebra", "Logging", "OrderedCollections", "PrecompileTools", "Unicode"]
-git-tree-sha1 = "19a8d80b90e6df6f8be28317025e7b5fed1437be"
+git-tree-sha1 = "bce98bd5cb338b9899a451bced37dcc1a1693240"
 uuid = "52a8b12f-c57c-45e4-b824-48f740bed6d1"
-version = "0.3.1"
+version = "0.3.2"
 
 [[deps.OptimalControlProblems]]
 deps = ["CTBase", "CTModels", "DocStringExtensions", "OrderedCollections", "SHA", "TOML"]
 path = "/home/runner/work/OptimalControlProblems.jl/OptimalControlProblems.jl"
 uuid = "59046045-fb9c-4c23-964f-ff0a25704f96"
-version = "0.6.0-beta"
+version = "0.6.1-beta"
 weakdeps = ["JuMP", "ModelingToolkit", "OptimalControl", "OptimalControlModels"]
 
     [deps.OptimalControlProblems.extensions]
