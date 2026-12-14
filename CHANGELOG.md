@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 📚 Documentation
+
+- **Place in control-toolbox**: the README and the home page of the documentation present
+  OptimalControlProblems.jl next to OptimalControlModels.jl and OptimalControl.jl, at the same
+  level.
+
 ## [0.6.1-beta] - 2026-12-14
 
 ### ✨ New Features
@@ -32,9 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 📚 Documentation
 
-- **Place in control-toolbox**: the README and the home page of the documentation present
-  OptimalControlProblems.jl next to OptimalControlModels.jl and OptimalControl.jl, at the same
-  level.
 - **Logo**: the rocket is moved along its axis, by 8 % of its length, to be better centred, in
   the logo and in the small version; the planets do not move. The logo and its licence are now
   in the README (#511).
