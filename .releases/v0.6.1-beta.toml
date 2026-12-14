@@ -1,0 +1,49 @@
+# The request of the release of OptimalControlProblems v0.6.1-beta, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.6.1-beta.md.
+
+[release]
+package = "OptimalControlProblems"
+version = "0.6.1-beta"
+kind = "beta"
+mode = "autonomous"
+requested_by = "jbcaillau"
+reference = "0.6.0-beta"
+base = "c3cf39ee2dc48852dae9564950d4c4132aaa2de9"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "ff765de"
+
+[facts]
+expected_version = "0.6.1-beta"
+breaking = false
+feature = true
+rel7 = 22
+jump = "none"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-511"
+what = "#511 docs: centre the rocket of the logo, add the logo to the README — touches docs; not cited in the changelog since `v0.6.0-beta`"
+verdict = "covered"
+note = "Documentation entry on the logo; its number was added."
+
+[[review]]
+id = "pr-515"
+what = "#515  — touches Project.toml, docs, ext, src; not cited in the changelog since `v0.6.0-beta`"
+verdict = "covered"
+note = "New Features, Enhancements and Refactoring entries; their number was added."
+
+[[review]]
+id = "dep-OptimalControlModels"
+what = "`OptimalControlModels`: absent → weakdeps"
+verdict = "added"
+note = "Dependencies entry added. A new weak dependency, loaded only with the new modeling: not breaking."
+
+[[review]]
+id = "compat-OptimalControlModels"
+what = "`[compat]` of `OptimalControlModels`: `none` → `0.3.1`"
+verdict = "added"
+note = "First bound of a new weak dependency, 0.3.1, in the Dependencies entry: not breaking."
