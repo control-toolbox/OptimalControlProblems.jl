@@ -2,9 +2,9 @@
 
 This document describes breaking changes in OptimalControlProblems releases.
 
-## [Unreleased]
+## [0.6.1-beta] - 2026-12-14
 
-## Non-breaking note (Unreleased)
+## Non-breaking note (0.6.1-beta)
 
 - **`solution(model, pb)` throws an `IncorrectArgument`, no longer a `MethodError`, when `pb` is
   the problem of a modeling other than OptimalControl.** The call failed before and still fails,

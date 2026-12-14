@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1-beta] - 2026-12-14
+
 ### ✨ New Features
 
 - **New modeling `OptimalControlModelsBackend`**: the problems as models of
