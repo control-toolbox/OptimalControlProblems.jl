@@ -1,7 +1,7 @@
 name = "OptimalControlProblems"
 uuid = "59046045-fb9c-4c23-964f-ff0a25704f96"
 authors = ["Jean-Baptiste Caillau", "Olivier Cots <olivier.cots@toulouse-inp.fr>", "Joseph Gergaud", "Pierre Martinon"]
-version = "0.6.0-beta"
+version = "0.6.1-beta"
 
 [deps]
 CTBase = "54762871-cc72-4466-b8e8-f6c8b58076cd"
@@ -15,11 +15,13 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
 ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
 OptimalControl = "5f98b655-cc9a-415a-b60e-744165666948"
+OptimalControlModels = "52a8b12f-c57c-45e4-b824-48f740bed6d1"
 
 [extensions]
 JuMPModels = "JuMP"
 ModelingToolkitModels = "ModelingToolkit"
 OptimalControlExt = "OptimalControl"
+OptimalControlModelsExt = "OptimalControlModels"
 
 [compat]
 CTBase = "0.30"
@@ -28,6 +30,7 @@ DocStringExtensions = "0.9"
 JuMP = "1"
 ModelingToolkit = "11"
 OptimalControl = "3"
+OptimalControlModels = "0.3.1"
 OrderedCollections = "1, 2"
 SHA = "0.7, 1"
 TOML = "1"

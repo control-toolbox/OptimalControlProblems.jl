@@ -34,6 +34,10 @@ to compare: its model is compared with the OptimalControl one at the continuous 
 dynamics, costs and constraints at points taken around the initial guess), in its own test
 environment.
 
+OptimalControlModels has no NLP here either: its problems are read from the same files as the
+OptimalControl ones, and the tests check, at the continuous level again, that the two packages
+read the same problem in them.
+
 The solutions are not compared: two solves of the same NLP by two solvers, or by the same
 solver from two modelings, are two optimization paths, and may stop at two points within the
 tolerance, or at two local solutions.

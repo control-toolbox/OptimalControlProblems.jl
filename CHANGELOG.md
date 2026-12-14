@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1-beta] - 2026-12-14
+
+### ✨ New Features
+
+- **New modeling `OptimalControlModelsBackend`**: the problems as models of
+  [OptimalControlModels.jl](https://github.com/control-toolbox/OptimalControlModels.jl)
+  (0.3.1 or later), `beam(OptimalControlModelsBackend())`, loaded with that package. It
+  describes a problem (dimensions, dynamics, costs, constraints, bounds, initial guess) and is
+  not solved here. The collection and the statuses are those of `OptimalControlBackend()`: both
+  read the same files, and the tests check that they give the same problem. OptimalControlModels
+  and this package export some names with different meanings (`state`, `model`,
+  `state_dimension`, …): load it with `import OptimalControlModels as OCM` (#515).
+
+### 🛠 Enhancements
+
+- `solution(model, pb)` says that it needs the OptimalControl problem when it is given the one of
+  another modeling, in place of an error of a missing method (#515).
+
+### 🔄 Refactoring
+
+- `double_oscillator`: the functions of the OptimalControl model are defined before it, which is
+  the same problem; its recorded results are reported as out of date until the next cron (#515).
+
 ### 📚 Documentation
 
 - **Place in control-toolbox**: the README and the home page of the documentation present
@@ -14,7 +37,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   level.
 - **Logo**: the rocket is moved along its axis, by 8 % of its length, to be better centred, in
   the logo and in the small version; the planets do not move. The logo and its licence are now
-  in the README.
+  in the README (#511).
+
+### 📦 Dependencies
+
+- New weak dependency: OptimalControlModels, 0.3.1 or later (#515).
+
+### ✅ Compatibility
+
+- **No breaking changes**: the existing modelings, their names and their problems are unchanged.
+  See [BREAKING.md](BREAKING.md).
 
 ## [0.6.0-beta] - 2026-12-13
 

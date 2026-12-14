@@ -28,7 +28,7 @@ function main(args)
     isempty(dirs) &&
         error("usage: julia --project=. tools/references/update.jl [--run <url>] <dir>...")
     # the default grid of each problem in each modeling: the references are by modeling
-    specs = OptimalControlProblems.Modelings.MODELING_SPECS
+    specs = OptimalControlProblems.Modelings.WRITTEN_SPECS
     defaults = Dict(
         problem => (
             grid_sizes=Dict(

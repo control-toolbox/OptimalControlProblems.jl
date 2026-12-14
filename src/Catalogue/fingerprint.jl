@@ -2,8 +2,8 @@
 $(TYPEDSIGNATURES)
 
 The files that define `problem`: its metadata, its description and its model in each
-modeling where it exists. Its reference objectives are not part of it: they are computed
-from its results.
+modeling where it exists, a file that two modelings share being listed once. Its reference
+objectives are not part of it: they are computed from its results.
 
 # Arguments
 - `problem::Symbol`: the name of the problem.
@@ -16,7 +16,7 @@ function _problem_files(problem::Symbol)
         joinpath(Modelings.EXT_PATH, "MetaData", "$(problem).jl"),
         joinpath(Modelings.EXT_PATH, "MetaData", "$(problem).md"),
     ]
-    for spec in Modelings.MODELING_SPECS
+    for spec in Modelings.WRITTEN_SPECS
         Modelings._problem_exists(problem, spec) &&
             push!(files, Modelings._problem_file(problem, spec))
     end

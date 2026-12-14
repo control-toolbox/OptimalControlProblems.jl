@@ -62,9 +62,9 @@ The table of [all the problems](@ref problems-browser) filters them by these fea
 ## The modelings
 
 A problem is written in one or more modelings, and each modeling returns the most abstract
-object it can represent. OptimalControl and ModelingToolkit return the continuous problem: the
-discretization is chosen when solving. JuMP returns a model already discretized: the scheme and
-the grid are chosen when the problem is built.
+object it can represent. OptimalControl, OptimalControlModels and ModelingToolkit return the
+continuous problem: the discretization is chosen when solving. JuMP returns a model already
+discretized: the scheme and the grid are chosen when the problem is built.
 
 ```@repl tour
 using JuMP

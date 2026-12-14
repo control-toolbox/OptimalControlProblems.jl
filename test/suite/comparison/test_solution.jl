@@ -107,6 +107,11 @@ function test_solution()
             Main.SolveJuMP.solve!(model; max_iter=0)
             other = OCP.glider(OCP.OptimalControlBackend())
             Test.@test_throws CTBase.Exceptions.IncorrectArgument OCP.solution(model, other)
+            # a problem of another modeling, whose model is not the one of OptimalControl
+            foreign = OCP.Problem(pb.name, :Other, nothing, pb.init, pb.metadata)
+            Test.@test_throws CTBase.Exceptions.IncorrectArgument OCP.solution(
+                model, foreign
+            )
         end
 
         Test.@testset "beam, solved, against OptimalControl, $scheme" for scheme in SCHEMES

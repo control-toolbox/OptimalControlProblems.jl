@@ -45,6 +45,42 @@ function _metadata_error(problem, key, got, expected)
     )
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+The statuses of `problem` in every modeling: those of its metadata file, and for a modeling
+that takes its files from another one (`source` in
+[`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref)), the status of that one.
+
+# Arguments
+- `problem::Symbol`: the name of the problem.
+- `written::NamedTuple`: the `:status` of the metadata file.
+
+# Returns
+- `NamedTuple`: `modeling => status`.
+
+# Throws
+- `CTBase.Exceptions.IncorrectArgument`: when the file gives the status of a modeling that
+  takes it from another one.
+"""
+function _statuses(problem::Symbol, written::NamedTuple)
+    statuses = written
+    for (; name, source) in Modelings.MODELING_SPECS
+        isnothing(source) && continue
+        haskey(written, name) && throw(
+            _metadata_error(
+                problem,
+                :status,
+                "a status for $(name)",
+                "none: it is that of $(source)",
+            ),
+        )
+        haskey(written, source) || continue
+        statuses = merge(statuses, NamedTuple{(name,)}((written[source],)))
+    end
+    return statuses
+end
+
 # ------- Problem Metadata -------
 # Each file `ext/MetaData/<problem>.jl` is an `OrderedDict`, the value of its `include`: it
 # defines no name in this module.
@@ -68,5 +104,6 @@ for problem in PROBLEM_NAMES
         value isa T || throw(_metadata_error(problem, key, "a $(typeof(value))", "a $(T)"))
         data[key] = value
     end
+    data[:status] = _statuses(problem, data[:status])
     METADATA_STORAGE[problem] = data
 end

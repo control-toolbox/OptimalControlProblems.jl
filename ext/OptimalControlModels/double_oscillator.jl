@@ -29,6 +29,20 @@ function OptimalControlProblems.double_oscillator(
     x₁_t0 = params[:x₁_t0]
     x₂_t0 = params[:x₂_t0]
 
+    # forcing and dynamics
+    function F(t)
+        return sin((t - t0) * 2π / (tf - t0))
+    end
+
+    function dynamics(x, u, F)
+        x₁, x₂, x₃, x₄ = x
+        dx₁ = x₃
+        dx₂ = x₄
+        dx₃ = -(k1 + k2) / m1 * x₁ + k2 / m1 * x₂ + 1 / m1 * F
+        dx₄ = k2 / m2 * x₁ - k2 / m2 * x₂ - c * (1 - u) / m2 * x₄
+        return [dx₁, dx₂, dx₃, dx₄]
+    end
+
     # model
     ocp = @def begin
         t ∈ [t0, tf], time
@@ -42,19 +56,6 @@ function OptimalControlProblems.double_oscillator(
         ẋ(t) == dynamics(x(t), u(t), F(t))
 
         0.5 * ∫(x₁(t)^2 + x₂(t)^2 + u(t)^2) → min
-    end
-
-    function F(t)
-        return sin((t - t0) * 2π / (tf - t0))
-    end
-
-    function dynamics(x, u, F)
-        x₁, x₂, x₃, x₄ = x
-        dx₁ = x₃
-        dx₂ = x₄
-        dx₃ = -(k1 + k2) / m1 * x₁ + k2 / m1 * x₂ + 1 / m1 * F
-        dx₄ = k2 / m2 * x₁ - k2 / m2 * x₂ - c * (1 - u) / m2 * x₄
-        return [dx₁, dx₂, dx₃, dx₄]
     end
 
     # initial guess: from the metadata (#377), unless given
