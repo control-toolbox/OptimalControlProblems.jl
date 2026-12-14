@@ -4,12 +4,15 @@
 #
 # - `title`: display name;
 # - `summary`: one sentence, shown on the Installation page and on the problem pages;
-# - `packages`: what to load besides OptimalControlProblems to get and solve a problem;
+# - `packages`: what to load besides OptimalControlProblems to get and solve a problem (to get it
+#   only, when the modeling is not solved);
 # - `snippet(problem, grid_size)`: the short code to get and solve `problem`;
 # - `model_start`: the first line of the model in a problem file of this modeling, whose block
 #   is shown on the problem pages (see `model_excerpt`);
 # - `checked_against`: the modeling whose NLP this one is checked equal to on every pull request
-#   (`test/suite/comparison/test_equivalence.jl`), or `nothing`.
+#   (`test/suite/comparison/test_equivalence.jl`), or `nothing`;
+# - `solved`: whether the crons solve the problems in this modeling: the results and solutions are
+#   shown only then.
 
 using OptimalControlProblems: OptimalControlProblems
 
@@ -33,6 +36,7 @@ const ADAPTERS = Dict{Symbol,NamedTuple}(
             objective(sol)""",
         model_start=r"^\s*ocp = @def begin",
         checked_against=nothing,
+        solved=true,
     ),
     :OptimalControlScalarized => (
         title="OptimalControl, scalarized",
@@ -53,6 +57,28 @@ const ADAPTERS = Dict{Symbol,NamedTuple}(
             objective(sol)""",
         model_start=r"^\s*ocp = @def begin",
         checked_against=:OptimalControl,
+        solved=true,
+    ),
+    # compared with OptimalControl at the continuous level, in its own test environment
+    # (`suite/OptimalControlModels/test_modelings`): there is no NLP to check
+    :OptimalControlModels => (
+        title="OptimalControlModels",
+        summary="The continuous problem as a model of OptimalControlModels.jl, read from the \
+            same file as the OptimalControl one: a description of the problem, whose functions \
+            are at hand. It is not discretized nor solved here.",
+        packages=["OptimalControlModels"],
+        snippet=(problem, grid_size) -> """
+            using OptimalControlProblems
+            import OptimalControlModels as OCM # both packages export `state`, `model`…
+
+            pb = $(problem)(OptimalControlModelsBackend())
+            ocp = model(pb)          # an OptimalControlModels.Model
+            init = initial_guess(pb) # the initial guess of the problem
+            OCM.state_dimension(ocp)
+            f! = OCM.dynamics(ocp)   # f!(dx, t, x, u, v)""",
+        model_start=r"^\s*ocp = @def begin",
+        checked_against=nothing,
+        solved=false,
     ),
     :JuMP => (
         title="JuMP",
@@ -72,6 +98,7 @@ const ADAPTERS = Dict{Symbol,NamedTuple}(
             objective_value(nlp)""",
         model_start=r"^\s*data = ProblemData\(",
         checked_against=:OptimalControl,
+        solved=true,
     ),
     :ModelingToolkit => (
         title="ModelingToolkit",
@@ -99,6 +126,7 @@ const ADAPTERS = Dict{Symbol,NamedTuple}(
         # compared with OptimalControl at the continuous level, in the opt-in ModelingToolkit
         # environment only (`suite/ModelingToolkit/test_modelings`): not on every pull request
         checked_against=nothing,
+        solved=true,
     ),
 )
 

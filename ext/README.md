@@ -13,14 +13,20 @@ ext/
 ├── <Modeling>Models/<problem>.jl  # the problem in a modeling, one directory per modeling
 ├── JuMPModels.jl                  # extension of the JuMP modeling
 ├── ModelingToolkitModels.jl       # extension of the ModelingToolkit modeling
-└── OptimalControlExt.jl           # extension of the OptimalControl modelings
+├── OptimalControlExt.jl           # extension of the OptimalControl modelings
+└── OptimalControlModelsExt.jl     # extension of the OptimalControlModels modeling, which has
+                                   # no directory: it reads the files of OptimalControlModels/
 ```
 
 - A problem **exists** in a modeling when its file `<Modeling>Models/<problem>.jl` does. This is
   the only source of truth: `problems(backend)` reads it, and no list of problems is written by
   hand anywhere (a test checks it).
 - The modelings are listed once, in `MODELING_SPECS` (`src/Modelings/backends.jl`): name,
-  backend type, directory, weak dependency.
+  backend type, directory, weak dependency, source.
+- The directory `OptimalControlModels/` is that of the **OptimalControl** modeling. The modeling
+  named OptimalControlModels (the package OptimalControlModels.jl) has no file of its own: its
+  `source` is OptimalControl, its extension includes the same files with the `@def` of
+  OptimalControlModels, and a problem has the same status in both, so `:status` never names it.
 - Each modeling returns the most abstract object it can represent: OptimalControl returns the
   continuous problem (`Problem`), JuMP a discretized model.
 
@@ -59,7 +65,8 @@ ext/
    problem with the same features (kind of cost, free times, constraints) in the same modeling:
    - OptimalControl: a method `OptimalControlProblems.<problem>(::OptimalControlBackend;
      parameters, init)` that writes the model with `@def` and returns
-     `OptimalControlProblems.Problems._problem(…)`;
+     `OptimalControlProblems.Problems._problem(…)`. OptimalControlModels reads the same file:
+     use the syntax both packages accept, and define a function used in the model before it;
    - scalarized OptimalControl: the same model with scalar components only;
    - JuMP: a method that declares the problem as `ProblemData` (continuous functions, no
      discretization) and calls `build`; the schemes are written once, in
@@ -91,11 +98,14 @@ The documentation page of the problem is generated from these files: nothing to 
 
 1. A backend type and an entry in `MODELING_SPECS` (`src/Modelings/backends.jl`).
 2. A directory `ext/<Modeling>Models/` and the extension that includes its files, declared in
-   `Project.toml` (`[weakdeps]`, `[extensions]`).
+   `Project.toml` (`[weakdeps]`, `[extensions]`). A modeling can also take its files, and its
+   statuses, from another one: `source` in its entry names it, and it then has no directory, no
+   template in `tools/new/templates/` and nothing in the metadata (see
+   `OptimalControlModelsExt.jl`). Elsewhere `source` is `nothing`.
 3. A test environment, `test/suite/<Modeling>/` (see `test/README.md`).
 4. A **documentation adapter** in `docs/modelings.jl`: display name, one-sentence summary,
    packages to load, the code to get and solve a problem, the first line of the model in a
-   problem file, and the modeling it is checked equal to. Every page loops over the
+   problem file, the modeling it is checked equal to, and whether the crons solve it. Every page loops over the
    modelings: the new one then appears on the Installation page, on every problem page (its
    own tab, and in the comparison) and on the Status page, without other change. The build
    fails if a modeling has no adapter.

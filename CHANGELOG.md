@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ New Features
+
+- **New modeling `OptimalControlModelsBackend`**: the problems as models of
+  [OptimalControlModels.jl](https://github.com/control-toolbox/OptimalControlModels.jl)
+  (0.3.1 or later), `beam(OptimalControlModelsBackend())`, loaded with that package. It
+  describes a problem (dimensions, dynamics, costs, constraints, bounds, initial guess) and is
+  not solved here. The collection and the statuses are those of `OptimalControlBackend()`: both
+  read the same files, and the tests check that they give the same problem. OptimalControlModels
+  and this package export some names with different meanings (`state`, `model`,
+  `state_dimension`, …): load it with `import OptimalControlModels as OCM`.
+
+### 🔧 Internal
+
+- `solution(model, pb)` says that it needs the OptimalControl problem when it is given the one of
+  another modeling, in place of an error of a missing method.
+- `double_oscillator`: the functions of the OptimalControl model are defined before it, which is
+  the same problem; its recorded results are reported as out of date until the next cron.
+
 ### 📚 Documentation
 
 - **Logo**: the rocket is moved along its axis, by 8 % of its length, to be better centred, in

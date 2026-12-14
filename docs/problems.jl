@@ -282,6 +282,15 @@ function results_section(problem::Symbol, spec, refs)
 end
 
 function modeling_panel(problem::Symbol, spec, adapter, refs)
+    verb = adapter.solved ? "Get and solve" : "Get"
+    # nothing to show for a modeling that no cron solves
+    solves = if adapter.solved
+        results_section(problem, spec, refs) *
+        "\n" *
+        solution_section(problem, [spec], [adapter])
+    else
+        ""
+    end
     status = OCP.status(problem)[spec.name]
     file = problem_file(problem, spec)
     text = read(joinpath(ROOT, file), String)
@@ -303,7 +312,7 @@ function modeling_panel(problem::Symbol, spec, adapter, refs)
     $(raw(status_badge(status)))
     $(adapter.summary) Load $(join(("`$p`" for p in adapter.packages), ", ", " and ")).
 
-    $(draft)#### [Get and solve](@id $(anchor(problem, spec.name, :solve)))
+    $(draft)#### [$(verb)](@id $(anchor(problem, spec.name, :solve)))
 
     ```julia
     $(adapter.snippet(problem, grid_size))
@@ -318,9 +327,7 @@ function modeling_panel(problem::Symbol, spec, adapter, refs)
     $(model_excerpt(text, adapter.model_start))
     ```
 
-    $(results_section(problem, spec, refs))
-
-    $(solution_section(problem, [spec], [adapter]))
+    $(solves)
     """
 end
 
@@ -388,6 +395,7 @@ function compare_panel(problem::Symbol, mods, refs)
         """
     end
 
+    mods = [(spec, adapter) for (spec, adapter) in mods if adapter.solved]
     # Results side by side: each modeling against its own reference, and the references of
     # the modelings against each other on the same discretization, computed here (#435)
     schemes = sort!(unique(scheme for (_, scheme, _) in reference_tables(refs)))
@@ -468,7 +476,9 @@ function problem_page(problem::Symbol)
             ),
         )
     end
-    length(mods) >= 2 && push!(views, (id="compare", label="Compare", kind="compare"))
+    # compared: two modelings or more that are solved
+    compared = count(last(m).solved for m in mods) >= 2
+    compared && push!(views, (id="compare", label="Compare", kind="compare"))
 
     items = join(("<li>$(item)</li>" for item in facts(problem)), "")
     badges = join(
@@ -506,7 +516,7 @@ function problem_page(problem::Symbol)
         page *= modeling_panel(problem, spec, adapter, refs) * "\n"
         page *= raw("</ProblemPanel>") * "\n"
     end
-    if length(mods) >= 2
+    if compared
         page *= raw("""<ProblemPanel id="compare">""") * "\n"
         page *= compare_panel(problem, mods, refs) * "\n"
         page *= raw("</ProblemPanel>") * "\n"

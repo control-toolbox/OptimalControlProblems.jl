@@ -26,6 +26,7 @@ it can represent, and takes at retrieval only what it needs to build it:
 | Modeling | Returns | Keywords |
 | :--- | :--- | :--- |
 | OptimalControl, scalarized OptimalControl | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem and its initial guess | `parameters`, `init` |
+| OptimalControlModels | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem as an `OptimalControlModels.Model`, and its initial guess (see [below](@ref get-ocm)) | `parameters`, `init` |
 | JuMP | a `JuMP.Model`, already discretized | `grid_size`, `scheme`, `ordering`, `parameters`, `init`, and the arguments of `JuMP.Model` |
 | ModelingToolkit | a [`Problem`](@ref OptimalControlProblems.Problems.Problem): the continuous problem as a `ModelingToolkit.System`, and its initial guess (see [Solve with ModelingToolkit](@ref solve-modelingtoolkit)) | `parameters`, `init` |
 
@@ -34,6 +35,30 @@ pb = chain(OptimalControlBackend())
 nlp = chain(JuMPBackend(); grid_size=50);
 num_variables(nlp)
 ```
+
+## [A model of OptimalControlModels](@id get-ocm)
+
+`OptimalControlModelsBackend` gives the problems as models of OptimalControlModels.jl, to read
+the problem (its dimensions, dynamics, costs, constraints and bounds) without discretizing or
+solving it. The collection is the one of OptimalControl, with the same statuses: the problems are
+read from the same files.
+
+OptimalControlModels exports `state`, `model`, `state_dimension` and other names that this
+package, and OptimalControl, export with another meaning. Load it with `import`, and write its
+functions qualified:
+
+```@repl get
+import OptimalControlModels as OCM
+pb = chain(OptimalControlModelsBackend())
+ocp = model(pb);
+OCM.state_dimension(ocp), OCM.criterion(ocp)
+dx = zeros(3);
+OCM.dynamics(ocp)(dx, 0.0, [1.0, 2.0, 3.0], 0.5, nothing);
+dx
+```
+
+A state, a control or a variable of dimension 1 is a scalar in these functions, and an absent one
+is `nothing`.
 
 ## Change the parameters
 

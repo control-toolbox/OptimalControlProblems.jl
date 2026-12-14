@@ -16,7 +16,8 @@ package of that modeling: each modeling is an **extension**, loaded when its pac
 ```@eval
 using Markdown
 rows = map(Main.modelings()) do (spec, adapter)
-    "| $(adapter.title) | `$(spec.weakdep)` | $(join(("`$p`" for p in adapter.packages), ", ")) |"
+    packages = adapter.solved ? join(("`$p`" for p in adapter.packages), ", ") : "—"
+    "| $(adapter.title) | `$(spec.weakdep)` | $(packages) |"
 end
 Markdown.parse("""
 | To use the modeling | the extension needs | and to solve, load |

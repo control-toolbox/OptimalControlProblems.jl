@@ -3,7 +3,7 @@
 #   julia --project tools/new/problem.jl new <problem> <modelings...>   # a new problem
 #   julia --project tools/new/problem.jl add <problem> <modelings...>   # a new modeling of it
 #
-# The modelings are those of `MODELING_SPECS`: OptimalControl, OptimalControlScalarized, JuMP,
+# The modelings are those of `WRITTEN_SPECS`: OptimalControl, OptimalControlScalarized, JuMP,
 # ModelingToolkit. The files are those of `ext/README.md`, from the templates of `templates/`,
 # each modeling `:draft`; their `TODO`s mark what is left to write. Then lint the problem,
 # `julia --project tools/lint/problems.jl <problem>`, fill what it reports, and again.

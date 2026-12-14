@@ -58,6 +58,7 @@ function generate_api_reference(src_dir::String, ext_dir::String)
             ),
         ),
         (sym=:OptimalControlExt, files=ext("OptimalControlExt.jl")),
+        (sym=:OptimalControlModelsExt, files=ext("OptimalControlModelsExt.jl")),
         (sym=:ModelingToolkitModels, files=ext("ModelingToolkitModels.jl")),
     ]
     loaded_extensions = [

@@ -107,18 +107,18 @@ solves of the modeling by an adapter (`common/jump_tests.jl`, `optimalcontrol_te
 `modelingtoolkit_tests.jl`); the file of a modeling is a wrapper (#449 T4). The other tests are
 specific, for the reason given.
 
-| Test | JuMP | OptimalControl | OptimalControl, scalarized | ModelingToolkit |
-| :--- | :---: | :---: | :---: | :---: |
-| `test_draft` (shared) | ✓ | ✓ | ✓ | ✓ |
-| `test_smoke` (shared) | ✓ | ✓ | ✓ | ✓ |
-| `cron/…/test_convergence` (shared) | ✓ | ✓ | ✓ | ✓ |
-| `robustness/…/test_robustness` (shared) | ✓ | ✓ | — ¹ | — ¹ |
-| `test_problem` (shared) | — ² | ✓ | ✓ | ✓ |
-| `test_methods` | ✓ | ✓ | ✓ | ✓ |
-| `test_modelings` (the continuous problem) | in `comparison` | reference | in `comparison` | ✓ ³ |
-| `test_features` (features, components) | components, in `comparison` | ✓ ⁴ | in `comparison` | components, in `test_modelings` |
-| `test_reference_solution` | — ⁵ | ✓ ⁵ | — ⁵ | — ⁵ |
-| `test_contract`, `test_build`, `test_tableaux`, `test_signs` | ✓ ⁶ | — | — | — |
+| Test | JuMP | OptimalControl | OptimalControl, scalarized | ModelingToolkit | OptimalControlModels |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `test_draft` (shared) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `test_smoke` (shared) | ✓ | ✓ | ✓ | ✓ | — ⁷ |
+| `cron/…/test_convergence` (shared) | ✓ | ✓ | ✓ | ✓ | — ⁷ |
+| `robustness/…/test_robustness` (shared) | ✓ | ✓ | — ¹ | — ¹ | — ⁷ |
+| `test_problem` (shared) | — ² | ✓ | ✓ | ✓ | ✓ |
+| `test_methods` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `test_modelings` (the continuous problem) | in `comparison` | reference | in `comparison` | ✓ ³ | ✓ ³ |
+| `test_features` (features, components) | components, in `comparison` | ✓ ⁴ | in `comparison` | components, in `test_modelings` | in `test_modelings` |
+| `test_reference_solution` | — ⁵ | ✓ ⁵ | — ⁵ | — ⁵ | — ⁵ |
+| `test_contract`, `test_build`, `test_tableaux`, `test_signs` | ✓ ⁶ | — | — | — | — |
 
 1. The robustness of the initial guess is reported for one modeling of each kind of
    transcription, weekly: JuMP and OptimalControl. The function is shared, so another
@@ -133,6 +133,10 @@ specific, for the reason given.
    OptimalControl model.
 6. The JuMP discretization is written by this package (see "What is compared, and what is
    not").
+7. A description of the problems, not solved here: it has no configuration in `configs.jl`, no
+   cron and no reference objective. Its files are those of OptimalControl, so `test_modelings`
+   checks that the two packages read the same problem in them, with the default parameters and
+   with others, and `test_methods` that no problem warns when it is built.
 
 The reference objectives are computed from these results, never typed: see
 [`tools/references/README.md`](../tools/references/README.md). `core/test_consistency.jl`
@@ -231,7 +235,7 @@ transcription; a failure in the cron is a difference between the JuMP NLP and CT
 cron `comparison`. They test code that this package writes; their files say so.
 
 The modelings that return a `Problem` (`OptimalControl`, `OptimalControlScalarized`,
-`ModelingToolkit`) share their tests: `common/modeling_tests.jl` holds `test_problem`,
+`OptimalControlModels`, `ModelingToolkit`) share their tests: `common/modeling_tests.jl` holds `test_problem`,
 `test_smoke` and `test_convergence`, parameterized by the backend and by an adapter, the
 solves of the modeling (`common/optimalcontrol_tests.jl` for the two OptimalControl modelings,
 `common/modelingtoolkit_tests.jl` for ModelingToolkit), and each test file is a wrapper that

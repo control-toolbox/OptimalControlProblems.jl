@@ -114,9 +114,10 @@ function test_problem(backend; model_type::Type, check=(problem, pb) -> nothing)
             Test.@test occursin(string(problem), shown)
             Test.@test occursin("$name modeling", shown)
             Test.@test occursin(string(OCP.status(problem)[name]), shown)
-            Test.@test occursin(
-                "state dimension:    $(OCP.state_dimension(OCP.model(pb)))", shown
-            )
+            # the dimensions, read by the functions of the modeling
+            ocp = OCP.model(pb)
+            n = OCP.Problems._accessors(ocp).state_dimension(ocp)
+            Test.@test occursin("state dimension:    $n", shown)
             Test.@test sprint(show, pb) == "Problem(:$(problem))"
 
             check(problem, pb)

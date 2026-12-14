@@ -14,6 +14,7 @@ const BACKENDS = (
     OptimalControlProblems.JuMPBackend(),
     OptimalControlProblems.ModelingToolkitBackend(),
     OptimalControlProblems.OptimalControlBackend(),
+    OptimalControlProblems.OptimalControlModelsBackend(),
     OptimalControlProblems.OptimalControlScalarizedBackend(),
 )
 
@@ -48,6 +49,28 @@ function test_modelings()
     Test.@testset "status" verbose = VERBOSE showtiming = SHOWTIMING begin
         Test.@test_throws CTBase.IncorrectArgument OptimalControlProblems.status(
             :not_a_problem
+        )
+    end
+
+    # a modeling that takes its files from another one: the same problems, the same statuses,
+    # the files counted once
+    Test.@testset "modeling without files of its own" verbose = VERBOSE showtiming =
+        SHOWTIMING begin
+        OCP = OptimalControlProblems
+        a, b = OCP.OptimalControlBackend(), OCP.OptimalControlModelsBackend()
+        for status in (:valid, :draft, :all)
+            Test.@test OCP.problems(a; status=status) == OCP.problems(b; status=status)
+        end
+        for problem in OCP.problems(; status=:all)
+            Test.@test allunique(OCP.Catalogue._problem_files(problem))
+        end
+        # the status is that of the source, never written in the metadata
+        statuses = OCP.Metadata._statuses
+        Test.@test statuses(:p, (OptimalControl=:draft, JuMP=:valid)) ==
+            (OptimalControl=:draft, JuMP=:valid, OptimalControlModels=:draft)
+        Test.@test statuses(:p, (JuMP=:valid,)) == (JuMP=:valid,)
+        Test.@test_throws CTBase.IncorrectArgument statuses(
+            :p, (OptimalControl=:valid, OptimalControlModels=:valid)
         )
     end
 

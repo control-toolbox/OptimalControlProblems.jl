@@ -49,7 +49,10 @@ function metadata(problem::Symbol; root::AbstractString=pkgdir(OCP))
     return Base.include(sandbox, joinpath(root, "ext", "MetaData", "$(problem).jl"))
 end
 
-"""The `ProblemSource` of `problem`, read from the files of the package under `root`."""
+"""
+The `ProblemSource` of `problem`, read from the files of the package under `root`: a model per
+modeling with files of its own, a file that two modelings share being checked once.
+"""
 function source(problem::Symbol; root::AbstractString=pkgdir(OCP))
     ext = joinpath(root, "ext")
     read_or_nothing(path) = isfile(path) ? read(path, String) : nothing
@@ -58,7 +61,7 @@ function source(problem::Symbol; root::AbstractString=pkgdir(OCP))
             spec.name,
             string(nameof(spec.backend)),
             read_or_nothing(joinpath(ext, spec.directory, "$(problem).jl")),
-        ) for spec in OCP.Modelings.MODELING_SPECS
+        ) for spec in OCP.Modelings.WRITTEN_SPECS
     ]
     return ProblemSource(
         problem,
