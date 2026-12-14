@@ -510,7 +510,8 @@ OptimalControl solution (#326).
 # Throws
 
 - `CTBase.Exceptions.PreconditionError`: If the model has not been solved.
-- `CTBase.Exceptions.IncorrectArgument`: If the dimensions of the model and of `pb` differ.
+- `CTBase.Exceptions.IncorrectArgument`: If the dimensions of the model and of `pb` differ, or
+  if `pb` is a problem of another modeling (ModelingToolkit, OptimalControlModels).
 
 # Example
 
@@ -534,6 +535,15 @@ function OptimalControlProblems.solution(
         ),
     )
     ocp = CTModels.Solutions.model(pb)
+    ocp isa CTModels.Models.AbstractModel || throw(
+        CTBase.Exceptions.IncorrectArgument(
+            "a solution is built from the OptimalControl model of the problem";
+            got="a Problem of the modeling $(pb.modeling)",
+            expected="a Problem of an OptimalControl modeling",
+            suggestion="give $(pb.name)(OptimalControlBackend())",
+            context="OptimalControlProblems.solution",
+        ),
+    )
     dims = (
         state=(
             length(CTModels.Models.state_components(model)),

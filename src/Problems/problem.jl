@@ -4,7 +4,7 @@
 $(TYPEDEF)
 
 An optimal control problem of the collection: the continuous model, as written with
-OptimalControl, and its initial guess. Discretizing and solving it is left to
+OptimalControl, OptimalControlModels or ModelingToolkit, and its initial guess. Discretizing and solving it is left to
 `OptimalControl.solve`, where the scheme, the grid, the modeler and the solver are chosen.
 
 A `Problem` is returned by a problem function for the OptimalControl modelings. Read it
@@ -44,7 +44,8 @@ OptimalControl and ModelingToolkit modelings.
 # Arguments
 - `problem::Symbol`: the name of the problem.
 - `modeling::Symbol`: the name of the modeling.
-- `ocp`: the continuous model (an OptimalControl `Model`, a ModelingToolkit `System`).
+- `ocp`: the continuous model (a `Model` of OptimalControl or of OptimalControlModels, a
+  ModelingToolkit `System`).
 - `init::NamedTuple`: the initial guess it is built with.
 - `parameters::Union{Nothing,NamedTuple}`: the parameters it is built with.
 
@@ -88,17 +89,33 @@ and its status in each modeling. See [`problem_metadata`](@ref OptimalControlPro
 """
 CTBase.Strategies.metadata(pb::Problem) = pb.metadata
 
+"""
+$(TYPEDSIGNATURES)
+
+The module whose functions read the model `ocp` (`state_dimension`, `has_mayer_cost`, …):
+that of CTModels, unless the extension of a modeling with functions of its own, of the same
+names, gives another one.
+
+# Arguments
+- `ocp`: the model of a problem.
+
+# Returns
+- `Module`: `CTModels.Models` by default.
+"""
+_accessors(ocp) = CTModels.Models
+
 function Base.show(io::IO, pb::Problem)
     return print(io, "Problem(:", pb.name, ")")
 end
 
 function Base.show(io::IO, ::MIME"text/plain", pb::Problem)
-    model = pb.ocp
+    ocp = pb.ocp
+    M = _accessors(ocp)
     status = get(pb.metadata[:status], pb.modeling, :unknown)
     println(io, "Problem ", pb.name, " (", pb.modeling, " modeling, ", status, ")")
-    print(io, "  state dimension:    ", CTModels.Models.state_dimension(model), "\n")
-    print(io, "  control dimension:  ", CTModels.Models.control_dimension(model), "\n")
-    print(io, "  variable dimension: ", CTModels.Models.variable_dimension(model))
+    print(io, "  state dimension:    ", M.state_dimension(ocp), "\n")
+    print(io, "  control dimension:  ", M.control_dimension(ocp), "\n")
+    print(io, "  variable dimension: ", M.variable_dimension(ocp))
     return nothing
 end
 
@@ -151,7 +168,7 @@ Features of the `Problem` `pb`, computed from its model (see `features(problem::
 """
 function features(pb::Problem)
     ocp = model(pb)
-    M = CTModels.Models
+    M = _accessors(ocp)
     mayer, lagrange = M.has_mayer_cost(ocp), M.has_lagrange_cost(ocp)
     return (
         state_dimension=M.state_dimension(ocp),

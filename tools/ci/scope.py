@@ -9,7 +9,8 @@ rules are read from the repository, not written as a list of paths:
   the opt-in ones (``OPT_IN`` in ``test/runtests.jl``), which only a label runs;
 - ``ext/<M>Models/<p>.jl``, a problem of a modeling: the environment ``M`` and
   ``comparison``, for the problem ``p``; another file of ``ext/<M>Models/`` (the JuMP
-  schemes): the same environments, every problem;
+  schemes): the same environments, every problem. A modeling that takes its files from
+  ``M`` (``source=:M`` in ``src/Modelings/backends.jl``) adds its environment;
 - ``ext/<E>.jl``, the entry point of an extension: the environments whose ``Project.toml``
   holds every trigger of ``E`` (``[extensions]`` of the package's ``Project.toml``);
 - ``ext/MetaData/**``, a file named after a problem (its metadata, its description): every
@@ -90,6 +91,13 @@ class Repository:
         self.triggers = {
             name: [t] if isinstance(t, str) else list(t) for name, t in extensions.items()
         }
+        # the modelings that share the files of another one: `source => names`
+        backends = self.root / "src" / "Modelings" / "backends.jl"
+        self.sharing = {}
+        for entry in re.findall(r"\(\s*name=:([^()]*)\)", backends.read_text()) if backends.is_file() else []:
+            source = re.search(r"\bsource=:(\w+)", entry)
+            if source:
+                self.sharing.setdefault(source.group(1), set()).add(re.match(r"\w+", entry).group())
         self.problems = {p.stem for p in (self.root / "ext" / "MetaData").glob("*.jl")}
         self.common = self.root / "test" / "common"
 
@@ -144,7 +152,7 @@ def classify(row, repo):
         env = modeling.group(1)
         if env not in repo.deps:
             return everything(f"modeling `{env}` without a test environment")
-        envs = {env, COMPARISON} - repo.opt_in
+        envs = ({env, COMPARISON} | (repo.sharing.get(env, set()) & set(repo.deps))) - repo.opt_in
         if len(parts) == 3 and parts[2].endswith(".jl") and stem in repo.problems:
             return envs, {stem}, f"problem `{stem}` of the modeling `{env}`"
         return envs, ALL, f"shared file of the modeling `{env}`"

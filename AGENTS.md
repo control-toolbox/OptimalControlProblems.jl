@@ -13,7 +13,8 @@ src/           # Module: the registry of problems and the API, one submodule per
                # responsibility (Modelings, Metadata, References, Catalogue, Problems)
 ext/           # Weak-dependency extensions, one per package of a modeling
                # (JuMPModels, ModelingToolkitModels, OptimalControlExt, which also
-               # holds the scalarized OptimalControl modeling), and the data of the problems:
+               # holds the scalarized OptimalControl modeling, OptimalControlModelsExt, which
+               # reads the files of OptimalControl), and the data of the problems:
                # MetaData/ (metadata, description and reference objectives of each problem)
                # and <Modeling>Models/ (the problem in a modeling, one file each)
 test/          # Test suite: one environment per modeling in suite/, shared checks in

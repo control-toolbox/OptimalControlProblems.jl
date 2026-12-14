@@ -1,0 +1,11 @@
+[deps]
+CTBase = "54762871-cc72-4466-b8e8-f6c8b58076cd"
+OptimalControl = "5f98b655-cc9a-415a-b60e-744165666948"
+OptimalControlModels = "52a8b12f-c57c-45e4-b824-48f740bed6d1"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+CTBase = "0.30"
+OptimalControl = "3"
+OptimalControlModels = "0.3.1"
+Test = "1"

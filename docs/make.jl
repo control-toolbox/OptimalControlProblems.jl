@@ -17,11 +17,15 @@ using OptimalControlProblems
 using OptimalControl       # loads the OptimalControl extension
 using JuMP                 # loads the JuMP extension
 using ModelingToolkit: ModelingToolkit # loads the ModelingToolkit extension
+using OptimalControlModels: OptimalControlModels # loads the OptimalControlModels extension
 using Plots
 
 # The extensions, by name, for the `@docs` blocks of the API Reference.
 const JuMPModels = Base.get_extension(OptimalControlProblems, :JuMPModels)
 const OptimalControlExt = Base.get_extension(OptimalControlProblems, :OptimalControlExt)
+const OptimalControlModelsExt = Base.get_extension(
+    OptimalControlProblems, :OptimalControlModelsExt
+)
 const ModelingToolkitModels = Base.get_extension(
     OptimalControlProblems, :ModelingToolkitModels
 )

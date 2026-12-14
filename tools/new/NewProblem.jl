@@ -4,8 +4,9 @@
 # what is left to write: fill them, lint again, until no failure.
 #
 # Used by `tools/new/problem.jl` (the command line) and by `test/suite/core/test_new.jl`.
-# A modeling is one of `MODELING_SPECS`; each has a template `templates/<modeling>.jl`, a
-# test checks it, so adding a modeling to the package means adding its template.
+# A modeling is one of `WRITTEN_SPECS`, those with files of their own; each has a template
+# `templates/<modeling>.jl`, a test checks it, so adding a modeling to the package means adding
+# its template. A modeling that shares the files of another one has nothing to write.
 module NewProblem
 
 using OptimalControlProblems: OptimalControlProblems
@@ -13,10 +14,10 @@ using OptimalControlProblems: OptimalControlProblems
 const OCP = OptimalControlProblems
 const TEMPLATES = joinpath(@__DIR__, "templates")
 
-"""The modelings of the package, in the order of `MODELING_SPECS`."""
-modelings() = [spec.name for spec in OCP.Modelings.MODELING_SPECS]
+"""The modelings with files of their own, in the order of `MODELING_SPECS`."""
+modelings() = [spec.name for spec in OCP.Modelings.WRITTEN_SPECS]
 
-modeling_spec(m::Symbol) = only(s for s in OCP.Modelings.MODELING_SPECS if s.name === m)
+modeling_spec(m::Symbol) = only(s for s in OCP.Modelings.WRITTEN_SPECS if s.name === m)
 
 function template(name::AbstractString, problem::Symbol)
     text = read(joinpath(TEMPLATES, name), String)

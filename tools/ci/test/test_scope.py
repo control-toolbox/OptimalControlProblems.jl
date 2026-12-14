@@ -29,13 +29,29 @@ def deps(*names):
 
 
 REPO = tempfile.mkdtemp(prefix="scope-repo-")
-write("Project.toml", '[extensions]\nJuMPModels = "JuMP"\nOptimalControlExt = "OptimalControl"\n')
+write("Project.toml", '[extensions]\nJuMPModels = "JuMP"\nOptimalControlExt = "OptimalControl"\n'
+      'OptimalControlModelsExt = "OptimalControlModels"\n')
 write("test/runtests.jl", 'const OPT_IN = ("ModelingToolkit", "GPU")\n'
       'include(joinpath(@__DIR__, "common", "options.jl"))\n'
       'script = joinpath(@__DIR__, "common", "run_environment.jl")\n')
 write("test/suite/JuMP/Project.toml", deps("JuMP", "Test"))
 write("test/suite/OptimalControl/Project.toml", deps("OptimalControl", "Test"))
 write("test/suite/OptimalControlScalarized/Project.toml", deps("OptimalControl", "Test"))
+write("test/suite/OptimalControlModels/Project.toml", deps("OptimalControl", "OptimalControlModels", "Test"))
+write("src/Modelings/backends.jl", """const MODELING_SPECS = (
+    (
+        name=:OptimalControl,
+        backend=OptimalControlBackend,
+        source=nothing,
+    ),
+    (
+        name=:OptimalControlModels,
+        backend=OptimalControlModelsBackend,
+        source=:OptimalControl,
+    ),
+    (name=:JuMP, backend=JuMPBackend, source=nothing),
+)
+""")
 write("test/suite/comparison/Project.toml", deps("JuMP", "OptimalControl", "Test"))
 write("test/suite/GPU/Project.toml", deps("OptimalControl", "CUDA"))
 write("test/suite/core/test_a.jl")
@@ -98,6 +114,12 @@ class TestRules(unittest.TestCase):
         self.assertEqual("OptimalControlScalarized comparison problem=robot",
                          self.scope("ext/OptimalControlScalarizedModels/robot.jl"))
 
+    def test_problem_shared_by_two_modelings(self):
+        # OptimalControlModels takes its files from OptimalControl, the scalarized one does not
+        self.assertEqual("OptimalControl OptimalControlModels comparison problem=robot",
+                         self.scope("ext/OptimalControlModels/robot.jl"))
+        self.assertEqual("OptimalControlModels", self.scope("ext/OptimalControlModelsExt.jl"))
+
     def test_shared_file_of_a_modeling(self):
         self.assertEqual("JuMP comparison", self.scope("ext/JuMPModels/schemes/build.jl"))
         # a helper next to the problems is not a problem (#327: `problem=schemes`)
@@ -110,7 +132,7 @@ class TestRules(unittest.TestCase):
 
     def test_extension_entry_point(self):
         # the environments that load every trigger of the extension, opt-in ones excepted
-        self.assertEqual("OptimalControl OptimalControlScalarized comparison",
+        self.assertEqual("OptimalControl OptimalControlModels OptimalControlScalarized comparison",
                          self.scope("ext/OptimalControlExt.jl"))
         self.assertEqual("JuMP comparison", self.scope("ext/JuMPModels.jl"))
 
@@ -177,7 +199,7 @@ class TestRules(unittest.TestCase):
 
     def test_union(self):
         # one product environments × problems: slightly more than needed, accepted
-        self.assertEqual("JuMP OptimalControl comparison problem=beam,robot",
+        self.assertEqual("JuMP OptimalControl OptimalControlModels comparison problem=beam,robot",
                          self.scope("ext/JuMPModels/beam.jl", "ext/OptimalControlModels/robot.jl"))
         # a modeling with every problem and a problem: every problem of the modeling
         self.assertEqual("JuMP comparison",
@@ -236,7 +258,7 @@ class TestLabels(unittest.TestCase):
 
     def test_environment_label_adds(self):
         out, _ = run_scope(changed(["ext/OptimalControlModels/beam.jl"]), labels=["test JuMP backend"])
-        self.assertEqual("JuMP OptimalControl comparison problem=beam", out)
+        self.assertEqual("JuMP OptimalControl OptimalControlModels comparison problem=beam", out)
 
     def test_environment_label_never_restricts(self):
         out, _ = run_scope(changed(["src/a.jl"]), labels=["test JuMP backend", "test comparison"])
@@ -273,10 +295,11 @@ class TestLabels(unittest.TestCase):
     def test_opt_in_environment_by_label_with_everything(self):
         # a shared file runs every environment: the opt-in one of the label is kept
         out, err = run_scope(changed(["src/a.jl"]), labels=["test ModelingToolkit backend"])
-        self.assertEqual("JuMP OptimalControl OptimalControlScalarized comparison ModelingToolkit", out)
+        self.assertEqual("JuMP OptimalControl OptimalControlModels OptimalControlScalarized comparison "
+                         "ModelingToolkit", out)
         self.assertIn("opt-in environments by label: ModelingToolkit", err)
         out, _ = run_scope(changed(["docs/src/index.md"]), labels=["test everything", "test GPU backend"])
-        self.assertEqual("JuMP OptimalControl OptimalControlScalarized comparison GPU", out)
+        self.assertEqual("JuMP OptimalControl OptimalControlModels OptimalControlScalarized comparison GPU", out)
 
     def test_null_labels(self):
         out, _ = run_scope(changed(["ext/MetaData/beam.jl"]), labels=None)

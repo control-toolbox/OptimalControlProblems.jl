@@ -14,14 +14,21 @@ struct OptimalControlBackend <: AbstractModelBackend end
 """Select the scalarized OptimalControl modeling."""
 struct OptimalControlScalarizedBackend <: AbstractModelBackend end
 
+"""
+Select the OptimalControlModels modeling: the models of OptimalControlModels.jl, read from the
+files of the OptimalControl modeling.
+"""
+struct OptimalControlModelsBackend <: AbstractModelBackend end
+
 """Select the ModelingToolkit modeling."""
 struct ModelingToolkitBackend <: AbstractModelBackend end
 
 """
 The table of the modelings, the single place where a modeling is declared: one named tuple
 per modeling, with its `name` (a `Symbol`, the key of the statuses in the metadata), its
-`backend` type, the `directory` of its models in `ext/`, and the `weakdep` package whose
-extension loads them.
+`backend` type, the `directory` of its models in `ext/`, the `weakdep` package whose
+extension loads them, and its `source`: `nothing` when the modeling has its own files, or the
+name of the modeling whose files, and statuses, are its own too.
 
 See also: [`OptimalControlProblems.Modelings.MODELING_BY_TYPE`](@ref),
 [`OptimalControlProblems.Modelings.WEAKDEPS`](@ref).
@@ -32,21 +39,43 @@ const MODELING_SPECS = (
         backend=OptimalControlBackend,
         directory="OptimalControlModels",
         weakdep=:OptimalControl,
+        source=nothing,
     ),
     (
         name=:OptimalControlScalarized,
         backend=OptimalControlScalarizedBackend,
         directory="OptimalControlScalarizedModels",
         weakdep=:OptimalControl,
+        source=nothing,
     ),
-    (name=:JuMP, backend=JuMPBackend, directory="JuMPModels", weakdep=:JuMP),
+    (
+        name=:OptimalControlModels,
+        backend=OptimalControlModelsBackend,
+        directory="OptimalControlModels",
+        weakdep=:OptimalControlModels,
+        source=:OptimalControl,
+    ),
+    (
+        name=:JuMP,
+        backend=JuMPBackend,
+        directory="JuMPModels",
+        weakdep=:JuMP,
+        source=nothing,
+    ),
     (
         name=:ModelingToolkit,
         backend=ModelingToolkitBackend,
         directory="ModelingToolkitModels",
         weakdep=:ModelingToolkit,
+        source=nothing,
     ),
 )
+
+"""
+The entries of [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref) that have files of
+their own (no `source`): what is counted once per file, or written by hand per modeling.
+"""
+const WRITTEN_SPECS = filter(spec -> isnothing(spec.source), MODELING_SPECS)
 
 """
 The entry of [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref) of each backend type.
@@ -77,7 +106,7 @@ The entry of [`OptimalControlProblems.Modelings.MODELING_SPECS`](@ref) of a back
 - `backend::AbstractModelBackend`: the backend of a modeling.
 
 # Returns
-- `NamedTuple`: its `name`, `backend`, `directory` and `weakdep`.
+- `NamedTuple`: its `name`, `backend`, `directory`, `weakdep` and `source`.
 
 # Throws
 - `CTBase.Exceptions.IncorrectArgument`: when the backend has no entry in the table.

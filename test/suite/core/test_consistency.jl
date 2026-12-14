@@ -32,12 +32,18 @@ function test_files()
         for extension in DATA_FILES
             Test.@test names_in(joinpath(EXT, "MetaData"), extension) == problems
         end
-        # model directories: exactly the directories of the modeling table
+        # model directories: exactly the directories of the modeling table, each written by
+        # one modeling; a modeling without files of its own has those of its source
         model_dirs = sort!([
             d for d in readdir(EXT) if isdir(joinpath(EXT, d)) && endswith(d, "Models")
         ])
         Test.@test model_dirs ==
-            sort!([spec.directory for spec in OCP.Modelings.MODELING_SPECS])
+            sort!([spec.directory for spec in OCP.Modelings.WRITTEN_SPECS])
+        for spec in OCP.Modelings.MODELING_SPECS
+            isnothing(spec.source) && continue
+            source = only(s for s in OCP.Modelings.WRITTEN_SPECS if s.name === spec.source)
+            Test.@test spec.directory == source.directory
+        end
         for spec in OCP.Modelings.MODELING_SPECS
             files = names_in(joinpath(EXT, spec.directory), ".jl")
             # every model file belongs to a problem that has metadata
@@ -69,6 +75,12 @@ function test_schema()
                 T = get(schema.optional, key, get(schema.generated, key, Union{}))
                 Test.@test value isa T
             end
+            # a modeling that takes its files from another one has its status
+            for spec in OCP.Modelings.MODELING_SPECS
+                isnothing(spec.source) && continue
+                Test.@test get(data[:status], spec.name, :none) ===
+                    get(data[:status], spec.source, :none)
+            end
             # a status is declared exactly for the modelings having a model file: the
             # linter (`tools/lint/ProblemLint.jl`, `test_lint`)
             Test.@test all(in((:draft, :valid)), values(data[:status]))
@@ -79,11 +91,17 @@ end
 """
 Every problem `:valid` somewhere has a reference: another modeling where it is `:valid`, or
 a reference objective in one of its modelings, at the default grid of the modeling (#375).
+A modeling that shares the files of another one is not another writing of the problem: it does
+not count.
 """
 function test_comparison_rule()
     Test.@testset "comparison rule" verbose = VERBOSE begin
         for problem in OCP.problems(; status=:all)
-            valid = [name for (name, s) in pairs(OCP.status(problem)) if s === :valid]
+            statuses = OCP.status(problem)
+            valid = [
+                spec.name for spec in OCP.Modelings.WRITTEN_SPECS if
+                get(statuses, spec.name, :none) === :valid
+            ]
             isempty(valid) && continue
             Test.@test length(valid) >= 2 || any(
                 spec -> !isnothing(OCP.reference_objective(problem, spec.backend())),
@@ -148,8 +166,9 @@ function test_reference_objectives()
                 )
             end
             # each modeling where the problem is `:valid` without its reference: reported
+            # (a modeling without files of its own is not solved, and has no reference)
             missing_references = [
-                spec.name for spec in OCP.Modelings.MODELING_SPECS if
+                spec.name for spec in OCP.Modelings.WRITTEN_SPECS if
                 get(OCP.status(problem), spec.name, :none) === :valid &&
                     isnothing(OCP.reference_objective(problem, spec.backend()))
             ]
