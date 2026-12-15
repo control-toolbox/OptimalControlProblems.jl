@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   OptimalControlProblems.jl next to OptimalControlModels.jl and OptimalControl.jl, at the same
   level.
 
+### ✅ Compatibility
+
+- **No breaking changes**: documentation only. See [BREAKING.md](BREAKING.md).
+
 ## [0.6.1-beta] - 2026-12-14
 
 ### ✨ New Features

@@ -2,6 +2,10 @@
 
 This document describes breaking changes in OptimalControlProblems releases.
 
+## Non-breaking note (Unreleased)
+
+Documentation only. **Nothing to migrate.**
+
 ## [0.6.1-beta] - 2026-12-14
 
 ## Non-breaking note (0.6.1-beta)
