@@ -7,6 +7,77 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 💥 Breaking Changes
+
+These changes came with 0.6.0-beta and are missing from its entry.
+
+#### The costate of a JuMP model has the opposite sign
+
+- **`costate(model)` of a solved JuMP model is the opposite of the one of 0.5**, for every
+  problem: it is `-JuMP.dual`, the sign convention of OptimalControl (#326). Its values are
+  placed at the middle of each step, no longer at its first node. In `space_shuttle`, the
+  components of the altitude and of the velocity are also multiplied by `1e5` and `1e4`: they
+  are those of the scaled states (#396). **No error is thrown: the values change.**
+- **Why**: the same problem gives the same costate in JuMP and in OptimalControl.
+
+**Migration**:
+
+```julia
+# Before
+p = costate(model)
+
+# After, for the sign of 0.5
+p = t -> -costate(model)(t)
+```
+
+#### Parameters of `space_shuttle`, `balanced_field` and `brachistochrone`
+
+- **`space_shuttle`: `Δt_min` and `Δt_max` are replaced by `tf_l` and `tf_u`**, the bounds of
+  the final time, 1500 and 2500 s (#324). The JuMP model used `grid_size * Δt_min` and
+  `grid_size * Δt_max`: its solution depended on the grid, and changes on a grid other than the
+  default one, 500. `α_t0`, which was not used, is removed.
+- **`balanced_field` and `brachistochrone`: the bounds are now read from the parameters.** The
+  models of 0.5 had them written in the code, and ignored `v_min` and `α_min`, `u_min` and
+  `u_max`. The defaults take the values that were used (`v_min = 1`, `α_min = 0`,
+  `u_min = -1.57`, `u_max = 1.57`), so the default problems do not change. New parameters:
+  `h_min` and `tf_min`, `tf_l` and `tf_u`. `v_max`, which was not used, is removed.
+- **A parameter that does not exist is ignored without an error**, as in 0.5: check the names
+  with `parameters_data(problem)`.
+- **Why**: a parameter that is listed has an effect, and a problem does not depend on its grid.
+
+**Migration**:
+
+```julia
+# Before
+space_shuttle(JuMPBackend(); grid_size=500, parameters=(Δt_min=3.5, Δt_max=4.5))
+
+# After
+space_shuttle(JuMPBackend(); grid_size=500, parameters=(tf_l=1750.0, tf_u=2250.0))
+```
+
+#### The intermediate expressions of a JuMP model are removed
+
+- **`model[:N]`, `model[:Δt]` and the expressions of the dynamics and of the cost
+  (`model[:dx₁]`, `model[:dc]`, …) no longer exist.** The variables, the dynamics constraints
+  (`model[:∂x₁]`) and the accessors are unchanged. The variables and the constraints are
+  ordered node by node; `ordering=:blocks` groups them by kind.
+- **Why**: the discretization is written once for every problem and scheme (#368).
+
+**Migration**:
+
+```julia
+# Before
+N = model[:N]
+Δt = value(model[:Δt])
+
+# After
+T = time_grid(model)
+N = length(T) - 1
+Δt = step(T)
+```
+
+See [BREAKING.md](BREAKING.md).
+
 ### 📚 Documentation
 
 - **Place in control-toolbox**: the README and the home page of the documentation present
@@ -15,7 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✅ Compatibility
 
-- **No breaking changes**: documentation only. See [BREAKING.md](BREAKING.md).
+- **Breaking**: see the `💥 Breaking Changes` subsection above.
 
 ## [0.6.1-beta] - 2026-12-14
 

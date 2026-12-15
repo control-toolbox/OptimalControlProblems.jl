@@ -19,6 +19,8 @@ sol = solve(model(pb), :collocation, :adnlp, :ipopt;               # [!code ++]
             scheme=:trapeze)                                       # [!code ++]
 ```
 
+`scheme=:trapeze` gives the discretization of 0.5; the default of `solve` is `:midpoint`.
+
 ## `metadata(:problem)` is `problem_metadata(:problem)`
 
 `metadata` is now the function OptimalControl reexports; on a built problem it gives the
@@ -67,6 +69,60 @@ problems()                                                         # [!code --]
 problems(; status=:all)                                            # [!code ++]
 problems(JuMPBackend())                                            # [!code ++]
 problems(JuMPBackend(), OptimalControlBackend())                   # [!code ++]
+```
+
+## The costate of a JuMP model has the opposite sign
+
+`costate(model)` follows the sign convention of OptimalControl: it is the opposite of the one
+of 0.5, for every problem, **without an error**. Its values are placed at the middle of each
+step, no longer at its first node.
+
+```julia
+p = costate(model)                                                 # [!code --]
+p = t -> -costate(model)(t) # for the sign of 0.5                  # [!code ++]
+```
+
+In `space_shuttle`, the components of the altitude and of the velocity are also multiplied by
+`1e5` and `1e4`: they are those of the scaled states.
+
+## Parameters of three problems
+
+In `space_shuttle`, the bounds of the final time are `tf_l` and `tf_u`, in place of `Δt_min`
+and `Δt_max`, which the JuMP model multiplied by the grid size: its solution no longer depends
+on the grid in this way. `α_t0`, which was not used, is removed.
+
+```julia
+space_shuttle(JuMPBackend(); parameters=(Δt_min=3.5, Δt_max=4.5))  # [!code --]
+space_shuttle(JuMPBackend(); parameters=(tf_l=1750.0, tf_u=2250.0)) # [!code ++]
+```
+
+In `balanced_field` (`v_min`, `α_min`) and `brachistochrone` (`u_min`, `u_max`), the bounds
+given as parameters now have an effect; 0.5 ignored them. The defaults are the values 0.5
+used, so the default problems do not change. `v_max` of `balanced_field`, which was not used,
+is removed.
+
+A parameter that does not exist is ignored without an error: check the names with
+`parameters_data(:space_shuttle)`.
+
+## The contents of a JuMP model
+
+The intermediate expressions (`model[:N]`, `model[:Δt]`, those of the dynamics and of the
+cost) are removed; the variables, the dynamics constraints and the accessors remain.
+
+```julia
+N = model[:N]                                                      # [!code --]
+Δt = value(model[:Δt])                                             # [!code --]
+T = time_grid(model)                                               # [!code ++]
+N = length(T) - 1                                                  # [!code ++]
+Δt = step(T)                                                       # [!code ++]
+```
+
+The components of `bryson_denham` are `x₁`, `x₂` and the costates `∂x₁`, `∂x₂`, as in the
+other modelings (they were `x1`, `x2`, `p1`, `p2`).
+
+```julia
+model[:x1]                                                         # [!code --]
+model[:x₁]                                                         # [!code ++]
 ```
 
 ## Errors
