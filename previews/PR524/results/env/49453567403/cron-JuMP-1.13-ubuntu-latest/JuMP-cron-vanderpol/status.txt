@@ -1,6 +1,0 @@
-Status `test environment/Project.toml`
-  [54762871] CTBase v0.30.22
-  [b6b21f68] Ipopt v1.17.3
-  [4076af6c] JuMP v1.33.0
-  [59046045] OptimalControlProblems v0.6.1-beta `~/work/OptimalControlProblems.jl/OptimalControlProblems.jl`
-  [8dfed614] Test v1.11.0
