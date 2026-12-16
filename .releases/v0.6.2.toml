@@ -1,0 +1,416 @@
+# The request of the release of OptimalControlProblems v0.6.2, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.6.2.md.
+
+[release]
+package = "OptimalControlProblems"
+version = "0.6.2"
+kind = "stable"
+mode = "autonomous"
+requested_by = "jbcaillau"    # the GitHub login of the person who validated the proposal
+reference = "0.5.0"
+base = "a4337ca06a09caffe44c32e676571e838d4d2bc1"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "bdcef68"
+
+[facts]
+expected_version = "0.6.2"
+breaking = true
+feature = true
+rel4 = false
+rel7 = 240
+jump = "betas"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-217"
+what = "#217 [AUTO] JuliaFormatter.jl run — touches ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-224"
+what = "#224 Fix formatting of mathematical constraints in markdown — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Formatting of the mathematics in a problem description; the pages were rewritten since."
+
+[[review]]
+id = "pr-225"
+what = "#225 Fix formatting in balanced_field.md — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Formatting of the mathematics in a problem description; the pages were rewritten since."
+
+[[review]]
+id = "pr-226"
+what = "#226 Fix formatting of mathematical expression in markdown — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Formatting of the mathematics in a problem description; the pages were rewritten since."
+
+[[review]]
+id = "pr-249"
+what = "#249 [AUTO] JuliaFormatter.jl run — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-251"
+what = "#251 [AUTO] JuliaFormatter.jl run — touches docs, ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-253"
+what = "#253 [AUTO] JuliaFormatter.jl run — touches src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-301"
+what = "#301 [AUTO] JuliaFormatter.jl run — touches docs, ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-320"
+what = "#320 feat: discover per-modeling problem lists and statuses — touches docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta entries 'problems() lists the valid problems, by modeling' and 'OptimalControlProblems.status(problem)'."
+
+[[review]]
+id = "pr-331"
+what = "#331 feat: port to OptimalControl v2, Problem type and continuous problems — touches Project.toml, docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta breaking entry 'OptimalControl problems return the continuous problem' and the Problem type in New Features."
+
+[[review]]
+id = "pr-353"
+what = "#353 feat: build a CTModels.Solution from a solved JuMP model (#329) — touches docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta New Features: 'solution(model, pb) builds a CTModels.Solution from a solved JuMP model'."
+
+[[review]]
+id = "pr-363"
+what = "#363 test: report convergence instead of testing it (#360, part 1) — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Tests; in ext/, only the status and the note of mountain_car in its metadata."
+
+[[review]]
+id = "pr-382"
+what = "#382 docs: migrate documentation to DocumenterVitepress — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-392"
+what = "#392 feat: features of a problem computed from its model (#376) — touches docs, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta New Features: 'OptimalControlProblems.features(problem)'."
+
+[[review]]
+id = "pr-393"
+what = "#393 feat: known solutions and robustness report (#378) — touches ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta entries 'Reference objectives and solutions' and 'The references are by modeling'."
+
+[[review]]
+id = "pr-394"
+what = "#394 chore: reference objectives and known solutions from the first crons on main — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Values of the references: 0.6.0-beta entries 'Reference objectives and solutions' and 'The references are by modeling'."
+
+[[review]]
+id = "pr-408"
+what = "#408 docs: rewrite the documentation, problem pages with one tab per modeling — touches docs, ext; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-411"
+what = "#411 fix: one deploy decision for the documentation, taken with the preview label — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Deployment of the documentation previews."
+
+[[review]]
+id = "pr-415"
+what = "#415 docs: say why objectives differ slightly between platforms — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-416"
+what = "#416 docs: drop InterLinks, no page links to another package's docs — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Build of the documentation; no page changes."
+
+[[review]]
+id = "pr-421"
+what = "#421 refactor: split src into submodules, keeping the public API (#413) — touches docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Internal split of src/ into submodules; the public API is unchanged."
+
+[[review]]
+id = "pr-440"
+what = "#440 feat(models): add ModelingToolkitBackend and continuous bryson_denham (#437) — touches Project.toml, docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta entries 'Two more modelings' and 'The ModelingToolkit modeling follows the same tests'."
+
+[[review]]
+id = "pr-442"
+what = "#442 test(models): add ModelingToolkit test suite with Corleone solver (#438) — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta entries 'Two more modelings' and 'The ModelingToolkit modeling follows the same tests'."
+
+[[review]]
+id = "pr-443"
+what = "#443 [AUTO] JuliaFormatter.jl run — touches docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-457"
+what = "#457 refactor(src): typed errors and simpler parameter merge (T1 of #449) — touches src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Typed errors: 0.6.0-beta breaking entry 'CTBase.UnauthorizedCall replaced by CTBase.Exceptions.PreconditionError'; the rest is internal."
+
+[[review]]
+id = "pr-459"
+what = "#459 docs: a local preview that stays browsable while the docs are rebuilt — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Tool for the developers of the documentation."
+
+[[review]]
+id = "pr-460"
+what = "#460 fix(data): stale notes, one outline for the descriptions (T2 of #449) — touches docs, ext; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-465"
+what = "#465 refactor(data): the description of a problem next to its metadata (T2 of #449) — touches docs, ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Internal move of the descriptions, contents unchanged."
+
+[[review]]
+id = "pr-471"
+what = "#471 refactor(ext): qualified imports in the OptimalControl and JuMP extensions (MOD4) — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Internal: the form of the imports."
+
+[[review]]
+id = "pr-475"
+what = "#475 refactor(metadata): no grid without a modeling (T4 of #449) — touches docs, src; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta breaking entry 'grid_size_data(problem) replaced by grid_size_data(problem, backend)'."
+
+[[review]]
+id = "pr-479"
+what = "#479 [AUTO] JuliaFormatter.jl run — touches ext; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-485"
+what = "#485 docs(site): home hero without a logo — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-488"
+what = "#488 docs: the changelog covers what changed since 0.5 (T5 of #449) — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Correction of the changelog files themselves."
+
+[[review]]
+id = "pr-493"
+what = "#493 docs: show the errors of a problem asked without its modeling loaded — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-494"
+what = "#494 refactor(metadata): a metadata file returns its OrderedDict, no global per problem (T1 of #449) — touches ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Internal: the metadata files return their dictionary; problem_metadata is unchanged."
+
+[[review]]
+id = "pr-495"
+what = "#495 docs: document the internal names (T1, #449) — touches ext, src; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Docstrings of internal names."
+
+[[review]]
+id = "pr-496"
+what = "#496 docs: fix the sidebar root and the hidden outputs of the example blocks — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-498"
+what = "#498 docs: drop the logo and favicon placeholders of the vitepress config — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-497"
+what = "#497 docs: @repl for outputs, hidden checks in their own blocks — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "Part of the rewritten documentation: 0.6.0-beta entry 'The documentation is rewritten (VitePress)'."
+
+[[review]]
+id = "pr-499"
+what = "#499 docs: build-pages.sh builds in a copy of the repository — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Script for the developers of the documentation."
+
+[[review]]
+id = "pr-500"
+what = "#500 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no change of content."
+
+[[review]]
+id = "pr-504"
+what = "#504 docs: a logo for OptimalControlProblems.jl — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "0.6.0-beta Documentation: 'A logo, on the site and in the README'."
+
+[[review]]
+id = "pr-510"
+what = "#510 Present the three packages at the same level — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "covered"
+note = "[Unreleased] Documentation: 'Place in control-toolbox'."
+
+[[review]]
+id = "pr-520"
+what = "#520 docs(changelog): breaking changes since 0.5 missing from the changelog and the migration page — touches docs; not cited in the changelog since `v0.5.0`"
+verdict = "not-user-facing"
+note = "Correction of the changelog files themselves and of the migration page; the changes it describes are in [Unreleased]."
+
+[[review]]
+id = "export-OptimalControlBackend"
+what = "`OptimalControlBackend` is exported or public at `v0.5.0`, not any more: breaking, or renamed?"
+verdict = "not-user-facing"
+note = "Still exported: false positive, the tool reads only the first line of an export statement, and the list is now on several lines (src/OptimalControlProblems.jl:27)."
+
+[[review]]
+id = "dep-ADNLPModels"
+what = "`ADNLPModels`: deps → absent"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "dep-CTDirect"
+what = "`CTDirect`: deps → absent"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "dep-ExaModels"
+what = "`ExaModels`: deps → absent"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "dep-ModelingToolkit"
+what = "`ModelingToolkit`: absent → weakdeps"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "dep-OptimalControlModels"
+what = "`OptimalControlModels`: absent → weakdeps"
+verdict = "covered"
+note = "0.6.1-beta Dependencies: 'New weak dependency: OptimalControlModels, 0.3.1 or later'."
+
+[[review]]
+id = "dep-SHA"
+what = "`SHA`: absent → deps"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "dep-SolverCore"
+what = "`SolverCore`: deps → absent"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "dep-TOML"
+what = "`TOML`: absent → deps"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "compat-ADNLPModels"
+what = "`[compat]` of `ADNLPModels`: `0.8` → `none`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "compat-CTBase"
+what = "`[compat]` of `CTBase`: `0.16` → `0.30`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'OptimalControl 3, CTModels 0.21, CTBase 0.30'."
+
+[[review]]
+id = "compat-CTDirect"
+what = "`[compat]` of `CTDirect`: `0.17` → `none`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "compat-CTModels"
+what = "`[compat]` of `CTModels`: `0.6` → `0.21`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'OptimalControl 3, CTModels 0.21, CTBase 0.30'."
+
+[[review]]
+id = "compat-ExaModels"
+what = "`[compat]` of `ExaModels`: `0.9` → `none`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "compat-ModelingToolkit"
+what = "`[compat]` of `ModelingToolkit`: `none` → `11`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "compat-OptimalControl"
+what = "`[compat]` of `OptimalControl`: `1` → `3`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'OptimalControl 3, CTModels 0.21, CTBase 0.30'."
+
+[[review]]
+id = "compat-OptimalControlModels"
+what = "`[compat]` of `OptimalControlModels`: `none` → `0.3.1`"
+verdict = "covered"
+note = "0.6.1-beta Dependencies: 'New weak dependency: OptimalControlModels, 0.3.1 or later'."
+
+[[review]]
+id = "compat-OrderedCollections"
+what = "`[compat]` of `OrderedCollections`: `1` → `1, 2`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "compat-SHA"
+what = "`[compat]` of `SHA`: `none` → `0.7, 1`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
+
+[[review]]
+id = "compat-SolverCore"
+what = "`[compat]` of `SolverCore`: `0.3` → `none`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'CTDirect, ADNLPModels, ExaModels and SolverCore are no longer dependencies'."
+
+[[review]]
+id = "compat-TOML"
+what = "`[compat]` of `TOML`: `none` → `1`"
+verdict = "covered"
+note = "0.6.0-beta Dependencies: 'ModelingToolkit 11 is a weak dependency; SHA and TOML are dependencies; OrderedCollections 2 is accepted'."
