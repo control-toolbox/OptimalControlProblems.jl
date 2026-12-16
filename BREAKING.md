@@ -2,7 +2,7 @@
 
 This document describes breaking changes in OptimalControlProblems releases.
 
-## Unreleased
+## [0.6.2] - 2026-12-16
 
 **For a user of 0.5**: the breaking changes are those of this section and of 0.6.0-beta below.
 `reference_objective`, `solution_kind`, `references` and `best_reference` did not exist in 0.5:
