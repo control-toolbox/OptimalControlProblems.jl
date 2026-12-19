@@ -1,0 +1,6 @@
+Status `C:\Users\runneradmin\AppData\Local\Temp\jl_cODgvu\Project.toml`
+  [54762871] CTBase v0.30.22
+  [b6b21f68] Ipopt v1.17.3
+  [4076af6c] JuMP v1.33.0
+  [59046045] OptimalControlProblems v0.6.2 `D:\a\OptimalControlProblems.jl\OptimalControlProblems.jl`
+  [8dfed614] Test v1.11.0
