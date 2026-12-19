@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✅ Compatibility
+
+- **OptimalControlModels 0.4** is allowed, besides 0.3.1 and later. Its breaking change
+  concerns the multipliers of a solution, which are not used here: the models are the same.
+
 ## [0.6.2] - 2026-12-16
 
 ### 💥 Breaking Changes
