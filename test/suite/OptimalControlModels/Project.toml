@@ -7,5 +7,5 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 [compat]
 CTBase = "0.30"
 OptimalControl = "3"
-OptimalControlModels = "0.3.1"
+OptimalControlModels = "0.3.1, 0.4"
 Test = "1"
